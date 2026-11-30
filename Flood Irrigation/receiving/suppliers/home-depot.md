@@ -77,3 +77,14 @@ Orders: 0243206147 (2026-09-28) + delivery 0617970891 (2026-09-28) · not ordere
 - [ ] MONO 100 % silicone sealant, kitchen + bath, white, 290 mL · 1 · not ordered · `../../barn-rooms/rodent-closure.md`
 
 - [ ] Homax steel wool #3 coarse, 12 pads · 1 · not ordered · `../../barn-rooms/rodent-closure.md`
+
+
+## Order 2026-11-10
+
+- [ ] LESSO ABS flush bushing 1½ × ¾ in SPG × FPT · 31 · `../../greenhouse/table-water.md`
+
+- [ ] LESSO ABS coupling 1½ in all hub · 6 · `../../greenhouse/waste.md`
+
+- [ ] LESSO wye 45 ABS 1½ in, all hub · 6 · `../../nursery/rack-water.md`
+
+- [ ] LESSO ABS 2 in 90° SR elbow, all hub · 1 · `../../greenhouse/waste.md`

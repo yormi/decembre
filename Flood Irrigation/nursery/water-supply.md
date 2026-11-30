@@ -1,7 +1,15 @@
-# Nursery water supply — bib → fill valves (weeks 1–4)
+# Nursery water supply — source mix → fill valves (weeks 1–4)
 
 ## Path
 
+- **Source (mechanical room):**
+    - cold main
+    → 1 po tee (before the ZW1070XL mixing valve) → 1 po ball valve, full open
+    - water heater → ¾ po ball valve, throttled
+    → 1 po mixing tee → thermometer
+    → 1 po PEX → bib
+    - target 18–22 °C at the station; set hot valve once → mark handle
+    - ~25 % hot (≈ 3 GPM of 13; ≈ 105 L per 420 L fill)
 - **Feed line (weeks 2–4):**
     - bib (¾ MHT)
     → accouplement pivotant ¾ FHT × FPT
@@ -14,9 +22,6 @@
     → adaptateur ¾ MPT × insert
     → fertigation station (`fertigation-station.md`)
     → ¾ PE 10 pi, 2 coudes
-    → adaptateur ¾ MPT × insert
-    → PSR-2 10 psi (pins the header at 0,7 bar)
-    → adaptateur ¾ MPT × insert
     → main ¾ PE, 2 coudes
     → tee splitting 2 mains: north + west wall (50 pi) · east wall (10 pi)
     → wk 2 on the north + west main end, wk 4a on the east main end; wk 3 + wk 4b on
@@ -31,6 +36,17 @@
 - GHT threads half-way into NPT and leaks — never mix them.
 - Buried ¾ PE 6 po deep, 2 pi inside the exterior wall is safe at 15 °C 24/7; drain the
   line (unscrew the end bouchon) if heat goes down in winter.
+
+## Source mix
+
+| Item | Qty | Note |
+|---|---|---|
+| Tee 1 po (cold main) | 1 | fitting type to match existing copper |
+| Ball valve 1 po | 1 | cold, full open |
+| Ball valve ¾ po | 1 | hot, throttled |
+| Tee 1 po (mixing) | 1 | |
+| Réducteur ¾ × 1 po | 1 | hot branch into mixing tee |
+| Thermometer, inline or pipe-clamp | 1 | |
 
 ## Bib → station
 
@@ -64,8 +80,6 @@ Feeds the week-1 zone line below (its valve inlet adapter is counted there).
 
 | Item | Qty | Note |
 |---|---|---|
-| [Senninger PSR-2 10 psi, ¾ po FPT, 0,5–15 GPM (IV PR-075-L-10)](https://duboisag.com/ca_fr/regulateur-de-pression-senninger.html) | 1 | |
-| [Adaptateur mâle ¾ po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | 2 | |
 | [Boyau PE standard ¾ po × 100 pi, 75 psi (BO CO-075-75-1)](https://duboisag.com/ca_fr/boyau-flexible-standard-en-polyethylene-bobine.html) | 10 + 50 + 10 pi | |
 | [Coude 90 insertion ¾ po — cédule 40](https://duboisag.com/ca_fr/insert-ell-90-1399.html) | 2 + 2 | |
 | [Té insertion ¾ po — cédule 40 (II 1401007)](https://duboisag.com/ca_fr/te-insertion.html) | 1 | |
@@ -93,8 +107,8 @@ For each zone, add the items in the zone line lib to the items below.
     → Orisha fill valve 1 po FPT × FPT
     → adaptateur mâle réduit 1 po MPT × ¾ po insert
     → ¾ PE
-    → last rack elbow (`rack-water.md` § Fill connection)
-- **Zone line flush:** pump on → open the last rack's cam-lock → run until clear.
+    → last rack tee + end valve (`rack-water.md` § Fill connection)
+- **Zone line flush:** pump on → hose on the last rack's zone-line valve → open it → run until clear.
 
 | Item | Qty | Note |
 |---|---|---|

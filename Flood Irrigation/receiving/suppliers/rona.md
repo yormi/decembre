@@ -25,7 +25,7 @@ Order 44861542 · 2026-09-28
 
 - [ ] IPEX té sanitaire ABS 1½ po F×F×F · 69 · parcel · to return · `../../nursery/rack-water.md`
 
-- [ ] IPEX coude 90 extra-long ABS 1½ po F×F · 42 · parcel · to return · `../../nursery/rack-water.md`
+- [ ] IPEX coude 90 extra-long ABS 1½ po F×F · 42 · parcel · returned · `../../nursery/rack-water.md`
 
 - [ ] IPEX té sanitaire ABS 3 × 3 × 1½ po · 12 · parcel · `../../nursery/rack-water.md`
 

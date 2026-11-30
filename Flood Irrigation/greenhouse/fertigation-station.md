@@ -23,8 +23,7 @@ Sits between a new tee on the pressurized pump manifold and the 10 psi regulator
     → mamelon ¾ MPT × MPT
     → réduit 1 MPT × ¾ FPT
     → Orisha fill valve (1 FPT × FPT)
-    → réduit 1 MPT × ¾ FPT
-    → adaptateur mâle ¾ MPT × insert
+    → adaptateur mâle réduit 1 MPT × ¾ insert
     → ¾ PE jumper
     → adaptateur femelle ¾ FPT × insert
     → Dosatron A in (¾ MNPT)
@@ -46,8 +45,8 @@ Sits between a new tee on the pressurized pump manifold and the 10 psi regulator
 |---|---|---|
 | Orisha fill valve 1 po FPT × FPT | 1 | included with the Orisha automation (`control.md`) |
 | [Mamelon fileté ¾ po MPT × MPT, SCH 80 (Dubois)](https://duboisag.com/ca_fr/mamelon-pvc-filete-2211.html) | 1 | |
-| [Réduit PVC sch 40 1 po MPT × ¾ po FPT (bushing)](https://duboisag.com/ca_fr/reduit-mpt-x-fpt.html) | 2 | II 439131 |
-| [Adaptateur mâle ¾ po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | 1 | |
+| [Réduit PVC sch 40 1 po MPT × ¾ po FPT (bushing)](https://duboisag.com/ca_fr/reduit-mpt-x-fpt.html) | 1 | II 439131; valve inlet |
+| [Adaptateur mâle réduit 1 po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-reduit-mpt-x-insert.html) | 1 | II 1436131; valve outlet |
 | [Dosatron D14MZ10VFBPHY (Irrigation Direct Canada)](https://www.irrigationdirect.ca/d14mz10vfbphy.html) | 1 | stock A @10 % |
 | [Dosatron D14MZ2VFBPHY, 14 GPM, 0,2–2 % (IE DND14MZ2VFBPHY)](https://duboisag.com/ca_fr/injecteur-d14mz2-14-gpm-dosatron.html) | 1 | stock B @1 %; ~1 200 ([Amazon.ca 1 199 $](https://www.amazon.ca/dp/B08LP2XSTD)) |
 | [Filtre à tamis plastique ¾ po MPT, 150 mesh (Dubois)](https://duboisag.com/ca_fr/filtre-a-tamis-en-plastique-mpt-150-mesh.html) | 1 | |

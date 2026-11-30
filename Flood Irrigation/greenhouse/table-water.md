@@ -26,7 +26,7 @@ level, so only each 3×6 footprint must be level, never the whole row.
 - drain port
     → vinyl ¾ ID (on the adapter barb)
     → adaptateur mâle ¾ MPT × insert
-    → bushing 1½ × ¾ SPG × FPT (glued in the tee branch)
+    → bushing 1½ × ¾ SPG × FPT (glued in the wye branch)
     → té sanitaire 2 × 2 × 1½
     → drain main
 
@@ -45,14 +45,14 @@ No per-tray drain valve: the row drains through one NO valve on the main (`waste
 - overflow port
     → vinyl ¾ ID
     → adaptateur mâle ¾ MPT × insert
-    → bushing 1½ × ¾ SPG × FPT (glued in the tee branch)
-    → té sanitaire 1½
+    → bushing 1½ × ¾ SPG × FPT (glued in the wye branch)
+    → wye 45 1½
     → overflow line
 
 | Item | Qty | Note |
 |---|---|---|
 | [Vinyl ¾ po ID (Active Aqua)](https://indoorfarmer.ca/products/active-aqua-black-vinyl-tubing-3-4-id) | ~0,4 m | |
-| [LESSO té sanitaire ABS 1½ po, H × H × H](https://www.homedepot.ca/product/lesso-1-1-2-in-abs-sanitary-tee-h-x-h-x-h/1000116365) | 1 | branch up, sweep toward the merge tee |
+| [LESSO wye 45 ABS 1½ po, all hub](https://www.homedepot.ca/product/lesso-1-1-2-in-abs-45-degree-wye-all-hub/1000116344) | 1 | branch up, sweep toward the merge tee |
 | [LESSO bushing ABS DWV 1½ × ¾ po SPG × FPT](https://www.homedepot.ca/product/lesso-abs-dwv-11-2x3-4-flush-bushing-spg-x-fpt/1000158543) | 1 | |
 | [Adaptateur mâle ¾ po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | 1 | téflon |
 | [Collier inox 304 19–29 mm](https://www.amazon.ca/dp/B091GJWGHQ) | 2 | port barb, adapter barb |

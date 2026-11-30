@@ -9,7 +9,7 @@ Build quantities: `project.md` + zone files. Prototype as-built: `prototype.md` 
 
 - 116 × Barrina T8 42 W 4 ft 5000 K
 
-- T8 status (all orders): 440 owned → 380 installed (8 racks × 5/shelf + 6 racks × 6/shelf), 60 boxed (10 packs)
+- T8 status (all orders): 488 owned → 380 installed (8 racks × 5/shelf + 6 racks × 6/shelf), 108 boxed (18 packs)
 
 - 4 Botanicare 2×4 trays, 4 port kits
 
@@ -63,7 +63,8 @@ Build quantities: `project.md` + zone files. Prototype as-built: `prototype.md` 
 
 Not ordered: adaptateur femelle ¾ FPT × ¾ insert (II 1435007) — the GP-07 plug is male.
 
-Installed on the prototype supply: station → main (PSR-2, adaptateur, PE ¾ 10 pi, 2 coudes) and main (PE ¾ 50 pi, 2 coudes).
+Installed on the prototype supply: station → main (PE ¾ 10 pi, 2 coudes) and main (PE ¾ 50 pi, 2 coudes).
+PSR-2: removed from nursery station → main; reserved for greenhouse.
 
 ## 2026-09-07 / 09-08 — Amazon.ca (prototype)
 
@@ -257,7 +258,7 @@ Installed on the prototype collector: cleanout adapter + plug (1 end of line), c
 | [Iberville attache-câble 2 trous alu, 25](https://www.rona.ca/fr/recherche?q=0320112) | 0320112 | 12 | 4,99 | 59,88 |
 | [IPEX tuyau ABS 1½ po × 12 pi](https://www.rona.ca/fr/recherche?q=00685475) | 00685475 | 21 | 13,19 | 276,99 |
 | [IPEX té sanitaire ABS 1½ po F×F×F](https://www.rona.ca/fr/recherche?q=0068087) | 0068087 | 85 (57 refunded; to return) | 1,99 | 169,15 |
-| [IPEX coude 90 extra-long ABS 1½ po F×F](https://www.rona.ca/fr/recherche?q=00685775) | 00685775 | 42 (to return) | 2,79 | 117,18 |
+| [IPEX coude 90 extra-long ABS 1½ po F×F](https://www.rona.ca/fr/recherche?q=00685775) | 00685775 | 42 (returned) | 2,79 | 117,18 |
 | [IPEX té sanitaire ABS 3 × 3 × 1½ po](https://www.rona.ca/fr/recherche?q=00685752) | 00685752 | 12 | 4,99 | 59,88 |
 | [IPEX raccord union ABS 1½ po](https://www.rona.ca/fr/recherche?q=00685892) | 00685892 | 6 | 4,39 | 26,34 |
 | [IPEX adaptateur femelle ABS 2 po F × FPT](https://www.rona.ca/fr/recherche?q=00685834) | 00685834 | 4 | 2,19 | 8,76 |
@@ -332,3 +333,86 @@ Installed on the prototype collector: cleanout adapter + plug (1 end of line), c
 | [Espaceurs pour la céramique 1/8 po A. Richard, pqt de 200](https://www.canac.ca/canac/fr/8/p/espaceurs-pour-la-ceramique-1-8-po/17492) | 3 | 2,65 | 7,95 |
 | [Adaptateur ABS 3 po (F × F)](https://www.canac.ca/fr/adaptateur-abs-3-po-f-x-f-632207) | 2 | 2,99 | 5,98 |
 | [Coude court 90° ABS 3 po (F × F)](https://www.canac.ca/canac/fr/p/coude-court-90-abs-3-po-f-x-f/632122) | 2 | 3,09 | 6,18 |
+
+## 2026-11-05 — Amazon.ca
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [Sealproof flexible PVC 1½ in Sch 40, black, 50 ft](https://www.amazon.ca/dp/B07YNZVWJM) | 1 | 181,00 | 181,00 |
+| [Barrina T8 42 W 4 ft 5000 K, 6-pack](https://www.amazon.ca/dp/B0B3CCLW5D) | 8 | 145,23 | 1 161,84 |
+| [Collier inox 304 19–29 mm, 20-pack](https://www.amazon.ca/dp/B091GJWGHQ) | 2 | 12,59 | 25,18 |
+
+## 2026-11-06 — Home Depot
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [SharkBite Max 1 in × ¾ in MNPT brass push-to-connect reducing](https://www.homedepot.ca/product/sharkbite-1-inch-x-3-4-inch-male-mnpt-brass-push-to-connect-reducing-connector/1000520422) | 1 | ? | ? |
+| LESSO ABS DWV 1½ in short radius 90, 10-pack | 1 | ? | ? |
+
+## 2026-11-08 — Canac, in store
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [Té-y ABS 1½ po (F × F × F), 16801](https://www.canac.ca/fr/te-y-abs-1-1-2-po-f-x-f-x-f-16801) | 54 | ? | ? |
+| Réduit ABS 1½ × ¾ po | 8 | ? | ? |
+| Té insertion ¾ po | 11 | ? | ? |
+| Isolant pour tuyau 1 po × 3 pi (PR12118) | 2 | 1,29 | 2,58 |
+
+Isolant: nursery PEX.
+
+## 2026-11-09 — Dubois (order)
+
+| Item | Code | Qty | Unit | Total ($ CA) |
+|---|---|---|---|---|
+| [CamLock polypropylène type C ¾ po](https://duboisag.com/ca_en/polypropylene-camlock-shank-coupler-type-c.html) | ICC C075-PO | 17 | 8,12 | ? |
+| [CamLock polypropylène type E ¾ po](https://www.duboisag.com/ca_en/polypropylene-camlock-shank-adapter-type-e.html) | ICC E075-PO | 17 | 3,10 | ? |
+| [Valve à bille PVC ¾ po FPT (IV 0920-07K, Dubois)](https://duboisag.com/ca_fr/valve-a-bille-fpt-pvc.html) | IV 0920-07K | 24 | 7,07 | ? |
+| [Valve à bille PVC 1 po FPT (IV 0920-10K, Dubois)](https://duboisag.com/ca_fr/valve-a-bille-fpt-pvc.html) | IV 0920-10K | 2 | 11,84 | ? |
+| [Réduit PVC sch 40 1 po MPT × ¾ po FPT](https://duboisag.com/ca_fr/reduit-mpt-x-fpt.html) | II 439131 | 1 | 3,49 | ? |
+| [Adaptateur mâle réduit 1 po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-reduit-mpt-x-insert.html) | II 1436131 | 3 | 4,32 | ? |
+| [Mamelon fileté ¾ po, sch 80](https://duboisag.com/ca_fr/mamelon-pvc-filete-2211.html) | II 861104 | 1 | 1,63 | ? |
+| [Coude 90 insertion 1½ po](https://duboisag.com/ca_fr/insert-ell-90-1399.html) | II 1406015 | 4 | 5,17 | ? |
+| [Manchon réduit insertion 1½ × 1 po](https://duboisag.com/ca_fr/manchon-reduit-insertion.html) | II 1429211 | 1 | 5,91 | ? |
+| [Té insertion 1 po](https://duboisag.com/ca_fr/te-insertion.html) | II 1401010 | 1 | 4,46 | ? |
+| [Té insertion ¾ po, cédule 40](https://duboisag.com/ca_fr/te-insertion.html) | II 1401007 | 15 | 3,42 | ? |
+| [Adaptateur mâle 1 po MPT × 1 po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | II 1436010 | 2 | 1,84 | ? |
+| [Adaptateur mâle ¾ po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | II 1436007 | 71 | 1,78 | ? |
+| [Capuchon FPT sch 40, 1 po](https://duboisag.com/ca_fr/capuchon-fpt-sch40.html) | II 448010 | 5 | 2,82 | ? |
+| [Valve barbée 0,18 po pour micro-tube](https://duboisag.com/ca_fr/valve-barbee-en-plastique-0-18-pour-micro-tube-4-7.html) | IS 42155 | 17 | 1,52 | ? |
+| [Coude ¼ barbé](https://duboisag.com/ca_fr/barb-elbow-1-4.html) | IB MI4-FEL250 | 17 | 0,20 | ? |
+| [Collier inox 1½ po, 1-7/16–2-3/8 po](https://duboisag.com/ca_fr/collet-acier-inoxydable.html) | IC HAS-28 | 10 | 2,65 | ? |
+| [Collier inox 1 po, 13/16–1-3/4 po](https://duboisag.com/ca_fr/collet-acier-inoxydable.html) | IC HAS-20 | 6 | 2,62 | ? |
+| [Adaptateur femelle ¾ FPT × ¾ insert](https://duboisag.com/ca_fr/adaptateur-femelle-fpt-x-insert.html) | II 1435007 | 1 | ? | ? |
+| [Coude 90 insertion ¾, cédule 40](https://duboisag.com/ca_fr/insert-ell-90-1399.html) | II 1406007 | 5 | ? | ? |
+| Robinet laiton ¾ FPT × GHT (sortie boyau d'arrosage), sans plomb | ? | 2 | ? | ? |
+| Collier inox pour boyau ¾ | ? | 20 | ? | ? |
+| Manifold 4 sorties assemblé (filtre → manomètre) | ZF | 1 | 208,18 | 208,18 |
+| Transport | | 1 | 25,00 | 25,00 |
+
+## 2026-11-10 — U.S. Solid
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [U.S. Solid motorized ball valve ¾ in SS, 3 indicator lights, 9–36 V, 2-wire auto-return, NO](https://ussolid.com/products/3-4-motorized-ball-valve-stainless-steel-electric-ball-valve-with-3-indicator-lights-2-wire-auto-return-normally-open-9-36v-ac-dc-by-u-s-solid-html) | 26 | ? | ? |
+
+## 2026-11-10 — Home Depot
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [LESSO ABS flush bushing 1½ × ¾ in SPG × FPT](https://www.homedepot.ca/product/1000158543) | 31 | 4,84 | 150,04 |
+| [LESSO ABS coupling 1½ in all hub](https://homedepot.ca/product/lesso-1-1-2-in-abs-coupling-all-hub/1000116131) | 6 | 1,48 | 8,88 |
+| [LESSO wye 45 ABS 1½ in, all hub](https://www.homedepot.ca/product/lesso-1-1-2-in-abs-45-degree-wye-all-hub/1000116344) | 6 | 5,47 | 32,82 |
+| [LESSO ABS 2 in 90° SR elbow, all hub](https://www.homedepot.ca/product/lesso-2-in-abs-90-degree-sr-elbow-all-hub/1000421144) | 1 | 2,97 | 2,97 |
+
+## 2026-11-10 — Dubois (online)
+
+| Item | Code | Qty | Unit | Total ($ CA) |
+|---|---|---|---|---|
+| [Adaptateur mâle ¾ po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | II 1436007 | 113 | ? | ? |
+
+## 2026-11-10 — Amazon.ca
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [Collier inox 304 19–29 mm, 20-pack](https://www.amazon.ca/dp/B091GJWGHQ) | 9 | 12,59 | 113,31 |
+| [HORTIPOTS top-hat grommet ¼ in, 25-pack](https://www.amazon.ca/HORTIPOTS-Grommet-Hydroponic-Systems-Irrigation/dp/B07MDNB45Y) | 1 | 14,95 | 14,95 |

@@ -123,7 +123,7 @@ Needs: rented wet masonry saw, 14 in.
 
 - Lay 5 zone lines with Orisha valves, all 14 rack spots
 
-- Fit rack fill connections: tee → vinyl → cam-locks → sub-header + cap, 8 existing racks
+- Fit rack fill connections: tee → vinyl → cam-locks → sub-header + end valve, 8 existing racks
 
 - Punch fill drops into sub-headers, 8 existing racks → seat tubes
 

@@ -9,7 +9,7 @@ Absolute quantities for 1 zone. Per-table parts: `table-water.md`. Waste side:
     → fertigation station (`fertigation-station.md`, Orisha fill valve → … → check valve)
     → PSR-2 10 psi
     → 1½ po main to the middle of the table row
-    → té 1 po → 2 × 1 po branches, 8 tables each, capped far ends (unscrew to flush)
+    → té 1 po → 2 × 1 po branches, 8 tables each, valved far ends (open to flush)
     → one fill drop per table (~3,3 L/min).
   Branches pinned at 0,7 bar → deterministic orifice flow, ~53 L/min total, no tuning, no
   drift with filter loading.
@@ -19,7 +19,7 @@ Absolute quantities for 1 zone. Per-table parts: `table-water.md`. Waste side:
   ~0,035 bar, ≥ 10× under the tube loss. One 1 po line for all 16 tables (~0,25 bar) fails the rule.
 - Timer set from one measured drop (`../tray-fill-drop.md`).
 - Each fertigated fill ends with a plain-water rinse (Dosatron bypass on) → header + drops hold clean water.
-- Monthly: time 2–3 drops per branch vs the reference drop → slow drop → unscrew both end caps, flush.
+- Monthly: time 2–3 drops per branch vs the reference drop → slow drop → open both end valves, flush.
 
 ## Station
 
@@ -44,7 +44,7 @@ Absolute quantities for 1 zone. Per-table parts: `table-water.md`. Waste side:
 - **Each branch end:**
     - 1 po PE
     → adaptateur mâle 1 MPT × insert
-    → bouchon femelle 1 FPT
+    → valve à bille 1 FPT
 
 | Item | Qty | Note |
 |---|---|---|
@@ -59,7 +59,7 @@ Absolute quantities for 1 zone. Per-table parts: `table-water.md`. Waste side:
 | [Té insertion 1 po](https://duboisag.com/ca_fr/te-insertion.html) | 1 | |
 | [Branches: 1 po poly line](https://duboisag.com/ca_fr/boyau-flexible-standard-en-polyethylene-bobine.html) | 2 × half the row | |
 | [Adaptateur mâle 1 po MPT × 1 po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | 2 | branch ends |
-| Bouchon femelle PVC 1 po FPT (cap), sch 40 | 2 | unscrew to flush; téflon |
+| [Valve à bille PVC 1 po FPT (IV 0920-10K, Dubois)](https://duboisag.com/ca_fr/valve-a-bille-fpt-pvc.html) | 2 | open to flush; téflon |
 | [Collier inox 1½ po](https://duboisag.com/ca_fr/collet-acier-inoxydable.html) | 10 | adapter, 4 elbows × 2, coupling |
 | [Collier inox 1 po](https://duboisag.com/ca_fr/collet-acier-inoxydable.html) | 6 | coupling, tee × 3, 2 end adapters |
 

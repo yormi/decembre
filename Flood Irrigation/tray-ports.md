@@ -2,7 +2,7 @@
 
 Two bulkhead ports per tray, both Active Aqua ¾ po
 fill/drain fittings through the tray floor. The drop below the
-port (vinyl, valve, tee branch on the drain downpipe / drain main) is zone-specific:
+port (vinyl, valve, wye branch on the drain downpipe / drain main) is zone-specific:
 `nursery/rack-water.md` § Drain drops + § Overflow drops, `greenhouse/table-water.md`.
 
 - **Drain port**: fitting + screen (inside). Flush with the

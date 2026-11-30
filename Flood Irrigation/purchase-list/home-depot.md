@@ -3,7 +3,19 @@
 Still to buy = build need − on hand (`../on-hand.md`).
 
 
-## Items
+## To buy
+
+| Item | Qty | Unit $ | Total $ | Note |
+|---|---|---|---|---|
+| [Leviton 20 A flush receptacle 250 V, 6-20R](https://www.homedepot.ca/product/1000174840) | 1 | 13,27 | 13,27 | greenhouse 240 V outlet |
+| [Carlon 1-gang ½ in weatherproof PVC box WPB-T050-G](https://www.homedepot.ca/product/1000161692) | 1 | 15,48 | 15,48 | greenhouse 240 V outlet |
+| [Red Dot in-use cover 1-gang, large 4¼ in deep CKPL-C-CN](https://www.homedepot.ca/product/1000856797) | 1 | 22,70 | 22,70 | greenhouse 240 V outlet; check in store: single-receptacle plate included, else add single wall plate |
+| [Iberville AC90 one-screw connector ⅜ in (½ in KO), bag of 5](https://www.homedepot.ca/product/1000137918) | 1 | 7,26 | 7,26 | greenhouse 240 V outlet |
+
+**Subtotal: 58,71 $**. Prices homedepot.ca, 2026-11-30.
+
+
+## For later
 
 | Item | Qty | Unit $ | Total $ | Note |
 |---|---|---|---|---|
@@ -19,7 +31,5 @@ Still to buy = build need − on hand (`../on-hand.md`).
 | [Trusscore 16 in × 16 ft, white](https://www.homedepot.ca/product/trusscore-0-5-inch-x-16-inch-x-16-ft-wall-and-ceiling-board-white/1001979766) | 8 | 63,68 | 509,44 | germination room lining ceiling; HD cancelled 0243206147 |
 | [Trusscore snap-in J-trim 10 ft, white](https://www.homedepot.ca/product/trusscore-snap-in-j-trim-10-ft-white/1001979789) | 7 | 10,56 | 73,92 | germination room lining; HD cancelled 0243206147 |
 | [Trusscore snap-in inside cove corner 10 ft, white](https://www.homedepot.ca/product/trusscore-10-ft-snap-in-inside-cove-corner-trim-white/1001979778) | 9 | 13,32 | 119,88 | germination room lining; HD cancelled 0243206147 |
-| [LESSO té sanitaire ABS 1½ po H×H×H](https://www.homedepot.ca/product/lesso-1-1-2-in-abs-sanitary-tee-h-x-h-x-h/1000116365) | 70 | ? | ? | downpipes, 7 racks left × 5 trays × 2 (`../nursery/rack-water.md`) |
-| [LESSO bushing ABS DWV 1½ × ¾ po SPG × FPT](https://www.homedepot.ca/product/lesso-abs-dwv-11-2x3-4-flush-bushing-spg-x-fpt/1000158543) | 25 | 4,84 | 121,00 | 2/tray × 85 + 16 tables − 163 on hand |
 
-**Subtotal: 3 492,88 $ + tees**. Prices homedepot.ca Lebourgneuf, 2026-09-29; mesh, plywood, climate 2026-10-03.
+**Subtotal: 3 371,88 $**. Prices homedepot.ca Lebourgneuf, 2026-09-29; mesh, plywood, climate 2026-10-03.

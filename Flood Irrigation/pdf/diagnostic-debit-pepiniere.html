@@ -1,0 +1,31 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>debit.html</title><style>
+body{font-family:sans-serif;margin:16px;color:#111;font-size:11px}h1{font-size:20px;margin:0}.sub{color:#555;margin-bottom:14px}
+h2{font-size:15px;margin:10px 0 4px;border-bottom:2px solid #333}table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #bbb;padding:3px 7px;text-align:left}th{background:#eee}.n{font-weight:bold;width:22px}
+.ok{color:#2a7a2a;font-weight:bold}.bad{color:#b22;font-weight:bold}ol li{margin-bottom:3px}
+p{margin:4px 0}ol{margin:2px 0}
+@page{margin:10mm}</style></head><body>
+<h1>Débit d'entrée pépinière — diagnostic</h1>
+<div class="sub">Point de mesure : valve à bille ¾ po (entrée pépinière), grande ouverte, station débranchée</div>
+<h2>Alimentation</h2>
+<table><tr><td>Entrée PVC + corps laiton (manomètre)</td><td>→ eau froide + chauffe-eau</td><td>→ valve mélangeuse Zurn ZW1070XL 1 po</td><td>→ PEX 1 po</td><td>→ valve à bille ¾ po</td></tr></table>
+<h2>Constat</h2>
+<table><tr><th></th><th>Mesuré</th><th>Visé</th></tr>
+<tr><td>Débit à la valve ¾ po</td><td>27 L/min (7,2 GPM) — 5,87 L / 13 s</td><td>≥ 50 L/min (13 GPM)</td></tr>
+<tr><td>Pression statique (corps laiton)</td><td>50 psi</td><td>—</td></tr></table>
+<h2>Suspects — condamner / innocenter</h2>
+<p>Outils : manomètre 0–100 psi filet boyau · chaudière 20 L · chrono. « En marche » = valve ¾ po grande ouverte.</p>
+<table><tr><th></th><th>Suspect</th><th>Test</th><th class="bad">Condamné si</th><th class="ok">Innocenté si</th></tr>
+<tr><td class="n">1</td><td><b>Valve mélangeuse ZW1070XL</b> — Cv ≈ 1,5 → ≈ 23 psi perdus à 7,2 GPM</td><td>Manomètre sur té à la sortie MIX, valve ¾ po grande ouverte → perte = 50 − lecture (confirmation)</td><td>Perte &gt; 15 psi</td><td>Perte &lt; 5 psi</td></tr>
+<tr><td class="n">2</td><td><b>Côté chaud</b> (flexible du chauffe-eau)</td><td>Fermer l'entrée chaude de la mélangeuse → chaudière à la valve ¾ po</td><td>Débit monte (&gt; 9 GPM)</td><td>Débit ≈ 7,2 GPM</td></tr></table>
+<p>Hors cause : entrée 4 po + corps laiton (50 psi, alimente toute la ferme) · PEX ½ po plafond (douche) · PEX 1 po (70 pi sans raccord ≈ 2 psi à 7,2 GPM, ≈ 6 psi à 13 GPM).</p>
+<p>Bilan : 50 psi en entrée, ≈ 0 à la sortie libre, PEX ≈ 2 psi → ≈ 48 psi perdus dans la mélangeuse. 7,2 GPM sous 48 psi = Cv réel ≈ 1,0.</p>
+<h2>Correctif — mélange à deux valves (remplace la ZW1070XL pour la pépinière)</h2>
+<ol><li>Froid : té 1 po <b>avant</b> la ZW1070XL → valve à bille 1 po, pleine ouverture.</li>
+<li>Chaud : chauffe-eau → valve à bille ¾ po, partiellement ouverte.</li>
+<li>Té de mélange 1 po → thermomètre → PEX 1 po existant.</li>
+<li>Régler la valve chaude une fois → <b>18–22 °C</b> à la valve ¾ po → marquer la poignée.</li></ol>
+<p><b>Pourquoi 18–22 °C :</b> Salanova sem. 0–5 — au-delà de ~25 °C aux racines : Pythium, moins d'oxygène, tip burn. 35 °C (minimum ZW1070XL) = trop chaud.</p>
+<p><b>Eau chaude :</b> ≈ 25 % chaud (froid ~8 °C + chaud ~55 °C → 20 °C) ≈ 3 GPM sur 13, ≈ 105 L par remplissage de 420 L.</p>
+<p><b>Régler la ZW1070XL (si gardée ailleurs) :</b> retirer le capuchon vert (tournevis dans la fente à la base) → clé sur les méplats : horaire = plus froid → vérifier au thermomètre → remettre le capuchon.</p>
+</body></html>
