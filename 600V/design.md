@@ -1,6 +1,6 @@
 # Farm three-phase service: design
 
-Meets `requirements.md`. Site facts: `site.md`. Rough estimates, Dec 1, 2026.
+Meets `requirements.md`. Site facts: `site.md`. Grants: `grants.md`. Costs and payback: `payback.md`. Rough estimates, Dec 1, 2026.
 
 ### Load inventory
 
@@ -83,6 +83,31 @@ Curtain closed:
 
 Lights on = 170 kW of LED heat + electric. Sunny midday: curtain open, sun heats.
 
+### Lighting schedule
+
+| Season | LEDs |
+| --- | --- |
+| Oct–Mar | 18 h, through the night, off ≈ 10:00–16:00 |
+| Apr–Sep | Dull days only, dimmed to top up to 25 mol/m²/day |
+
+
+### CO₂ enrichment
+
+Only if Ecocert allows.
+
+| Vents | Setpoint | Crop uses (rough) |
+| --- | ---: | ---: |
+| Closed | 800–1,000 ppm | 50–70% of dose |
+| Partly open | 400–450 ppm | 30–50% |
+| Wide open, hot | Off, or hold 400 ppm | 10–25% |
+
+- Liquid CO₂ tank → regulator → controller valve
+
+- Perforated poly tube per row, on the ground or low in the canopy
+
+- Open-vent dosing ≈ 5–10 kg/h, $2–4/h at $0.25–0.40/kg
+
+
 ### Demand estimate
 
 Worst case, everything on at once: lights, heat and the water heater at 100%, motors and other loads at 80%. No controller limits it.
@@ -155,20 +180,3 @@ Rough estimates in CAD, assuming the farm pays for every transformer. Not quotes
 | Worst case, all three |  | $90k–145k |
 
 Unit prices are scaled from 2026 US utility bids (median about US$24k for 500 kVA, https://hubstake.io/grid/transformers/500-kva-three-phase-pad), a US supplier listing (US$26k–47k for 500 kVA, https://bearpowersolutions.com/product/500-kva-three-phase-pad-mount-transformer/) and Canadian distributor prices for 75 kVA (about $5k, https://www.lumen.ca). Installed figures add the pad, primary cable, terminations and crane. Lead times run 12–20 weeks. HQ's standard has HQ owning pad-mount transformers, so the likely case is pad and civil only ($15k–40k). Triphasé may cover part of the HQ side; the step-down transformer is likely not eligible.
-
-### Subsidies to line up first
-
-- **First — Three-phase grid access program (Triphasé):** 75% up to $250k for a line extension, 50% up to $25k for a connection. Apply before spending: costs within 30 days of filing are not eligible. Runs to Mar 31, 2027. https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/aide-financiere/programme-acces-reseau-triphase
-- **Before — ÉcoPerformance, electric heat for greenhouses:** 75% up to $100k per greenhouse when converting from propane. https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/aide-financiere/programme-ecoperformance/projets-implantation-simple/installation-systeme-chauffage-electricite-serre
-- **Before — MAPAQ greenhouse initiative (ISER):** 50% up to $50k for fixed equipment and modernization. Claim by Feb 15, 2027. https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/agriculture-pecheries-alimentation/programmes/developpement-serres-grands-tunnels/PG_initiative-ministerielle-dev-serres-grands-tunnels-ISER_MAPAQ.pdf
-- **After — HQ Solutions efficaces, Agricultural:** horticultural LED up to 75% of cost. Approved fixtures only, filed through OSE after install. https://www.hydroquebec.com/affaires/economies-energie-entreprise/solutions-efficaces/entreprises-agricoles/eclairage-DEL.html
-- **Rate — HQ additional-electricity option for growing plants** (grow lights and heat, 50 kW minimum). https://www.hydroquebec.com/affaires/espace-clients/tarifs/option-electricite-additionnelle-vegetaux.html
-
-Triphasé and ÉcoPerformance files are already open (done by owner as of Nov 19, 2026). Effect of the bigger plan: the LED grant (75% of cost) grows slightly with the higher fixture count. The ÉcoPerformance heat grant stays capped at $100k per greenhouse and is based on propane litres displaced, and with the curtain, propane runs only on overcast midday cold snaps, so most propane is displaced. Triphasé stays capped at $25k for a connection.
-
-### Next steps
-
-1. **Done: Email Hydro-Québec Triphasé** — Availability and extension estimate requested, file number obtained
-2. **Done: File Triphasé and ÉcoPerformance** — Filed before signing any contract or ordering equipment
-3. **Done: Electrician site visit and quote** — Electrician has seen the site
-4. **Permit, HQ connection request, install** — Electrician declares the work. LED rebates claimed through OSE after install

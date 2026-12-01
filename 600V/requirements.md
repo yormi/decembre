@@ -47,10 +47,23 @@ Site facts: `site.md`. How these are met: `design.md`.
 
 - Winter: lights on during the coldest hours
 
+- Dull summer days: top up to 25 mol/m²/day
+
+
+### CO₂
+
+- Enrich, if Ecocert allows
+
 
 ### Open inputs
 
 - [ ] Energy curtain quote
+
+- [ ] Ecocert: is greenhouse CO₂ enrichment allowed under CAN/CGSB-32.311?
+
+- [ ] LED fixture quote
+
+- [ ] Current yield (kg/m²/yr) and selling price ($/kg)
 
 - [ ] Last 12 months of Hydro bills, with peak kW if shown
 
