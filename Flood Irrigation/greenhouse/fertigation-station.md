@@ -1,11 +1,11 @@
-# Greenhouse fertigation station — manifold solenoid → check valve (week 5)
+# Greenhouse fertigation station — manifold Orisha fill valve → check valve (week 5)
 
-Sits between a free 1 po solenoid outlet on the pump manifold and the 10 psi regulator
+Sits between a free Orisha fill valve (1 po) on the pump manifold and the 10 psi regulator
 (`water-supply.md`). Dosatrons on the plywood, bottom right. Pressurized only during a fill.
 
 ## Path
 
-- pump manifold 1 po solenoid
+- Orisha fill valve on the pump manifold (1 po)
 → Dosatron A (1:10, stock A)
 → Dosatron B (1:100, stock B)
 → inline filter
@@ -17,8 +17,8 @@ Sits between a free 1 po solenoid outlet on the pump manifold and the 10 psi reg
 
 ## Parts
 
-- **Solenoid → Dosatron A in:**
-    - solenoid outlet (1 FPT)
+- **Fill valve → Dosatron A in:**
+    - fill valve outlet (1 FPT)
     → adaptateur mâle réduit 1 MPT × ¾ insert
     → ¾ PE jumper
     → adaptateur femelle ¾ FPT × insert
@@ -39,7 +39,7 @@ Sits between a free 1 po solenoid outlet on the pump manifold and the 10 psi reg
 
 | Item | Qty | Note |
 |---|---|---|
-| [Adaptateur mâle réduit 1 po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-reduit-mpt-x-insert.html) | 1 | II 1436131; solenoid outlet |
+| [Adaptateur mâle réduit 1 po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-reduit-mpt-x-insert.html) | 1 | II 1436131; fill valve outlet |
 | [Dosatron D14MZ10VFBPHY (Irrigation Direct Canada)](https://www.irrigationdirect.ca/d14mz10vfbphy.html) | 1 | stock A @10 % |
 | [Dosatron D14MZ2VFBPHY, 14 GPM, 0,2–2 % (IE DND14MZ2VFBPHY)](https://duboisag.com/ca_fr/injecteur-d14mz2-14-gpm-dosatron.html) | 1 | stock B @1 %; ~1 200 ([Amazon.ca 1 199 $](https://www.amazon.ca/dp/B08LP2XSTD)) |
 | [Filtre à tamis plastique ¾ po MPT, 150 mesh (Dubois)](https://duboisag.com/ca_fr/filtre-a-tamis-en-plastique-mpt-150-mesh.html) | 1 | |

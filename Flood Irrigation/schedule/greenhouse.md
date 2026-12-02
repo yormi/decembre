@@ -52,7 +52,7 @@ When: `timeline.md`. Spec: `../greenhouse/`. Receiving checklists: `../receiving
 
 ## Supply + fertigation station
 
-- Plumb the free 1 po manifold solenoid → Dosatron A
+- Plumb the free manifold Orisha fill valve → Dosatron A
 
 - Plumb Dosatron A → B → filter → check valve
 
@@ -70,7 +70,7 @@ When: `timeline.md`. Spec: `../greenhouse/`. Receiving checklists: `../receiving
 
 ## Control
 
-- Mount + wire the Orisha: fill valve, drain valve, tensiometer
+- Mount + wire the Orisha: wire fill valve, mount drain valve, tensiometer
 
 
 ## Commissioning
