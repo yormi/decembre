@@ -7,6 +7,10 @@ description: Send the current branch's PR to Catherine for review (#review Slack
 
 Get the PR into `ready_for_review` → `notify-review.yml` fires → Slack post to `#review` (built by `scripts/build-review-message.mjs`, preview link + footer).
 
+## Success
+- PR non-draft; "Ce qui change" bullets confirmed by Guillaume.
+- #review Slack post lands with preview link.
+
 **Refuse on `main` / `master`** — review is for feature branches.
 
 ## Step 1 — context

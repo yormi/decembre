@@ -7,6 +7,10 @@ description: Publish the current branch to production and announce to #recherche
 
 Merging the PR to `main` fires `notify-team.yml` → deploy + `history.json` + Slack post to the team (built by `scripts/build-review-message.mjs`, prod app link, no footer) from the PR's `## Ce qui change` bullets.
 
+## Success
+- PR merged; notify-team.yml run green.
+- #recherche-et-developpement post shows confirmed "Ce qui change" bullets + prod link.
+
 ## Step 1 — find the PR
 
 ```bash
