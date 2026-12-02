@@ -1,12 +1,11 @@
-# Greenhouse fertigation station — manifold tee → check valve (week 5)
+# Greenhouse fertigation station — manifold solenoid → check valve (week 5)
 
-Sits between a new tee on the pressurized pump manifold and the 10 psi regulator
-(`water-supply.md`). Pressurized only during a fill.
+Sits between a free 1 po solenoid outlet on the pump manifold and the 10 psi regulator
+(`water-supply.md`). Dosatrons on the plywood, bottom right. Pressurized only during a fill.
 
 ## Path
 
-- pump manifold tee
-→ Orisha fill valve
+- pump manifold 1 po solenoid
 → Dosatron A (1:10, stock A)
 → Dosatron B (1:100, stock B)
 → inline filter
@@ -18,11 +17,8 @@ Sits between a new tee on the pressurized pump manifold and the 10 psi regulator
 
 ## Parts
 
-- **Manifold tee → Dosatron A in:**
-    - manifold tee branch (¾ FPT; size: `../for-later.md`)
-    → mamelon ¾ MPT × MPT
-    → réduit 1 MPT × ¾ FPT
-    → Orisha fill valve (1 FPT × FPT)
+- **Solenoid → Dosatron A in:**
+    - solenoid outlet (1 FPT)
     → adaptateur mâle réduit 1 MPT × ¾ insert
     → ¾ PE jumper
     → adaptateur femelle ¾ FPT × insert
@@ -43,10 +39,7 @@ Sits between a new tee on the pressurized pump manifold and the 10 psi regulator
 
 | Item | Qty | Note |
 |---|---|---|
-| Orisha fill valve 1 po FPT × FPT | 1 | included with the Orisha automation (`control.md`) |
-| [Mamelon fileté ¾ po MPT × MPT, SCH 80 (Dubois)](https://duboisag.com/ca_fr/mamelon-pvc-filete-2211.html) | 1 | |
-| [Réduit PVC sch 40 1 po MPT × ¾ po FPT (bushing)](https://duboisag.com/ca_fr/reduit-mpt-x-fpt.html) | 1 | II 439131; valve inlet |
-| [Adaptateur mâle réduit 1 po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-reduit-mpt-x-insert.html) | 1 | II 1436131; valve outlet |
+| [Adaptateur mâle réduit 1 po MPT × ¾ po insert](https://duboisag.com/ca_fr/adaptateur-male-reduit-mpt-x-insert.html) | 1 | II 1436131; solenoid outlet |
 | [Dosatron D14MZ10VFBPHY (Irrigation Direct Canada)](https://www.irrigationdirect.ca/d14mz10vfbphy.html) | 1 | stock A @10 % |
 | [Dosatron D14MZ2VFBPHY, 14 GPM, 0,2–2 % (IE DND14MZ2VFBPHY)](https://duboisag.com/ca_fr/injecteur-d14mz2-14-gpm-dosatron.html) | 1 | stock B @1 %; ~1 200 ([Amazon.ca 1 199 $](https://www.amazon.ca/dp/B08LP2XSTD)) |
 | [Filtre à tamis plastique ¾ po MPT, 150 mesh (Dubois)](https://duboisag.com/ca_fr/filtre-a-tamis-en-plastique-mpt-150-mesh.html) | 1 | |
@@ -60,4 +53,4 @@ Sits between a new tee on the pressurized pump manifold and the 10 psi regulator
 
 ## Total
 
-~3 275 $ CA (Dosatrons ~3 150).
+~3 260 $ CA (Dosatrons ~3 150).

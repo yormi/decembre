@@ -52,9 +52,7 @@ When: `timeline.md`. Spec: `../greenhouse/`. Receiving checklists: `../receiving
 
 ## Supply + fertigation station
 
-- Glue a tee into the pump manifold (`../for-later.md`)
-
-- Plumb the tee → Orisha fill valve → Dosatron A
+- Plumb the free 1 po manifold solenoid → Dosatron A
 
 - Plumb Dosatron A → B → filter → check valve
 

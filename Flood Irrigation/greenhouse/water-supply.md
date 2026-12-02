@@ -1,12 +1,12 @@
-# Greenhouse water supply — manifold tee → fill drops (week 5)
+# Greenhouse water supply — manifold solenoid → fill drops (week 5)
 
 Absolute quantities for 1 zone. Per-table parts: `table-water.md`. Waste side:
 `waste.md`. Orisha: `control.md`.
 
 ## Path
 
-- Pump manifold tee
-    → fertigation station (`fertigation-station.md`, Orisha fill valve → … → check valve)
+- Pump manifold 1 po solenoid
+    → fertigation station (`fertigation-station.md`, Dosatron A → … → check valve)
     → PSR-2 10 psi
     → 1½ po main to the middle of the table row
     → té 1 po → 2 × 1 po branches, 8 tables each, valved far ends (open to flush)

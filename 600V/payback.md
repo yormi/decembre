@@ -43,7 +43,7 @@ Rough estimates, before tax. Not quotes. Dec 1, 2026.
 | Permits, inspection, HQ admin | $1k–5k | |
 | Legal, accounting, grant paperwork | $2k–8k | |
 | CO₂ equipment | Not included | See `co2-payback.md` |
-| **Total gross** | **≈ $470k–1,095k** | |
+| **Total gross** | **≈ $457k–1,104k** | |
 | **Farm share (30%)** | **≈ $140k–330k** | |
 
 Cash needed up front: full gross. Grants pay after install.

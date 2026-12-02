@@ -11,8 +11,9 @@ Still to buy = build need − on hand (`../on-hand.md`).
 | [Carlon 1-gang ½ in weatherproof PVC box WPB-T050-G](https://www.homedepot.ca/product/1000161692) | 1 | 15,48 | 15,48 | greenhouse 240 V outlet |
 | [Red Dot in-use cover 1-gang, large 4¼ in deep CKPL-C-CN](https://www.homedepot.ca/product/1000856797) | 1 | 22,70 | 22,70 | greenhouse 240 V outlet; check in store: single-receptacle plate included, else add single wall plate |
 | [Iberville AC90 one-screw connector ⅜ in (½ in KO), bag of 5](https://www.homedepot.ca/product/1000137918) | 1 | 7,26 | 7,26 | greenhouse 240 V outlet |
+| [LESSO ABS 2 in 90° SR elbow, all hub](https://www.homedepot.ca/product/lesso-2-in-abs-90-degree-sr-elbow-all-hub/1000421144) | 2 | 2,97 | 5,94 | greenhouse drain → sewer |
 
-**Subtotal: 58,71 $**. Prices homedepot.ca, 2026-11-30.
+**Subtotal: 64,65 $**. Prices homedepot.ca, 2026-11-30.
 
 
 ## For later
