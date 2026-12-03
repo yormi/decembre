@@ -3,12 +3,12 @@
 ## Path
 
 - **Source (mechanical room):**
-    - cold main
-    → 1 po tee (before the ZW1070XL mixing valve) → 1 po ball valve, full open
-    - water heater → ¾ po ball valve, throttled
-    → 1 po mixing tee → thermometer
-    → 1 po PEX → bib
-    - target 18–22 °C at the station; set hot valve once → mark handle
+    - remove ZW1070XL mixing valve (feeds nursery only)
+    - its cold inlet → 1 po ball valve, full open
+    - its hot inlet → ¾ po ball valve, throttled → réducteur ¾ × 1 po
+    → 1 po mixing tee
+    → its outlet line → bib
+    - target 18–22 °C at the station (borrowed probe thermometer); set hot valve once → mark handle
     - ~25 % hot (≈ 3 GPM of 13; ≈ 105 L per 420 L fill)
 - **Feed line (weeks 2–4):**
     - bib (¾ MHT)
@@ -41,12 +41,10 @@
 
 | Item | Qty | Note |
 |---|---|---|
-| Tee 1 po (cold main) | 1 | fitting type to match existing copper |
-| Ball valve 1 po | 1 | cold, full open |
-| Ball valve ¾ po | 1 | hot, throttled |
-| Tee 1 po (mixing) | 1 | |
-| Réducteur ¾ × 1 po | 1 | hot branch into mixing tee |
-| Thermometer, inline or pipe-clamp | 1 | |
+| Ball valve 1 po full-port, push-to-connect (Home Depot) | 1 | on ZW cold inlet, full open |
+| Ball valve ¾ po push-to-connect (Home Depot) | 1 | on ZW hot inlet, throttled |
+| Tee 1 po push-to-connect (SharkBite/Apollo, Home Depot) | 1 | mixing, → ZW outlet line |
+| Réducteur ¾ × 1 po push-to-connect (Home Depot) | 1 | hot branch into mixing tee |
 
 ## Bib → station
 
