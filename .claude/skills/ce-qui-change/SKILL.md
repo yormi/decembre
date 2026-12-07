@@ -11,3 +11,6 @@ description: Write or confirm the "## Ce qui change" bullets of a Décembre PR (
 - Keep the `## Ce qui change` heading on every edit.
 - No PR → ask Guillaume for bullets + title.
 - PR exists → show bullets verbatim → ask what to change → `gh pr edit <N> --body ...`.
+
+## Files
+- lessons.md: read before starting
