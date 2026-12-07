@@ -18,3 +18,6 @@ description: Build or edit a parts purchase list or store cart for Décembre bui
 - Part only served a removed item → drop it.
 - On-hand status → `Flood Irrigation/on-hand.md` only.
 - Cart: read every line + cart total before reporting; else say "list estimate". End with "I haven't checked out."
+
+## Files
+- lessons.md: read before building a list
