@@ -416,3 +416,32 @@ Isolant: nursery PEX.
 |---|---|---|---|
 | [Collier inox 304 19–29 mm, 20-pack](https://www.amazon.ca/dp/B091GJWGHQ) | 9 | 12,59 | 113,31 |
 | [HORTIPOTS top-hat grommet ¼ in, 25-pack](https://www.amazon.ca/HORTIPOTS-Grommet-Hydroponic-Systems-Irrigation/dp/B07MDNB45Y) | 1 | 14,95 | 14,95 |
+
+
+## 2026-12-02 — Dubois (order #333899)
+
+| Item | Code | Qty | Unit | Total ($ CA) |
+|---|---|---|---|---|
+| [Adaptateur femelle 1½ FPT × 1½ insert](https://duboisag.com/ca_fr/adaptateur-femelle-fpt-x-insert.html) | II 1435015 | 1 | 13,46 | 13,46 |
+| [Coude 90 insertion 1½ po](https://duboisag.com/ca_fr/insert-ell-90-1399.html) | II 1406015 | 3 | 5,74 | 17,22 |
+| [Adaptateur mâle 1½ MPT × 1½ insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | II 1436015 | 1 | 3,61 | 3,61 |
+| [Union PVC sch 40 1 po FPT × FPT](https://duboisag.com/ca_fr/union-fpt-sch40.html) | II 458010 | 1 | 15,03 | 15,03 |
+| [Adaptateur mâle 1 po MPT × 1 po insert](https://duboisag.com/ca_fr/adaptateur-male-mpt-x-insert.html) | II 1436010 | 2 | 2,04 | 4,08 |
+
+
+## 2026-12-05 — Home Depot
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| [Leviton 20 A flush receptacle 250 V, 6-20R](https://www.homedepot.ca/product/1000174840) | 1 | 13,27 | 13,27 |
+| [Carlon 1-gang ½ in weatherproof PVC box WPB-T050-G](https://www.homedepot.ca/product/1000161692) | 1 | 15,48 | 15,48 |
+| [Red Dot in-use cover 1-gang, large 4¼ in deep CKPL-C-CN](https://www.homedepot.ca/product/1000856797) | 1 | 22,70 | 22,70 |
+| [Leviton single receptacle plate, white 88004](https://www.homedepot.ca/product/leviton-single-receptacle-white-plate/1000154179) | 1 | 1,70 | 1,70 |
+| [LESSO ABS 2 in 90° SR elbow, all hub](https://www.homedepot.ca/product/lesso-2-in-abs-90-degree-sr-elbow-all-hub/1000421144) | 2 | 2,97 | 5,94 |
+| [Canada Tubing clear vinyl 5/16 ID × 7/16 OD, 20 ft SVHF20](https://www.homedepot.ca/product/canada-tubing-clear-vinyl-tubing-5-16-inch-inside-diameter-x-7-16-inch-outside-diameter-x-20-ft-coil/1001001954) | 1 | 9,33 | 9,33 |
+
+## 2026-12-05 — Amazon.ca
+
+| Item | Qty | Unit | Total ($ CA) |
+|---|---|---|---|
+| Reamer | 1 | ? | ? |

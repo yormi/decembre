@@ -1,12 +1,12 @@
 # Nursery fertigation station — 50 psi regulator → filter (weeks 2–4)
 
-Sits in the bib PE between the dual check and the main (`water-supply.md`). Feeds
+Sits in the supply PE between the dual check and the main (`water-supply.md`). Feeds
 zones wk 2–4; the week-1 water-only line tees off upstream of it (`water-supply.md`).
 
 ## Path
 
 - **Station:**
-    - bib PE
+    - supply PE
     → PSR-2 50 psi
     → adaptateur ¾ MPT × insert
     → PE jumper

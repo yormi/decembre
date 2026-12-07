@@ -5,16 +5,7 @@ Still to buy = build need − on hand (`../on-hand.md`).
 
 ## To buy
 
-| Item | Qty | Unit $ | Total $ | Note |
-|---|---|---|---|---|
-| [Leviton 20 A flush receptacle 250 V, 6-20R](https://www.homedepot.ca/product/1000174840) | 1 | 13,27 | 13,27 | greenhouse 240 V outlet |
-| [Carlon 1-gang ½ in weatherproof PVC box WPB-T050-G](https://www.homedepot.ca/product/1000161692) | 1 | 15,48 | 15,48 | greenhouse 240 V outlet |
-| [Red Dot in-use cover 1-gang, large 4¼ in deep CKPL-C-CN](https://www.homedepot.ca/product/1000856797) | 1 | 22,70 | 22,70 | greenhouse 240 V outlet |
-| [Leviton single receptacle plate, white 88004](https://www.homedepot.ca/product/leviton-single-receptacle-white-plate/1000154179) | 1 | 1,70 | 1,70 | greenhouse 240 V outlet; aisle 44 |
-| [LESSO ABS 2 in 90° SR elbow, all hub](https://www.homedepot.ca/product/lesso-2-in-abs-90-degree-sr-elbow-all-hub/1000421144) | 2 | 2,97 | 5,94 | greenhouse drain → sewer |
-| [Canada Tubing clear vinyl 5/16 ID × 7/16 OD, 20 ft SVHF20](https://www.homedepot.ca/product/canada-tubing-clear-vinyl-tubing-5-16-inch-inside-diameter-x-7-16-inch-outside-diameter-x-20-ft-coil/1001001954) | 1 | 9,33 | 9,33 | Dosatron suction tubes (orig. 8 × 12 mm); aisle 38 |
-
-**Subtotal: 68,42 $**. Prices homedepot.ca, 2026-12-02.
+Nothing to buy.
 
 
 ## For later

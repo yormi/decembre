@@ -11,7 +11,7 @@
     - bib → 1 po PEX → nursery → GPM
 
 - Bypass GPM clearly > valve path → fix: replace ZW1070XL in place with two-valve mix, `nursery/water-supply.md` § Source
-  mix, ~130–150 $ parts (push-to-connect).
+  mix, ~190–230 $ parts (push-to-connect).
 
 - Bypass GPM ≈ valve path → limit is upstream (main, pressure); mix swap fixes temperature
   only.

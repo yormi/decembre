@@ -9,59 +9,61 @@ text{font-family:system-ui,sans-serif;font-size:13px}
 .small{font-size:11px;fill:#555}
 .legend span{display:inline-block;margin-right:18px;font-size:13px}
 .sw{display:inline-block;width:28px;height:6px;vertical-align:middle;margin-right:6px;border-radius:3px}
-.cols{display:flex;gap:40px;align-items:flex-start}
+.cols{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
 h2{font-size:15px;margin:8px 0}
 </style></head><body>
 <h1>Nursery source mix — replace ZW1070XL in place</h1>
-<div class="sub">Push-to-connect on the existing copper stubs · no new cuts into the mains</div>
+<div class="sub">Cut copper at the valve's hot + cold inlets · push-to-connect · all 1 po</div>
 <div class="legend">
-<span><i class="sw" style="background:#b87333"></i>Existing copper</span>
-<span><i class="sw" style="background:#1565c0"></i>Cold</span>
 <span><i class="sw" style="background:#c62828"></i>Hot</span>
-<span><i class="sw" style="background:#7b1fa2"></i>Mixed 18–22 °C</span>
+<span><i class="sw" style="background:#1565c0"></i>Cold</span>
+<span><i class="sw" style="background:#7b1fa2"></i>Mixed</span>
+<span><i class="sw" style="background:#ddd"></i>White PEX</span>
 <span><i class="sw" style="background:#fff;border:1px solid #000;height:10px"></i>New part</span>
 </div>
 <div class="cols">
 <div><h2>Before</h2>
-<svg viewBox="0 0 300 420" width="300" height="420">
-<line x1="60" y1="20" x2="60" y2="180" stroke="#1565c0" stroke-width="10"/>
-<text x="10" y="16" class="lbl">Cold main</text>
-<line x1="240" y1="20" x2="240" y2="180" stroke="#c62828" stroke-width="8"/>
-<text x="200" y="16" class="lbl">Water heater</text>
-<line x1="60" y1="180" x2="110" y2="200" stroke="#1565c0" stroke-width="10"/>
-<line x1="240" y1="180" x2="190" y2="200" stroke="#c62828" stroke-width="8"/>
-<rect x="100" y="180" width="100" height="60" rx="8" fill="#eee" stroke="#555" stroke-width="2"/>
-<text x="118" y="207" class="lbl">ZW1070XL</text><text x="112" y="224" class="small">35 °C min · 10 GPM</text>
-<line x1="150" y1="240" x2="150" y2="370" stroke="#b87333" stroke-width="10"/>
-<text x="164" y="310" class="small">outlet line</text>
-<text x="100" y="395" class="lbl">→ bib → nursery</text>
+<svg viewBox="0 0 380 360" width="380" height="360">
+<line x1="10" y1="90" x2="140" y2="90" stroke="#c62828" stroke-width="10"/>
+<text x="10" y="74" class="lbl">Hot (from heater)</text>
+<line x1="240" y1="90" x2="370" y2="90" stroke="#1565c0" stroke-width="10"/>
+<text x="270" y="74" class="lbl">Cold</text>
+<rect x="140" y="60" width="100" height="60" rx="8" fill="#eee" stroke="#555" stroke-width="2"/>
+<text x="148" y="82" class="small">H</text><text x="226" y="82" class="small">C</text>
+<text x="158" y="94" class="lbl">ZW1070XL</text><text x="150" y="110" class="small">35 °C min · 10 GPM</text>
+<line x1="190" y1="120" x2="190" y2="230" stroke="#7b1fa2" stroke-width="10"/>
+<text x="200" y="175" class="small">outlet, behind cold main</text>
+<g transform="translate(190,240)"><circle r="14" fill="#fff" stroke="#555" stroke-width="2"/><line x1="-9" y1="0" x2="9" y2="0" stroke="#555" stroke-width="3"/></g>
+<text x="212" y="244" class="small">existing 1 po ball valve</text>
+<line x1="190" y1="254" x2="190" y2="340" stroke="#ccc" stroke-width="10"/>
+<text x="200" y="320" class="lbl">1 po white PEX → nursery</text>
 </svg></div>
 
 <div><h2>After</h2>
-<svg viewBox="0 0 420 420" width="420" height="420">
-<line x1="60" y1="20" x2="60" y2="230" stroke="#1565c0" stroke-width="10"/>
-<text x="10" y="16" class="lbl">Cold inlet stub</text>
-<g transform="translate(60,110)"><rect x="-20" y="-16" width="40" height="32" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#1565c0" stroke-width="4"/></g>
-<text x="88" y="106" class="lbl">1 po full-port ball valve</text><text x="88" y="121" class="small">full open</text>
-
-<line x1="300" y1="20" x2="300" y2="230" stroke="#c62828" stroke-width="8"/>
-<text x="250" y="16" class="lbl">Hot inlet stub</text>
-<g transform="translate(300,90)"><rect x="-18" y="-15" width="36" height="30" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><line x1="-10" y1="-6" x2="10" y2="6" stroke="#c62828" stroke-width="4"/></g>
-<text x="190" y="72" class="lbl">¾ po ball valve</text><text x="190" y="140" class="small">throttled, handle marked</text><text x="190" y="153" class="small">~25 % hot</text>
-<rect x="290" y="165" width="20" height="30" fill="#fff" stroke="#000" stroke-width="2"/>
-<text x="318" y="185" class="small">réducteur ¾ × 1 po</text>
-
-<line x1="60" y1="250" x2="135" y2="250" stroke="#1565c0" stroke-width="10"/>
-<line x1="60" y1="230" x2="60" y2="250" stroke="#1565c0" stroke-width="10"/>
-<line x1="300" y1="230" x2="300" y2="250" stroke="#c62828" stroke-width="8"/>
-<line x1="300" y1="250" x2="185" y2="250" stroke="#c62828" stroke-width="8"/>
-<rect x="135" y="234" width="50" height="32" rx="5" fill="#fff" stroke="#000" stroke-width="2"/>
-<text x="120" y="226" class="lbl">1 po tee (mixing)</text>
-
-<line x1="160" y1="266" x2="160" y2="370" stroke="#7b1fa2" stroke-width="10"/>
-<text x="174" y="310" class="lbl">existing outlet line</text>
-<text x="174" y="326" class="small">check 18–22 °C at station (borrowed probe)</text>
-<text x="110" y="395" class="lbl">→ bib → nursery</text>
+<svg viewBox="0 0 460 360" width="460" height="360">
+<line x1="10" y1="90" x2="200" y2="90" stroke="#c62828" stroke-width="10"/>
+<text x="10" y="64" class="lbl">Hot stub</text>
+<line x1="260" y1="90" x2="450" y2="90" stroke="#1565c0" stroke-width="10"/>
+<text x="400" y="64" class="lbl">Cold stub</text>
+<!-- hot check -->
+<g transform="translate(60,90)"><rect x="-18" y="-15" width="36" height="30" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8,-7 L8,0 L-8,7 z" fill="#c62828"/></g>
+<text x="36" y="130" class="small">check 1 po</text>
+<!-- hot ball -->
+<g transform="translate(140,90)"><rect x="-18" y="-15" width="36" height="30" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><line x1="-10" y1="-6" x2="10" y2="6" stroke="#c62828" stroke-width="4"/></g>
+<text x="104" y="130" class="small">ball 1 po</text><text x="96" y="144" class="small">throttled, marked</text>
+<!-- cold ball -->
+<g transform="translate(320,90)"><rect x="-18" y="-15" width="36" height="30" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#1565c0" stroke-width="4"/></g>
+<text x="290" y="130" class="small">ball 1 po</text><text x="290" y="144" class="small">full open</text>
+<!-- tee -->
+<rect x="200" y="72" width="60" height="36" rx="5" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="206" y="62" class="lbl">tee 1 po</text>
+<line x1="230" y1="108" x2="230" y2="230" stroke="#7b1fa2" stroke-width="10"/>
+<text x="242" y="175" class="small">existing outlet</text>
+<g transform="translate(230,240)"><circle r="14" fill="#fff" stroke="#555" stroke-width="2"/><line x1="-9" y1="0" x2="9" y2="0" stroke="#555" stroke-width="3"/></g>
+<text x="252" y="244" class="small">existing 1 po ball valve</text>
+<line x1="230" y1="254" x2="230" y2="340" stroke="#ccc" stroke-width="10"/>
+<text x="242" y="300" class="lbl">1 po white PEX → nursery</text>
+<text x="242" y="316" class="small">18–22 °C (borrowed probe)</text>
 </svg></div>
 </div>
 </body></html>
