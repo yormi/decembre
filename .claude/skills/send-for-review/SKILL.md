@@ -22,7 +22,7 @@ gh pr list --head "$BRANCH" --state open --json number,isDraft,title,body
 
 ## Step 2 — gather or confirm the bullets
 
-The `## Ce qui change` bullets ARE the Slack message. Page names in italics (`_Fertigation > Laitue_`).
+The `## Ce qui change` bullets ARE the Slack message. Format + gather/confirm: `ce-qui-change` skill.
 
 **No PR exists** → ask Guillaume for the changes as bullet points, plus a ≤70-char French title. Then:
 

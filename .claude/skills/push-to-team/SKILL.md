@@ -20,7 +20,7 @@ gh pr list --head "$BRANCH" --state open --json number,title,body
 
 ## Step 2 — gather or confirm the bullets
 
-The `## Ce qui change` bullets ARE the team message. Page names in italics.
+The `## Ce qui change` bullets ARE the team message. Format + gather/confirm: `ce-qui-change` skill.
 
 **PR exists** → show Guillaume the current `## Ce qui change` bullets verbatim and ask if he wants to change anything before sending. Edit if yes (`gh pr edit <N> --body ...`, keep the heading).
 
