@@ -1,69 +1,95 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Source mix — nursery</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:24px;color:#222}
+body{font-family:system-ui,sans-serif;margin:24px;color:#222;max-width:1100px}
 h1{font-size:20px;margin:0 0 4px}
-.sub{color:#666;font-size:13px;margin-bottom:16px}
-text{font-family:system-ui,sans-serif;font-size:13px}
+h2{font-size:15px;margin:10px 0 4px}
+.sub{color:#666;font-size:13px;margin-bottom:14px}
+text{font-family:system-ui,sans-serif}
 .lbl{font-size:12px;fill:#333}
 .small{font-size:11px;fill:#555}
-.legend span{display:inline-block;margin-right:18px;font-size:13px}
-.sw{display:inline-block;width:28px;height:6px;vertical-align:middle;margin-right:6px;border-radius:3px}
-.cols{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
-h2{font-size:15px;margin:8px 0}
+.legend span{display:inline-block;margin-right:16px;font-size:13px}
+.sw{display:inline-block;width:26px;height:6px;vertical-align:middle;margin-right:6px;border-radius:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:10px}
+.card{border:1px solid #ddd;border-radius:8px;padding:4px 12px}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:400}
+.ok{background:#e6f4ea;color:#1e7e34}.warn{background:#fff4e5;color:#a15c00}
+table{border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border:1px solid #ddd;padding:5px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.total td{font-weight:700;background:#f6f6f6}
 </style></head><body>
 <h1>Nursery source mix — replace ZW1070XL in place</h1>
-<div class="sub">Cut copper at the valve's hot + cold inlets · push-to-connect · all 1 po</div>
+<div class="sub">Cut copper at the valve's hot (left) + cold (right) inlets · all 1 po · 3 build options</div>
 <div class="legend">
-<span><i class="sw" style="background:#c62828"></i>Hot</span>
-<span><i class="sw" style="background:#1565c0"></i>Cold</span>
-<span><i class="sw" style="background:#7b1fa2"></i>Mixed</span>
-<span><i class="sw" style="background:#ddd"></i>White PEX</span>
-<span><i class="sw" style="background:#fff;border:1px solid #000;height:10px"></i>New part</span>
+<span><i class="sw" style="background:#b87333"></i>Existing copper</span>
+<span><i class="sw" style="background:#ddd"></i>PEX</span>
+<span><i class="sw" style="background:#c9a227"></i>Brass nipple</span>
+<span><i class="sw" style="background:#555"></i>Push-to-connect joint</span>
 </div>
-<div class="cols">
-<div><h2>Before</h2>
-<svg viewBox="0 0 380 360" width="380" height="360">
-<line x1="10" y1="90" x2="140" y2="90" stroke="#c62828" stroke-width="10"/>
-<text x="10" y="74" class="lbl">Hot (from heater)</text>
-<line x1="240" y1="90" x2="370" y2="90" stroke="#1565c0" stroke-width="10"/>
-<text x="270" y="74" class="lbl">Cold</text>
-<rect x="140" y="60" width="100" height="60" rx="8" fill="#eee" stroke="#555" stroke-width="2"/>
-<text x="148" y="82" class="small">H</text><text x="226" y="82" class="small">C</text>
-<text x="158" y="94" class="lbl">ZW1070XL</text><text x="150" y="110" class="small">35 °C min · 10 GPM</text>
-<line x1="190" y1="120" x2="190" y2="230" stroke="#7b1fa2" stroke-width="10"/>
-<text x="200" y="175" class="small">outlet, behind cold main</text>
-<g transform="translate(190,240)"><circle r="14" fill="#fff" stroke="#555" stroke-width="2"/><line x1="-9" y1="0" x2="9" y2="0" stroke="#555" stroke-width="3"/></g>
-<text x="212" y="244" class="small">existing 1 po ball valve</text>
-<line x1="190" y1="254" x2="190" y2="340" stroke="#ccc" stroke-width="10"/>
-<text x="200" y="320" class="lbl">1 po white PEX → nursery</text>
-</svg></div>
 
-<div><h2>After</h2>
-<svg viewBox="0 0 460 360" width="460" height="360">
-<line x1="10" y1="90" x2="200" y2="90" stroke="#c62828" stroke-width="10"/>
-<text x="10" y="64" class="lbl">Hot stub</text>
-<line x1="260" y1="90" x2="450" y2="90" stroke="#1565c0" stroke-width="10"/>
-<text x="400" y="64" class="lbl">Cold stub</text>
-<!-- hot check -->
-<g transform="translate(60,90)"><rect x="-18" y="-15" width="36" height="30" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8,-7 L8,0 L-8,7 z" fill="#c62828"/></g>
-<text x="36" y="130" class="small">check 1 po</text>
-<!-- hot ball -->
-<g transform="translate(140,90)"><rect x="-18" y="-15" width="36" height="30" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><line x1="-10" y1="-6" x2="10" y2="6" stroke="#c62828" stroke-width="4"/></g>
-<text x="104" y="130" class="small">ball 1 po</text><text x="96" y="144" class="small">throttled, marked</text>
-<!-- cold ball -->
-<g transform="translate(320,90)"><rect x="-18" y="-15" width="36" height="30" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#1565c0" stroke-width="4"/></g>
-<text x="290" y="130" class="small">ball 1 po</text><text x="290" y="144" class="small">full open</text>
-<!-- tee -->
-<rect x="200" y="72" width="60" height="36" rx="5" fill="#fff" stroke="#000" stroke-width="2"/>
-<text x="206" y="62" class="lbl">tee 1 po</text>
-<line x1="230" y1="108" x2="230" y2="230" stroke="#7b1fa2" stroke-width="10"/>
-<text x="242" y="175" class="small">existing outlet</text>
-<g transform="translate(230,240)"><circle r="14" fill="#fff" stroke="#555" stroke-width="2"/><line x1="-9" y1="0" x2="9" y2="0" stroke="#555" stroke-width="3"/></g>
-<text x="252" y="244" class="small">existing 1 po ball valve</text>
-<line x1="230" y1="254" x2="230" y2="340" stroke="#ccc" stroke-width="10"/>
-<text x="242" y="300" class="lbl">1 po white PEX → nursery</text>
-<text x="242" y="316" class="small">18–22 °C (borrowed probe)</text>
-</svg></div>
+<div class="grid">
+<div class="card"><h2>Before</h2><svg id="before" viewBox="0 0 480 250" width="100%"></svg></div>
+<div class="card"><h2>A — All push-to-connect <span class="chip warn">tee not on HD.ca</span></h2><svg id="push" viewBox="0 0 480 250" width="100%"></svg></div>
+<div class="card"><h2>B — Threaded brass <span class="chip ok">all parts at HD.ca</span></h2><svg id="threaded" viewBox="0 0 480 250" width="100%"></svg></div>
+<div class="card"><h2>C — Crimp PEX <span class="chip warn">needs 1 po crimper</span></h2><svg id="crimp" viewBox="0 0 480 250" width="100%"></svg></div>
 </div>
+
+<h2>Price (rough, ±30 %, $ CA)</h2>
+<table>
+<tr><th></th><th>A — Push</th><th>B — Threaded</th><th>C — Crimp</th></tr>
+<tr><td>Ball valves 1 po × 2</td><td>~130</td><td>~60</td><td>~50</td></tr>
+<tr><td>Check valve 1 po (hot)</td><td>~60</td><td>~35</td><td>~40</td></tr>
+<tr><td>Tee 1 po</td><td>~35</td><td>~20</td><td>~10</td></tr>
+<tr><td>Copper → new parts × 3</td><td>0</td><td>~60 push × MPT</td><td>~75 push copper × PEX</td></tr>
+<tr><td>Nipples / PEX / rings / sealant</td><td>~15</td><td>~40</td><td>~25</td></tr>
+<tr class="total"><td>Parts</td><td>~240</td><td>~215</td><td>~200</td></tr>
+<tr><td>Crimper 1 po + go/no-go gauge</td><td>—</td><td>—</td><td>+100–150 <span class="chip warn">0 if already owned</span></td></tr>
+<tr class="total"><td>Total</td><td>~240</td><td>~215</td><td>~300–350 · ~200 with own crimper</td></tr>
+</table>
+
+<script>
+const COLORS={hot:'#c62828',cold:'#1565c0',copper:'#b87333',pex:'#ddd',brass:'#c9a227'};
+const ns='http://www.w3.org/2000/svg';
+function add(svg,tag,attrs,text){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;svg.appendChild(e);return e}
+function pipe(svg,x1,y1,x2,y2,c){add(svg,'line',{x1,y1,x2,y2,stroke:COLORS[c],'stroke-width':9})}
+function joint(svg,x,y,vertical){add(svg,'rect',vertical?{x:x-9,y:y-3,width:18,height:6,fill:'#555'}:{x:x-3,y:y-9,width:6,height:18,fill:'#555'})}
+function part(svg,x,y,kind,label,sub){
+  add(svg,'rect',{x:x-17,y:y-14,width:34,height:28,rx:5,fill:'#fff',stroke:'#000','stroke-width':2});
+  if(kind==='check')add(svg,'path',{d:`M${x-7},${y-6} L${x+7},${y} L${x-7},${y+6} z`,fill:COLORS.hot});
+  if(kind==='ballHot')add(svg,'line',{x1:x-9,y1:y-5,x2:x+9,y2:y+5,stroke:COLORS.hot,'stroke-width':4});
+  if(kind==='ballCold')add(svg,'line',{x1:x-9,y1:y,x2:x+9,y2:y,stroke:COLORS.cold,'stroke-width':4});
+  add(svg,'text',{x,y:y+30,'text-anchor':'middle',class:'small'},label);
+  if(sub)add(svg,'text',{x,y:y+43,'text-anchor':'middle',class:'small'},sub);
+}
+function tee(svg,x,y,label){add(svg,'rect',{x:x-22,y:y-15,width:44,height:30,rx:5,fill:'#fff',stroke:'#000','stroke-width':2});add(svg,'text',{x,y:y-22,'text-anchor':'middle',class:'lbl'},label)}
+function option(id,link,stubLink,teeLabel,branch,note){
+  const svg=document.getElementById(id),y=60;
+  add(svg,'text',{x:10,y:24,class:'lbl'},'Hot stub');add(svg,'text',{x:470,y:24,'text-anchor':'end',class:'lbl'},'Cold stub');
+  pipe(svg,10,y,40,y,'copper');pipe(svg,440,y,470,y,'copper');
+  pipe(svg,40,y,53,y,stubLink);pipe(svg,347,y,440,y,stubLink);
+  [[87,133],[167,218],[262,313]].forEach(([a,b])=>pipe(svg,a,y,b,y,link));
+  joint(svg,40,y);joint(svg,440,y);
+  part(svg,70,y,'check','check');part(svg,150,y,'ballHot','ball','throttled');part(svg,330,y,'ballCold','ball','full open');
+  tee(svg,240,y,teeLabel);
+  if(branch){pipe(svg,240,y+15,240,y+50,branch);joint(svg,240,y+50,true);pipe(svg,240,y+50,240,y+130,'copper')}
+  else pipe(svg,240,y+15,240,y+130,'copper');
+  add(svg,'text',{x:252,y:y+110,class:'small'},'existing outlet copper');
+  add(svg,'text',{x:252,y:y+124,class:'small'},'→ ball valve → 1 po PEX → nursery');
+  add(svg,'text',{x:10,y:242,class:'small'},note);
+}
+(function(){const svg=document.getElementById('before'),y=60;
+  add(svg,'text',{x:10,y:24,class:'lbl'},'Hot (from heater)');add(svg,'text',{x:470,y:24,'text-anchor':'end',class:'lbl'},'Cold');
+  pipe(svg,10,y,175,y,'hot');pipe(svg,305,y,470,y,'cold');
+  add(svg,'rect',{x:175,y:y-30,width:130,height:60,rx:8,fill:'#eee',stroke:'#555','stroke-width':2});
+  add(svg,'text',{x:240,y:y+4,'text-anchor':'middle',class:'lbl'},'ZW1070XL');
+  add(svg,'text',{x:240,y:y+20,'text-anchor':'middle',class:'small'},'35 °C min · 10 GPM');
+  pipe(svg,240,y+30,240,y+130,'copper');
+  add(svg,'text',{x:252,y:y+110,class:'small'},'outlet copper');
+  add(svg,'text',{x:252,y:y+124,class:'small'},'→ ball valve → 1 po PEX → nursery');
+})();
+option('push','pex','copper','tee push',null,'Parts push straight onto copper · PEX pieces between');
+option('threaded','brass','brass','tee FPT brass','brass','Push × MPT adapter on each copper stub · FPT valves + tee · brass nipples');
+option('crimp','pex','pex','tee crimp','pex','Push coupling copper × PEX on each stub · crimp valves + tee · PEX between');
+</script>
 </body></html>

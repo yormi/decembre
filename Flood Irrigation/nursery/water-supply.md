@@ -4,10 +4,11 @@
 
 - **Source (mechanical room):**
     - cut copper at ZW1070XL hot (left) + cold (right) inlets → remove valve (feeds nursery only)
-    - hot stub → 1 po check valve → 1 po ball valve, throttled
-    - cold stub → 1 po ball valve, full open
+    - cut stubs back → push-to-connect directly on copper; fitting-to-fitting joints = 1 po PEX nipples
+    - hot copper stub → 1 po check valve → PEX nipple → 1 po ball valve, throttled → PEX nipple
+    - cold copper stub → 1 po ball valve, full open → PEX nipple
     → 1 po mixing tee, branch down
-    → existing outlet → 1 po ball valve → 1 po white PEX → nursery ¾ po ball valve
+    → existing outlet copper stub → 1 po ball valve → 1 po white PEX → nursery ¾ po ball valve
     - target 18–22 °C at the station (borrowed probe thermometer); set hot valve once → mark handle
     - ~25 % hot (≈ 3 GPM of 13; ≈ 105 L per 420 L fill)
 - **Feed line (weeks 2–4):**
@@ -43,6 +44,7 @@
 | Ball valve 1 po full-port, push-to-connect (Home Depot) | 1 | hot, throttled |
 | Ball valve 1 po full-port, push-to-connect (Home Depot) | 1 | cold, full open |
 | Tee 1 po push-to-connect (SharkBite/Apollo, Home Depot) | 1 | mixing, branch → existing outlet |
+| PEX 1 po, 5 pi stick (Home Depot) | 1 | 3 nipples; cut to fit on site |
 
 ## Ball valve → station
 
