@@ -21,3 +21,5 @@ description: Build or edit a parts purchase list or store cart for Décembre bui
 
 ## Files
 - lessons.md: read before building a list
+Insert after "- Look up real prices + links; never leave "~" estimates. Asked to check prices → just do it.":
+- [2026-12-09] [scope: sourcing, Canada] Part not stocked locally → redesign with in-stock parts, no US SKU. Anchor: SharkBite U374LFA US-only
