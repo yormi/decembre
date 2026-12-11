@@ -12,6 +12,7 @@ description: Build or edit a parts purchase list or store cart for Décembre bui
 - Order the spec the user names. No upgrade pitches.
 - Cost every listed part as a purchase unless told it's on hand.
 - Look up real prices + links; never leave "~" estimates. Asked to check prices → just do it.
+- [2026-12-09] [scope: sourcing] Name only locally stocked parts; missing → redesign, no US SKU. Anchor: SharkBite U374LFA US-only
 - One SKU per row; two sizes = two rows.
 - Prices pre-tax only.
 - Recheck total before reporting.
