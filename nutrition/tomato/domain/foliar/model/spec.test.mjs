@@ -557,7 +557,7 @@ describe('FP foliar recipe live-derived from pre-foliar gap chain', () => {
 //     path is captured as test.todo with the gating reason inline.
 //   - The aggregator computeFoliarStrategy is not yet in the runtime —
 //     tests assert the contract and will FAIL until coder Wave 2 ships.
-//     Per persona spec ("A test failing because the implementation is
+//     Per spec ("A test failing because the implementation is
 //     wrong is correct"), failing red is the intended state here.
 // =========================================================================
 
@@ -789,7 +789,7 @@ describe('Per-recipe coverage axis (oligo + Ca contract shape)', () => {
     // When Ca constants land on the namespace (coder Wave 2 ships
     // FOLIAR_COVERAGE_CA_NO_SURFACTANT / _WITH_SURFACTANT), this test pins
     // the half-of-sulfate invariant the derivation locks in. Until then,
-    // it fails red — which is the correct state per persona spec.
+    // it fails red — which is the correct state per spec.
     const FRT = win.FoliarRecipeTomato;
     const caNoSurf = FRT.FOLIAR_COVERAGE_CA_NO_SURFACTANT;
     const caYucca  = FRT.FOLIAR_COVERAGE_CA_WITH_SURFACTANT;
@@ -814,7 +814,7 @@ describe('Per-recipe coverage axis (oligo + Ca contract shape)', () => {
 describe('derivation — worked examples (coefficient + algorithm regressions)', () => {
   // Pin the precise input → expected output assertions from derivation.md.
   // These catch coefficient drift and algorithm-step bugs the spec headers
-  // alone don't pin (test-writer persona § "Also walk every worked example").
+  // alone don't pin ("Also walk every worked example").
 
   test('derivation — T5 Mn delivered ≈ 5.43 mg/m²/wk @ recipe 22 g, 31.5 %, 0.30 cov', () => {
     // derivation.md § "Per-element delivered mg/m²/wk vs demand at T5":

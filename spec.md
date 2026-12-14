@@ -27,8 +27,7 @@ code under `nutrition/**/spec.md` and `yield-range/**/spec.md`.
 | `app/admin/rendement/user-stories.md` | Yield Range admin page UI |
 | `yield-range/domain/doc/yield-range-calibration-2026-spring.md` | Empirical cohort observations anchoring the yield-range model |
 
-REQ-NNN ids are drawn from a single global pool — claim via
-`scripts/claim-req.sh <target-spec-path> <persona>` from the repo root.
+REQ-NNN ids are drawn from a single global pool.
 
 Domain/page specs do NOT restate these REQs — they apply by
 default unless a page opts out (with reason).
@@ -172,7 +171,7 @@ across entries.
 
 Every function name, variable name, and object-property name in JS source
 under `app/`, `nutrition/`, `yield-range/`, plus identifier references in
-backticks inside `spec.md` files and `team/**` markdown, MUST be
+backticks inside `spec.md` files, MUST be
 a full word — no abbreviations. The verifier maintains a denylist with a
 whitelist for domain terms (`cert`, `cap`, `pH`, unit suffixes `mg` / `kg` /
 `g` / `L` / `m²`, and `REQ-NNN` identifiers).
