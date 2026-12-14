@@ -22,7 +22,7 @@ gh pr list --head "$BRANCH" --state open --json number,title,body
 
 The `## Ce qui change` bullets ARE the team message. Format + gather/confirm: `ce-qui-change` skill.
 
-**PR exists** → show Guillaume the current `## Ce qui change` bullets verbatim and ask if he wants to change anything before sending. Edit if yes (`gh pr edit <N> --body ...`, keep the heading).
+**PR exists** → confirm per `ce-qui-change`.
 
 **No PR exists** → ask Guillaume what changes to communicate to the team (bullet points + a ≤70-char French title). Then create it non-draft and ensure the branch is pushed:
 
