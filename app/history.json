@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-16",
+    "date_fr": "16 décembre 2026",
+    "title": "L'app s'installe sur l'iPhone",
+    "changes": "- L'app s'installe sur l'iPhone : dans Safari, Partager → Ajouter à l'écran d'accueil → Ajouter\n- Déjà un raccourci Décembre sur ton écran d'accueil ? Supprime-le avant d'installer",
+    "url": "https://main--decembre-staging.netlify.app",
+    "pr": 14,
+    "sha": "8f387249794807766ec1fe2105fb0434f01449f2"
+  },
+  {
     "date": "2026-08-25",
     "date_fr": "25 août 2026",
     "title": "Zn en fertigation tomate/laitue + nouvelle fertigation semis",
