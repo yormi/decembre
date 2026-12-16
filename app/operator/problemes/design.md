@@ -1,0 +1,135 @@
+# Problem log — design
+
+A farm-wide log of things to fix, pinned on a map of Ferme Décembre.
+Lives in the Décembre app, "Problèmes" tab. Screen behavior: `user-stories.md`.
+
+
+## Why it exists
+
+1. **Nothing to remember.** When we build something, the small details go in the log. Nobody has to carry them or feel rushed.
+2. **The farm never slowly decays.** The team notes problems as they see them, and the number of open problems stays low and steady. Never perfect, never accumulating.
+
+**Urgent problems are not logged.** They get fixed right away.
+
+
+## Logging a problem
+
+Anyone on the team, from their phone.
+
+1. Choose the map: **Grange** or **Serre**.
+2. Tap the spot → a pin drops.
+3. Take a photo, record a voice note, or both.
+4. Save → stamped with who and when.
+
+No title, no typed description, no priority.
+
+
+## Closing a problem
+
+- Tap the pin → see the photo, play the voice note
+- **Réglé** → the pin leaves the map; who and when are stamped
+- Repair photo: optional
+
+
+## Weekly rhythm
+
+One fixed weekly slot to fix what is in the log, instead of fixing things the moment they're spotted.
+
+
+## Numbers on the screen
+
+| Number | Meaning | Good direction |
+|---|---|---|
+| À régler | Open problems, both maps | Low |
+| Signalés cette semaine | Logged since Monday | High: the team is looking |
+
+Read them together:
+
+| | Few logged | Many logged |
+|---|---|---|
+| **Few open** | Warning: probably nobody is reporting | Ideal: problems found and fixed |
+| **Many open** | Worst case: fix the logging culture first, then the backlog | Fixing can't keep up: more time in the weekly slot |
+
+
+## Making logging feel like a win
+
+- **Celebrate detection.** Problems logged is a good score, not a bad one.
+- **Credit the finder, never blame.** The app shows who spotted a problem, never who caused it.
+- **Lead by example.** Guillaume and Jordane log a lot, including their own mistakes.
+
+
+## Maps
+
+Drawn to scale in feet, in `maps.js`.
+
+
+### Greenhouse (Serre)
+
+- 108 ft east–west × 120 ft north–south; 4 bays of 30 ft, Bay 1 north → Bay 4 south
+
+| Area | Crop | Bed spacing, centre to centre |
+|---|---|---|
+| Bay 1 + first 12 ft of Bay 2 | Winter tomatoes | 6 ft |
+| Rest of Bay 2 (18 ft) | Lettuce | 42 in |
+| Bay 3 | Summer tomatoes | 6 ft |
+| Bay 4 | Winter tomatoes | 6 ft |
+
+Equipment and walking space: 8 ft strip at the west end of every bay. North → south:
+
+1. Door, Bay 1 north corner ⚠️
+2. 2 water tanks, 8 ft diameter ⚠️
+3. Fertigation station, on a 4 × 8 ft plywood mounted horizontally ⚠️
+4. Plywood, Bay 2 north-west corner: light contactors, Orisha controllers
+5. 2 folding tables
+6. 4 washing machines modified to drain lettuce
+7. Small bins catching solids before the drain
+8. Bubbler
+9. Plywood: electrical panels, Orisha controls
+10. Man door, Bay 4 south-west corner
+
+⚠️ To confirm: described at the *east* end of Bay 1, drawn *west*.
+
+
+### Barn (Grange)
+
+- Outline traced from Google Maps: about 71 × 48 ft, plus a 30 × 31 ft section at the east end
+- Nursery: lean-to on the east wall
+- Graft, cold and germination rooms: north → south along the nursery wall, position deduced from the room dimensions
+- To place: water room, garage, bathroom, offices, doors
+
+
+## Access and data
+
+- One account per person, email + password, created by Guillaume; no self sign-up
+- Logs, photos and voice notes in Supabase, readable only when signed in
+- Same accounts reusable by the procurement app
+
+
+## Decisions
+
+| Original idea | Now |
+|---|---|
+| Priority 1 / 3 / 5 | Dropped for now |
+| Aging | Dropped |
+| Bar of 10 points, green / yellow / red | Dropped with priority; open problems are counted |
+| Alerts to the team | Dropped; urgent problems are never logged |
+| Title and typed description | Dropped; voice note instead |
+| One farm map | Two maps: barn and greenhouse |
+| Closing note | Not in v1; optional repair photo only |
+
+
+## Later
+
+- Voice note transcribed to text
+- Arrows and circles drawn on photos
+- Notification to the finder: "the leak you flagged is fixed"
+- Repair history per spot (closed problems are kept, not shown)
+- Average days to fix
+- Link to procurement
+
+
+## Open questions
+
+- Which end of Bay 1: door, tanks and fertigation?
+- Where the missing barn rooms and doors go
+- Day and length of the weekly fixing slot

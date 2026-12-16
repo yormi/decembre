@@ -129,6 +129,7 @@ function setPage(page) {
   document.getElementById('section-nutriments').className = section === 'nutriments' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-effeuillage').className = section === 'effeuillage' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-laitue').className = section === 'laitue' ? 'section-btn active' : 'section-btn';
+  document.getElementById('section-problemes').className = section === 'problemes' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-irrigation').className = section === 'irrigation' ? 'section-btn active' : 'section-btn';
   document.getElementById('page-fertigation').className = page === 'fertigation' ? 'page-btn active' : 'page-btn';
   document.getElementById('page-sol').className = page === 'sol' ? 'page-btn active' : 'page-btn';
@@ -145,6 +146,7 @@ function setPage(page) {
   document.getElementById('page-historique-nutriments-content').style.display = page === 'historique-nutriments' ? 'block' : 'none';
   document.getElementById('page-croquis-content').style.display = page === 'croquis' ? 'block' : 'none';
   document.getElementById('page-laitue-content').style.display = page === 'laitue' ? 'block' : 'none';
+  document.getElementById('page-problemes-content').style.display = page === 'problemes' ? 'block' : 'none';
   // Highlight the active admin tool button
   const nutrBtn = document.getElementById('page-nutriment');
   nutrBtn.style.color = page === 'nutriment' ? 'var(--text)' : 'var(--text-muted)';
@@ -169,6 +171,7 @@ function setPage(page) {
   document.getElementById('page-toggle').style.display = (isToolPage || section !== 'nutriments') ? 'none' : 'flex';
   if (page === 'foliar') buildFoliar();
   if (page === 'week') buildWeek();
+  if (page === 'problemes') buildProblemes();
   if (page === 'nutriment') buildNutriment();
   if (page === 'historique-nutriments') buildHistoriqueNutriments();
   if (page === 'croquis') { buildCroquis(); buildYieldRange(); }
@@ -190,7 +193,7 @@ function setPage(page) {
 // Default page (fertigation) + default crop (tomato) collapse to `/` (no hash).
 // Why: lets hot-reload / bookmarks land on the same page+crop, and keeps
 // `admin` orthogonal to navigation rather than buried in a comma list.
-const PAGES = ['fertigation','sol','foliar','effeuillage','laitue','irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
+const PAGES = ['fertigation','sol','foliar','effeuillage','laitue','problemes','irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
 const DEFAULT_PAGE = 'fertigation';
 const DEFAULT_CROP = 'tomato';
 // Primary nav sections. Each operational page belongs to exactly one section;
@@ -202,9 +205,10 @@ const SECTIONS = {
   nutriments:  ['fertigation','sol','foliar'],
   effeuillage: ['effeuillage'],
   laitue:      ['laitue'],
+  problemes:   ['problemes'],
   irrigation:  ['irrigation'],
 };
-const SECTION_DEFAULT_PAGE = { nutriments: 'fertigation', effeuillage: 'effeuillage', laitue: 'laitue', irrigation: 'irrigation' };
+const SECTION_DEFAULT_PAGE = { nutriments: 'fertigation', effeuillage: 'effeuillage', laitue: 'laitue', problemes: 'problemes', irrigation: 'irrigation' };
 function sectionOf(page) {
   for (const s in SECTIONS) if (SECTIONS[s].includes(page)) return s;
   return 'nutriments';
@@ -250,7 +254,7 @@ function parseHash() {
   // Day segment — only on the laitue routine page. The Elm island reads it at
   // init (flags) and writes it back through setLaitueDay.
   const day = (page === 'laitue' && LAITUE_DAYS.includes(rest[1])) ? rest[1] : null;
-  return { admin, page, crop, recipe, day };
+  return { admin, page, crop, recipe, day, problemesView: page === 'problemes' ? rest.slice(1, 3) : [] };
 }
 const LAITUE_DAYS = ['lundi', 'mercredi', 'vendredi'];
 // Day currently shown on the laitue routine page; null = let the page pick
@@ -292,6 +296,7 @@ function syncHash() {
   }
   // Laitue day rides the second slot (the page has no crop/recipe segment).
   if (currentPage === 'laitue' && laitueDay) segs.push(laitueDay);
+  if (currentPage === 'problemes') segs.push(...problemesHashSegments());
   const newHash = segs.length ? '#' + segs.join('/') : '';
   // replaceState (vs assigning location.hash) avoids firing hashchange,
   // which would re-enter setPage in a loop.
@@ -357,14 +362,16 @@ function toggleAdmin() {
   }
   // Laitue day rides the second slot (the page has no crop/recipe segment).
   if (currentPage === 'laitue' && laitueDay) segs.push(laitueDay);
+  if (currentPage === 'problemes') segs.push(...problemesHashSegments());
   const newHash = segs.length ? '#' + segs.join('/') : '';
   history.replaceState(null, '', location.pathname + location.search + newHash);
   applyAdminMode();
 }
 window.addEventListener('hashchange', () => {
   applyAdminMode();
-  const { page, crop, recipe } = parseHash();
+  const { page, crop, recipe, problemesView } = parseHash();
   const allowed = !ADMIN_PAGES.includes(page) || isAdmin();
+  if (page === 'problemes') setProblemesView(...problemesView);
   if (allowed && page !== currentPage) setPage(page);
   if (crop) {
     if (page === 'diagnostic' && crop !== diagCrop) setDiagCrop(crop);
@@ -386,6 +393,10 @@ window.addEventListener('hashchange', () => {
   // Keep the laitue day segment the Elm island read at init, so the first
   // syncHash doesn't strip it back out of the URL.
   laitueDay = initialize.day;
+  const [problemesMap, problemeId] = initialize.problemesView;
+  if (PROBLEMES_MAPS[problemesMap]) problemes.map = problemesMap;
+  problemes.selectedId = problemeId || null;
+  document.getElementById('section-problemes').style.display = PROBLEMES_AVAILABLE ? '' : 'none';
   if (initialize.crop) {
     if (initialize.page === 'diagnostic') diagCrop = initialize.crop;
     else if (initialize.page === 'nutriment') nutrCrop = initialize.crop;
