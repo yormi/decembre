@@ -17,25 +17,36 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Barn drawn east up, so the rooms stay readable at phone width
 
+- Edge to edge on a phone; fits the window height on a computer
+
+- Pinch or + / − → zoom up to 5×, drag → move; labels and pins keep their size
+
+- Labels: bay numbers and barn rooms only; equipment names appear past 1.5×
+
+- Pins = small dots
+
 
 ## log
 
 - Tap the map → pin; tap elsewhere → pin moves
 
-- Photo and voice note, at least one of the two → **Enregistrer**
+- One step at a time: voice note (stops at 30 s) → photo with a finger pointing at the problem → **Enregistrer**; both required
+
+- After saving: voice note transcribed, title written from it (`describe-problem.ts`); a failure is retried at the next visit
 
 - Who and when stamped by the database
 
 
 ## follow up
 
-- Tap a pin or a list row → photo, voice note, who, when
+- Tap a pin or a list row → title, transcript, photo, voice note, who, when
 
-- **Réglé**, optional repair photo → pin leaves the map; who and when stamped by the database
+- **Réglé** → pin leaves the map; who and when stamped by the database
 
 - Counts: open problems on both maps · logged since Monday
 
 
 ## Out of scope
 
-Priority, aging, alerts, transcription, drawing on photos, notification when fixed.
+Priority, aging, alerts, drawing on photos, notification when fixed,
+repair photo or note.

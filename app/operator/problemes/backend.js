@@ -1,4 +1,5 @@
-// Both backends expose: isSignedIn, signIn, list, create, fix.
+// Both backends expose: isSignedIn, signIn, list, create, describe, fix.
+// describe(id) transcribes the voice note and writes the title.
 // list() → open problems + those logged this week, media as playable URLs.
 
 const PROBLEMES_CONFIGURED = !!(PROBLEMES_SUPABASE_URL && PROBLEMES_SUPABASE_KEY);
@@ -27,7 +28,6 @@ async function createSupabaseBackend() {
   const bucket = client.storage.from('problems');
   const unwrap = ({ data, error }) => { if (error) throw error; return data; };
   const upload = async (path, blob) => {
-    if (!blob) return null;
     unwrap(await bucket.upload(path, blob, { contentType: blob.type.split(';')[0] }));
     return path;
   };
@@ -39,7 +39,7 @@ async function createSupabaseBackend() {
         .or(`fixed_at.is.null,logged_at.gte.${problemesWeekStart().toISOString()}`)
         .order('logged_at', { ascending: false }));
       const paths = rows.filter(row => !row.fixed_at)
-        .flatMap(row => [row.photo_path, row.voice_path]).filter(Boolean);
+        .flatMap(row => [row.photo_path, row.voice_path]);
       const signed = paths.length ? unwrap(await bucket.createSignedUrls(paths, 12 * 3600)) : [];
       const urls = Object.fromEntries(signed.map(entry => [entry.path, entry.signedUrl]));
       return rows.map(row => ({ ...row, photo: urls[row.photo_path], voice: urls[row.voice_path] }));
@@ -53,10 +53,8 @@ async function createSupabaseBackend() {
       ]);
       unwrap(await client.from('problems').insert({ id, map, x, y, photo_path, voice_path }));
     },
-    fix: async (id, photo) => {
-      const path = await upload(`${id}/fix-${crypto.randomUUID()}`, photo);
-      unwrap(await client.rpc('fix_problem', { problem_id: id, photo_path: path }));
-    },
+    describe: async id => { unwrap(await client.functions.invoke('describe-problem', { body: { id } })); },
+    fix: async id => { unwrap(await client.rpc('fix_problem', { problem_id: id })); },
   };
 }
 
@@ -65,9 +63,9 @@ function createDemoBackend() {
   const hoursAgo = hours => new Date(Date.now() - hours * 3600e3).toISOString();
   const photo = 'apple-touch-icon.png';
   const rows = [
-    { id: 'demo-1', map: 'serre', x: 30, y: 52, photo, logged_by: 'exemple', logged_at: hoursAgo(3) },
-    { id: 'demo-2', map: 'serre', x: 82, y: 104, photo, logged_by: 'exemple', logged_at: hoursAgo(200) },
-    { id: 'demo-3', map: 'grange', x: 14, y: 8, photo, logged_by: 'exemple', logged_at: hoursAgo(50) },
+    { id: 'demo-1', map: 'serre', x: 30, y: 52, photo, title: 'Raccord qui fuit', transcript: "Exemple : le raccord au bout de la planche fuit un peu quand l'irrigation part.", logged_by: 'exemple', logged_at: hoursAgo(3) },
+    { id: 'demo-2', map: 'serre', x: 82, y: 104, photo, title: 'Attache de plant cassée', transcript: 'Exemple : une attache a lâché, le plant penche dans l’allée.', logged_by: 'exemple', logged_at: hoursAgo(200) },
+    { id: 'demo-3', map: 'grange', x: 14, y: 8, photo, title: 'Porte qui colle', transcript: 'Exemple : la porte colle, il faut pousser fort pour ouvrir.', logged_by: 'exemple', logged_at: hoursAgo(50) },
   ];
   return {
     isSignedIn: async () => true,
@@ -76,8 +74,12 @@ function createDemoBackend() {
     create: async ({ map, x, y, photo, voice }) => {
       rows.unshift({
         id: crypto.randomUUID(), map, x, y, logged_by: 'exemple', logged_at: new Date().toISOString(),
-        photo: photo && URL.createObjectURL(photo), voice: voice && URL.createObjectURL(voice),
+        photo: URL.createObjectURL(photo), voice: URL.createObjectURL(voice),
       });
+    },
+    describe: async id => {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      Object.assign(rows.find(row => row.id === id), { title: 'Titre automatique (démo)', transcript: 'La transcription apparaîtra ici.' });
     },
     fix: async id => { rows.find(row => row.id === id).fixed_at = new Date().toISOString(); },
   };

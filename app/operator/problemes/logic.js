@@ -4,6 +4,8 @@ const PROBLEMES_ICONS = {
   close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
   microphone: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  minus: '<path d="M5 12h14"/>',
   stop: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
 };
 const problemesIcon = name =>
@@ -11,15 +13,19 @@ const problemesIcon = name =>
 const problemesEscape = text =>
   String(text).replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
 
+const PROBLEMES_VOICE_SECONDS = 30;
+
 const problemes = {
   backend: null,
   signedIn: false,
   rows: null,
   map: 'serre',
+  zoom: 1,
   selectedId: null,
   draft: null,        // { x, y, photo, voice, photoUrl, voiceUrl }
-  fixPhoto: null,
   recorder: null,
+  describing: new Set(),
+  describeTried: new Set(),
   busy: false,
   error: '',
 };
@@ -32,9 +38,9 @@ function setProblemesView(map, selectedId) {
   if (!PROBLEMES_MAPS[map]) map = problemes.map;
   if (map === problemes.map && (selectedId || null) === problemes.selectedId) return;
   problemesDiscardDraft();
+  if (map !== problemes.map) problemes.zoom = 1;
   problemes.map = map;
   problemes.selectedId = selectedId || null;
-  problemes.fixPhoto = null;
   problemes.error = '';
   renderProblemes();
   syncHash();
@@ -54,6 +60,7 @@ async function buildProblemes() {
     problemes.error = 'Connexion impossible. Vérifie le réseau.';
   }
   renderProblemes();
+  problemesDescribePending();
 }
 
 function renderProblemes() {
@@ -84,50 +91,81 @@ function renderProblemesBody() {
   }
   const open = openProblemes();
   const loggedThisWeek = problemes.rows.filter(row => new Date(row.logged_at) >= problemesWeekStart()).length;
+  const ratio = (PROBLEMES_MAPS[problemes.map].height / PROBLEMES_MAPS[problemes.map].width + 0.1) / 1.1;
+  const previousView = document.getElementById('problemes-view');
+  const scroll = previousView && previousView.dataset.map === problemes.map ? [previousView.scrollLeft, previousView.scrollTop] : [0, 0];
   const onMap = open.filter(row => row.map === problemes.map);
   body.innerHTML = `
     <div class="crop-toggle">${Object.entries(PROBLEMES_MAPS).map(([key, map]) =>
       `<button class="crop-btn ${key === problemes.map ? 'active' : ''}" onclick="setProblemesView('${key}')">${map.label}</button>`).join('')}
     </div>
-    <div class="problemes-counts"><span><b>${open.length}</b>à régler</span><span><b>${loggedThisWeek}</b>signalés cette semaine</span></div>
-    ${problemesMapSvg(onMap)}
-    <div>${onMap.map(problemesRow).join('')}</div>`;
+    <div class="problemes-counts"><span><b>${open.length}</b>à régler</span><span><b>${loggedThisWeek}</b>signalés cette semaine</span>
+      <div class="problemes-zoom">
+        <button onclick="problemesSetZoom(problemes.zoom * 1.6)" aria-label="Agrandir">${problemesIcon('plus')}</button>
+        <button onclick="problemesSetZoom(problemes.zoom / 1.6)" aria-label="Réduire">${problemesIcon('minus')}</button>
+      </div>
+    </div>
+    <div class="problemes-stage" style="--ratio:${ratio}">
+      <div id="problemes-view" class="problemes-view" data-map="${problemes.map}" style="--zoom:${problemes.zoom}">${problemesMapSvg(onMap)}</div>
+    </div>
+    <div class="problemes-list">${onMap.map(problemesRow).join('')}</div>`;
+  const view = document.getElementById('problemes-view');
+  view.style.setProperty('--steady', Math.min(1, 400 / view.clientWidth));
+  view.classList.toggle('zoomed', problemes.zoom > 1.5);
+  [view.scrollLeft, view.scrollTop] = scroll;
+  problemesWirePinch(view);
 }
 
+const PROBLEMES_MAX_ZOOM = 5;
+
+// Text and pins keep their screen size while the drawing zooms (--zoom).
 function problemesMapSvg(rows) {
   const map = PROBLEMES_MAPS[problemes.map];
   const margin = map.width * 0.05;
   const unit = (map.width + 2 * margin) / 100;
-  const zones = map.zones.map(zone => `
-    <rect class="zone-${zone.kind}" x="${zone.x}" y="${zone.y}" width="${zone.width}" height="${zone.height}"/>${problemesBeds(zone)}
-    ${zone.label ? `<text x="${zone.x + zone.width / 2}" y="${zone.y + zone.height / 2}" font-size="${3 * unit}">${zone.label}</text>` : ''}`).join('');
-  const bays = (map.bayLines || []).map(y => `<line class="bay-line" x1="0" x2="${map.width}" y1="${y}" y2="${y}"/>`).join('')
-    + (map.bayLabels || []).map((y, index) => `<text x="${map.width - 6 * unit}" y="${y}" font-size="${2.6 * unit}">Baie ${index + 1}</text>`).join('');
-  const equipment = (map.equipment || []).map(item => {
-    const shape = item.kind === 'tank'
-      ? `<circle class="item-tank" cx="${item.x + item.width / 2}" cy="${item.y + item.height / 2}" r="${item.width / 2}"/>`
-      : `<rect class="item-${item.kind}" x="${item.x}" y="${item.y}" width="${item.width}" height="${item.height}"/>`;
-    const label = item.label
-      ? `<text class="item-label" x="9.5" y="${item.labelY || item.y + item.height / 2}" font-size="${2.7 * unit}">${item.label}</text>` : '';
-    return shape + label;
-  }).join('');
-  const north = map.north === 'up'
-    ? `<text x="${map.width / 2}" y="${-margin / 2}" font-size="${3 * unit}">↑ N</text>`
-    : `<text x="${map.width - 5 * unit}" y="${4 * unit}" font-size="${3 * unit}">← N</text>`;
-  const pin = (x, y, className, attributes) =>
-    `<g class="problemes-pin ${className}" ${attributes}><circle cx="${x}" cy="${y}" r="${5 * unit}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${2.2 * unit}" stroke-width="${0.6 * unit}"/></g>`;
-  const pins = rows.map(row => pin(Number(row.x), Number(row.y), row.id === problemes.selectedId ? 'selected' : '',
-    `data-id="${problemesEscape(row.id)}"`)).join('');
-  const draft = problemes.draft ? pin(problemes.draft.x, problemes.draft.y, 'draft', 'pointer-events="none"') : '';
-  return `<svg class="problemes-map" viewBox="${-margin} ${-margin} ${map.width + 2 * margin} ${map.height + 2 * margin}" role="img" aria-label="Carte : ${map.label}" onclick="problemesMapTapped(event)">${zones}${bays}${equipment}${north}${pins}${draft}</svg>`;
+  const atPoint = (x, y, className, attributes, content) =>
+    `<g transform="translate(${x} ${y})" class="${className}" ${attributes}><g class="problemes-steady">${content}</g></g>`;
+  const label = ({ x, y, text, anchor = 'middle', zoomed }) => atPoint(x, y, zoomed ? 'zoomed-label' : '', '',
+    `<text font-size="${2.7 * unit}" text-anchor="${anchor}">${text}</text>`);
+  const pin = (x, y, className, attributes) => atPoint(x, y, `problemes-pin ${className}`, attributes,
+    `<circle r="${5 * unit}" fill="transparent"/><circle class="dot" r="${1.3 * unit}" stroke-width="${0.35 * unit}"/>`);
+  return `<svg class="problemes-map" viewBox="${-margin} ${-margin} ${map.width + 2 * margin} ${map.height + 2 * margin}" role="img" aria-label="Carte : ${map.label}" onclick="problemesMapTapped(event)">
+    <defs>${PROBLEMES_PATTERNS}</defs>
+    ${map.drawing}${map.labels.map(label).join('')}
+    ${rows.map(row => pin(Number(row.x), Number(row.y), row.id === problemes.selectedId ? 'selected' : '', `data-id="${problemesEscape(row.id)}"`)).join('')}
+    ${problemes.draft ? pin(problemes.draft.x, problemes.draft.y, 'draft', 'pointer-events="none"') : ''}</svg>`;
 }
 
-function problemesBeds(zone) {
-  if (!zone.spacing) return '';
-  const count = Math.floor(zone.height / zone.spacing);
-  const start = zone.y + (zone.height - (count - 1) * zone.spacing) / 2;
-  return Array.from({ length: count }, (_, index) =>
-    `<line class="bed" x1="${zone.x + 1}" x2="${zone.x + zone.width - 1}" y1="${start + index * zone.spacing}" y2="${start + index * zone.spacing}"/>`).join('');
+// Zooms around a screen point (default: centre of the map view).
+function problemesSetZoom(zoom, clientX, clientY) {
+  const view = document.getElementById('problemes-view');
+  const box = view.getBoundingClientRect();
+  const offsetX = clientX === undefined ? box.width / 2 : clientX - box.left;
+  const offsetY = clientY === undefined ? box.height / 2 : clientY - box.top;
+  const next = Math.min(PROBLEMES_MAX_ZOOM, Math.max(1, zoom));
+  const ratio = next / problemes.zoom;
+  const left = (view.scrollLeft + offsetX) * ratio - offsetX;
+  const top = (view.scrollTop + offsetY) * ratio - offsetY;
+  problemes.zoom = next;
+  view.style.setProperty('--zoom', next);
+  view.classList.toggle('zoomed', next > 1.5);
+  view.scrollLeft = left;
+  view.scrollTop = top;
+}
+
+function problemesWirePinch(view) {
+  let start = null;
+  const distance = ([first, second]) => Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY);
+  view.addEventListener('touchstart', event => {
+    start = event.touches.length === 2 ? { distance: distance(event.touches), zoom: problemes.zoom } : null;
+  }, { passive: true });
+  view.addEventListener('touchmove', event => {
+    if (!start || event.touches.length !== 2) return;
+    event.preventDefault();
+    const [first, second] = event.touches;
+    problemesSetZoom(start.zoom * distance(event.touches) / start.distance,
+      (first.clientX + second.clientX) / 2, (first.clientY + second.clientY) / 2);
+  }, { passive: false });
 }
 
 function problemesWho(row) {
@@ -138,9 +176,8 @@ function problemesWhen(row) {
 }
 
 function problemesRow(row) {
-  const media = row.photo ? `<img src="${problemesEscape(row.photo)}" alt="" loading="lazy">` : problemesIcon('microphone');
   return `<button class="problemes-row" data-id="${problemesEscape(row.id)}" onclick="setProblemesView(problemes.map, this.dataset.id)">
-    ${media}<span>${problemesWho(row)}<small>${problemesWhen(row)}</small></span></button>`;
+    <img src="${problemesEscape(row.photo)}" alt="" loading="lazy"><span><b>${problemesTitle(row)}</b><small>${problemesWho(row)} · ${problemesWhen(row)}</small></span></button>`;
 }
 
 function renderProblemesSheet() {
@@ -153,6 +190,13 @@ function renderProblemesSheet() {
   body.style.paddingBottom = visible ? sheet.offsetHeight + 'px' : '';
   const pin = visible && body.querySelector('.problemes-pin.draft, .problemes-pin.selected');
   if (!pin) return;
+  const view = document.getElementById('problemes-view');
+  const viewBox = view.getBoundingClientRect();
+  const before = pin.getBoundingClientRect();
+  if (before.left < viewBox.left || before.right > viewBox.right || before.top < viewBox.top || before.bottom > viewBox.bottom) {
+    view.scrollLeft += before.left - viewBox.left - viewBox.width / 2;
+    view.scrollTop += before.top - viewBox.top - viewBox.height / 2;
+  }
   const box = pin.getBoundingClientRect();
   const hiddenBy = box.bottom + 16 - (window.innerHeight - sheet.offsetHeight);
   if (hiddenBy > 0) window.scrollBy({ top: hiddenBy, behavior: 'smooth' });
@@ -164,29 +208,65 @@ const problemesSheetHead = content =>
 const problemesSheetError = () =>
   problemes.error ? `<div class="problemes-error" role="alert">${problemes.error}</div>` : '';
 
+// One step at a time: voice note → photo → save.
 function problemesDraftSheet() {
   const { photoUrl, voiceUrl } = problemes.draft;
-  const recording = !!problemes.recorder;
-  const ready = (photoUrl || voiceUrl) && !recording && !problemes.busy;
-  return `${problemesSheetHead('Nouveau problème')}
-    <div class="problemes-capture">
-      <button class="problemes-tool" onclick="problemesPickPhoto()" aria-label="Photo" ${problemes.busy ? 'disabled' : ''}>${photoUrl ? `<img src="${photoUrl}" alt="">` : problemesIcon('camera') + 'Photo'}</button>
-      <button class="problemes-tool ${recording ? 'recording' : ''}" onclick="problemesToggleRecording()" ${problemes.busy ? 'disabled' : ''}>${recording
-        ? problemesIcon('stop') + '<span id="problemes-timer">0:00</span>'
-        : problemesIcon('microphone') + (voiceUrl ? 'Recommencer' : 'Note vocale')}</button>
-    </div>
-    ${voiceUrl && !recording ? `<audio controls src="${voiceUrl}"></audio>` : ''}
+  if (problemes.recorder || !voiceUrl) return problemesVoiceStep();
+  if (!photoUrl) return `${problemesSheetHead('')}
+    <div class="problemes-ask">Prends une photo avec un doigt qui pointe le problème</div>
+    <button class="problemes-round" onclick="problemesPickPhoto()" aria-label="Prendre la photo">${problemesIcon('camera')}</button>
     ${problemesSheetError()}
-    <button class="problemes-primary" onclick="problemesSave()" ${ready ? '' : 'disabled'}>${problemes.busy ? 'Envoi…' : 'Enregistrer'}</button>`;
+    <button class="problemes-link" onclick="problemesToggleRecording()">Refaire la note vocale</button>`;
+  const disabled = problemes.busy ? 'disabled' : '';
+  return `${problemesSheetHead('')}
+    <img class="problemes-photo" src="${photoUrl}" alt="Photo du problème">
+    <audio controls src="${voiceUrl}"></audio>
+    ${problemesSheetError()}
+    <button class="problemes-primary" onclick="problemesSave()" ${disabled}>${problemes.busy ? 'Envoi…' : 'Enregistrer'}</button>
+    <button class="problemes-link" onclick="problemesPickPhoto()" ${disabled}>Reprendre la photo</button>`;
+}
+
+function problemesVoiceStep() {
+  const recording = !!problemes.recorder;
+  return `${problemesSheetHead('')}
+    <div class="problemes-ask">Décris le problème en 30 secondes</div>
+    <button class="problemes-round ${recording ? 'recording' : ''}" onclick="problemesToggleRecording()" aria-label="${recording ? 'Arrêter' : 'Enregistrer la note vocale'}">${problemesIcon(recording ? 'stop' : 'microphone')}</button>
+    <div class="problemes-timer" id="problemes-timer">${recording ? PROBLEMES_VOICE_SECONDS + ' s' : ''}</div>
+    ${problemesSheetError()}`;
+}
+
+function problemesTitle(row) {
+  if (row.title) return problemesEscape(row.title);
+  return problemes.describing.has(row.id) ? 'Transcription…' : 'Note vocale';
 }
 
 function problemesDetailSheet(row) {
   return `${problemesSheetHead(`${problemesWho(row)} · ${problemesWhen(row)}`)}
+    <div class="problemes-title">${problemesTitle(row)}</div>
+    ${row.transcript ? `<p class="problemes-transcript">${problemesEscape(row.transcript)}</p>` : ''}
     ${row.photo ? `<img class="problemes-photo" src="${problemesEscape(row.photo)}" alt="Photo du problème">` : ''}
     ${row.voice ? `<audio controls src="${problemesEscape(row.voice)}"></audio>` : ''}
     ${problemesSheetError()}
-    <button class="problemes-primary" onclick="problemesFix()" ${problemes.busy ? 'disabled' : ''}>${problemes.busy ? 'Envoi…' : 'Réglé'}</button>
-    <button class="problemes-link" onclick="problemesPickPhoto()" ${problemes.busy ? 'disabled' : ''}>${problemes.fixPhoto ? 'Photo de la réparation ajoutée ✓' : 'Ajouter une photo de la réparation'}</button>`;
+    <button class="problemes-primary" onclick="problemesFix()" ${problemes.busy ? 'disabled' : ''}>${problemes.busy ? 'Envoi…' : 'Réglé'}</button>`;
+}
+
+// Titles every problem still without one; also catches up after a failure, once
+// per visit. Redraws only the page body, so an open sheet isn't interrupted.
+async function problemesDescribePending() {
+  const pending = openProblemes().filter(row => !row.title && !problemes.describeTried.has(row.id));
+  await Promise.all(pending.map(async ({ id }) => {
+    problemes.describeTried.add(id);
+    problemes.describing.add(id);
+    renderProblemesBody();
+    try {
+      await problemes.backend.describe(id);
+      problemes.rows = await problemes.backend.list();
+    } catch (error) {
+      console.error(error);
+    }
+    problemes.describing.delete(id);
+    renderProblemesBody();
+  }));
 }
 
 async function problemesSignIn(event) {
@@ -214,7 +294,6 @@ function problemesMapTapped(event) {
   const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
   const position = { x: Math.round(point.x * 10) / 10, y: Math.round(point.y * 10) / 10 };
   problemes.selectedId = null;
-  problemes.fixPhoto = null;
   problemes.error = '';
   if (problemes.draft) {
     // Only the pin moves: redrawing the sheet would reset a running recording's timer.
@@ -241,7 +320,6 @@ function problemesCloseSheet() {
   if (problemes.busy) return;
   problemesDiscardDraft();
   problemes.selectedId = null;
-  problemes.fixPhoto = null;
   problemes.error = '';
   renderProblemes();
   syncHash();
@@ -256,15 +334,12 @@ async function problemesPhotoPicked(input) {
   input.value = '';
   if (!file) return;
   const target = problemes.draft;
-  const selectedId = problemes.selectedId;
   try {
     const photo = await problemesShrinkPhoto(file);
     if (target && target === problemes.draft) {
       if (target.photoUrl) URL.revokeObjectURL(target.photoUrl);
       target.photo = photo;
       target.photoUrl = URL.createObjectURL(photo);
-    } else if (selectedId && selectedId === problemes.selectedId) {
-      problemes.fixPhoto = photo;
     }
     problemes.error = '';
   } catch (error) {
@@ -325,7 +400,8 @@ async function problemesToggleRecording() {
   recorder.timer = setInterval(() => {
     const seconds = Math.floor((Date.now() - startedAt) / 1000);
     const timer = document.getElementById('problemes-timer');
-    if (timer) timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    if (timer) timer.textContent = Math.max(0, PROBLEMES_VOICE_SECONDS - seconds) + ' s';
+    if (seconds >= PROBLEMES_VOICE_SECONDS) problemesStopRecorder();
   }, 250);
 }
 
@@ -355,6 +431,6 @@ function problemesSave() {
 }
 
 function problemesFix() {
-  const { selectedId, fixPhoto } = problemes;
-  return problemesSubmit(() => problemes.backend.fix(selectedId, fixPhoto));
+  const { selectedId } = problemes;
+  return problemesSubmit(() => problemes.backend.fix(selectedId));
 }

@@ -6,14 +6,15 @@ create table public.problems (
   map text not null check (map in ('grange', 'serre')),
   x real not null,
   y real not null,
-  photo_path text,
-  voice_path text,
+  photo_path text not null,
+  voice_path text not null,
+  -- Filled by the describe-problem function.
+  title text,
+  transcript text,
   logged_by text not null default split_part(auth.jwt() ->> 'email', '@', 1),
   logged_at timestamptz not null default now(),
   fixed_by text,
-  fixed_at timestamptz,
-  fix_photo_path text,
-  check (photo_path is not null or voice_path is not null)
+  fixed_at timestamptz
 );
 
 alter table public.problems enable row level security;
@@ -24,12 +25,11 @@ grant insert (id, map, x, y, photo_path, voice_path) on public.problems to authe
 create policy "team reads" on public.problems for select to authenticated using (true);
 create policy "team logs" on public.problems for insert to authenticated with check (true);
 
-create function public.fix_problem(problem_id uuid, photo_path text)
+create function public.fix_problem(problem_id uuid)
 returns void language sql security definer set search_path = '' as $$
   update public.problems
   set fixed_at = now(),
-      fixed_by = split_part(auth.jwt() ->> 'email', '@', 1),
-      fix_photo_path = fix_problem.photo_path
+      fixed_by = split_part(auth.jwt() ->> 'email', '@', 1)
   where id = problem_id and fixed_at is null;
 $$;
 revoke all on function public.fix_problem from public, anon;

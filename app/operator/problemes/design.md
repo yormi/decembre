@@ -18,17 +18,19 @@ Anyone on the team, from their phone.
 
 1. Choose the map: **Grange** or **Serre**.
 2. Tap the spot → a pin drops.
-3. Take a photo, record a voice note, or both.
-4. Save → stamped with who and when.
+3. Describe the problem out loud, 30 seconds maximum.
+4. Take a photo with a finger pointing at the problem.
+5. Save → stamped with who and when.
+6. The app transcribes the voice note and writes a short title.
 
-No title, no typed description, no priority.
+Nothing to type, no priority.
 
 
 ## Closing a problem
 
-- Tap the pin → see the photo, play the voice note
+- Tap the pin → see the title, transcript and photo, play the voice note
 - **Réglé** → the pin leaves the map; who and when are stamped
-- Repair photo: optional
+- No photo, no note
 
 
 ## Weekly rhythm
@@ -60,7 +62,7 @@ Read them together:
 
 ## Maps
 
-Drawn to scale in feet, in `maps.js`.
+Illustrated top view, beds as plain pale strips, one color per crop (winter and summer tomatoes differ), to scale in feet, as large as the screen allows, with zoom. Drawn in `maps.js`.
 
 
 ### Greenhouse (Serre)
@@ -70,24 +72,27 @@ Drawn to scale in feet, in `maps.js`.
 | Area | Crop | Bed spacing, centre to centre |
 |---|---|---|
 | Bay 1 + first 12 ft of Bay 2 | Winter tomatoes | 6 ft |
-| Rest of Bay 2 (18 ft) | Lettuce | 42 in |
+| Rest of Bay 2 (18 ft) | Lettuce; northernmost bed = 16 white xTrays, 3 × 6 ft, end to end | 42 in |
 | Bay 3 | Summer tomatoes | 6 ft |
 | Bay 4 | Winter tomatoes | 6 ft |
 
-Equipment and walking space: 8 ft strip at the west end of every bay. North → south:
+**East end of Bay 1**, north → south:
 
-1. Door, Bay 1 north corner ⚠️
-2. 2 water tanks, 8 ft diameter ⚠️
-3. Fertigation station, on a 4 × 8 ft plywood mounted horizontally ⚠️
-4. Plywood, Bay 2 north-west corner: light contactors, Orisha controllers
-5. 2 folding tables
-6. 4 washing machines modified to drain lettuce
-7. Small bins catching solids before the drain
-8. Bubbler
-9. Plywood: electrical panels, Orisha controls
-10. Man door, Bay 4 south-west corner
+1. Door, north-east corner
+2. 2 water tanks, 8 ft diameter
+3. Fertigation station, on a 4 × 8 ft plywood mounted horizontally
 
-⚠️ To confirm: described at the *east* end of Bay 1, drawn *west*.
+**West side**, 8 ft free in every bay for equipment and walking, north → south:
+
+1. Plywood, Bay 2 north-west corner: light contactors, Orisha controllers
+2. 2 folding tables, Bay 2 south-west corner
+3. Small shelves
+4. 2 folding tables
+5. 4 washing machines modified to drain lettuce
+6. Small bins catching solids before the drain
+7. Bubbler
+8. Plywood: electrical panels, Orisha controls
+9. Man door, Bay 4 south-west corner
 
 
 ### Barn (Grange)
@@ -102,6 +107,7 @@ Equipment and walking space: 8 ft strip at the west end of every bay. North → 
 
 - One account per person, email + password, created by Guillaume; no self sign-up
 - Logs, photos and voice notes in Supabase, readable only when signed in
+- Voice notes sent to OpenAI for the transcript and title
 - Same accounts reusable by the procurement app
 
 
@@ -113,15 +119,14 @@ Equipment and walking space: 8 ft strip at the west end of every bay. North → 
 | Aging | Dropped |
 | Bar of 10 points, green / yellow / red | Dropped with priority; open problems are counted |
 | Alerts to the team | Dropped; urgent problems are never logged |
-| Title and typed description | Dropped; voice note instead |
+| Typed title and description | Voice note; transcript and title are automatic |
+| Arrows and circles drawn on photos | A finger pointing in the photo |
 | One farm map | Two maps: barn and greenhouse |
-| Closing note | Not in v1; optional repair photo only |
+| Photo and note when closing | Dropped; just marked fixed |
 
 
 ## Later
 
-- Voice note transcribed to text
-- Arrows and circles drawn on photos
 - Notification to the finder: "the leak you flagged is fixed"
 - Repair history per spot (closed problems are kept, not shown)
 - Average days to fix
@@ -130,6 +135,5 @@ Equipment and walking space: 8 ft strip at the west end of every bay. North → 
 
 ## Open questions
 
-- Which end of Bay 1: door, tanks and fertigation?
 - Where the missing barn rooms and doors go
 - Day and length of the weekly fixing slot
