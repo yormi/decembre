@@ -36,7 +36,7 @@ EOF
 )"
 ```
 
-**PR exists** → show Guillaume the current `## Ce qui change` bullets verbatim and ask if he wants to change anything. If yes, edit (keep the heading):
+**PR exists** → confirm per `ce-qui-change`.
 
 ```bash
 gh pr edit <N> --body "$(cat <<'EOF'
