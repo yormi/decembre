@@ -15,6 +15,11 @@ description: Build or edit a parts purchase list or store cart for Décembre bui
 - [2026-12-09] [scope: sourcing] Name only locally stocked parts; missing → redesign, no US SKU. Anchor: SharkBite U374LFA US-only
 - One SKU per row; two sizes = two rows.
 - Prices pre-tax only.
+- Stock check: no stock/aisle columns. Flag only risk lines ⚠️
+  - store qty < 2× order qty
+  - online-only / not sold in store
+  - out of stock online, store-only
+  - all clear → one ✅ line
 - Recheck total before reporting.
 - Part only served a removed item → drop it.
 - On-hand status → `Flood Irrigation/on-hand.md` only.
