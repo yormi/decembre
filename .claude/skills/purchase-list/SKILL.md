@@ -15,6 +15,9 @@ description: Build or edit a parts purchase list or store cart for Décembre bui
 - [2026-12-09] [scope: sourcing] Name only locally stocked parts; missing → redesign, no US SKU. Anchor: SharkBite U374LFA US-only
 - One SKU per row; two sizes = two rows.
 - Prices pre-tax only.
+- Home Depot: price + stock → product page screenshot, not page text/search
+- Home Depot cart → `homedepot.ca/en/home/cart.html`
+- Check stock with prices, same pass.
 - Stock check: no stock/aisle columns. Flag only risk lines ⚠️
   - store qty < 2× order qty
   - online-only / not sold in store
@@ -23,4 +26,10 @@ description: Build or edit a parts purchase list or store cart for Décembre bui
 - Recheck total before reporting.
 - Part only served a removed item → drop it.
 - On-hand status → `Flood Irrigation/on-hand.md` only.
+- Checkout asked → fill every step up to "Place Order" → ask once: items, address, card, total.
+  - Home Depot defaults: farm address 2020 rue du Vignoble, Québec, G2L 1R8; Visa ****9015
+  - CVV → Guillaume types it
+- Order placed → Gmail confirmation → check items, qty, total, address vs list
+  - add `- [ ]` lines → `Flood Irrigation/receiving/suppliers/<supplier>.md` only
+- Received → tick receiving line → log in `Flood Irrigation/on-hand.md`
 - Cart: read every line + cart total before reporting; else say "list estimate". End with "I haven't checked out."
