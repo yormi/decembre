@@ -386,60 +386,87 @@ function problemesShowLive(draft) {
   updated.scrollTop = updated.scrollHeight;
 }
 
-// On-screen text only: the saved transcript is made from the full recording.
-async function problemesStartLive(recorder, draft) {
-  const key = await problemes.backend.liveKey();
-  if (recorder.state === 'inactive') return;
-  const connection = new RTCPeerConnection();
-  const track = recorder.stream.getAudioTracks()[0].clone();
-  const close = () => { track.stop(); connection.close(); };
-  const channel = connection.createDataChannel('oai-events');
-  // Last words still arrive after the stop: commit, then wait for them.
-  recorder.stopLive = () => {
-    if (channel.readyState !== 'open') { close(); return; }
-    track.enabled = false;
-    channel.send(JSON.stringify({ type: 'input_audio_buffer.commit' }));
-    setTimeout(close, 5000);
-  };
-  channel.onmessage = ({ data }) => {
-    const message = JSON.parse(data);
-    if (message.type === 'error') console.error(message.error);
-    if (message.type === 'conversation.item.input_audio_transcription.completed') close();
-    // A re-recording has already cleared the text: ignore the old one.
-    if (message.type !== 'conversation.item.input_audio_transcription.delta' || draft.liveRecorder !== recorder) return;
-    draft.liveText += message.delta;
-    problemesShowLive(draft);
-  };
-  try {
-    connection.addTrack(track);
-    await connection.setLocalDescription(await connection.createOffer());
-    const response = await fetch('https://api.openai.com/v1/realtime/calls', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/sdp' },
-      body: connection.localDescription.sdp,
-    });
-    if (!response.ok) throw new Error(`OpenAI ${response.status}: ${await response.text()}`);
-    const sdp = await response.text();
-    if (connection.signalingState !== 'closed') await connection.setRemoteDescription({ type: 'answer', sdp });
-  } catch (error) {
-    close();
-    throw error;
+// Microphone → 24 kHz 16-bit chunks of 100 ms, the format OpenAI expects.
+const PROBLEMES_MICROPHONE_WORKLET = `registerProcessor('problemes-microphone', class extends AudioWorkletProcessor {
+  constructor() { super(); this.output = new Int16Array(2400); this.length = 0; this.sum = 0; this.count = 0; this.phase = 0; }
+  process([input]) {
+    for (const sample of input[0] || []) {
+      this.sum += sample; this.count++; this.phase += 24000 / sampleRate;
+      if (this.phase < 1) continue;
+      this.phase -= 1;
+      this.output[this.length++] = Math.max(-1, Math.min(1, this.sum / this.count)) * 32767;
+      this.sum = this.count = 0;
+      if (this.length === 2400) { this.port.postMessage(this.output.slice()); this.length = 0; }
+    }
+    return true;
   }
+})`;
+
+// On-screen text only: the saved transcript is made from the full recording.
+// Audio is queued from the first instant and sent once connected, so the
+// opening words aren't lost.
+async function problemesStartLive(recorder, draft, audioContext) {
+  const queue = [];
+  let socket;
+  let stopped = false;
+  const send = message => {
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+    else queue.push(message);
+  };
+  recorder.stopLive = () => {
+    if (stopped) return;
+    stopped = true;
+    audioContext.close();
+    send({ type: 'input_audio_buffer.commit' });
+    // Last words still arrive after the stop.
+    setTimeout(() => socket?.close(), 10000);
+  };
+  const keyRequest = problemes.backend.liveKey();
+  keyRequest.catch(() => {}); // Reported below, once awaited.
+  const workletUrl = URL.createObjectURL(new Blob([PROBLEMES_MICROPHONE_WORKLET], { type: 'text/javascript' }));
+  await audioContext.audioWorklet.addModule(workletUrl);
+  URL.revokeObjectURL(workletUrl);
+  if (!stopped) {
+    const microphone = new AudioWorkletNode(audioContext, 'problemes-microphone', { numberOfOutputs: 0 });
+    microphone.port.onmessage = ({ data }) => {
+      if (stopped) return;
+      send({ type: 'input_audio_buffer.append', audio: btoa(String.fromCharCode(...new Uint8Array(data.buffer))) });
+    };
+    audioContext.createMediaStreamSource(recorder.stream).connect(microphone);
+  }
+  const key = await keyRequest;
+  await new Promise((resolve, reject) => {
+    socket = new WebSocket('wss://api.openai.com/v1/realtime', ['realtime', `openai-insecure-api-key.${key}`]);
+    socket.onopen = () => { queue.splice(0).forEach(send); resolve(); };
+    socket.onerror = () => reject(new Error('live transcription connection'));
+    socket.onmessage = ({ data }) => {
+      const message = JSON.parse(data);
+      if (message.type === 'error') console.error(message.error);
+      if (message.type === 'conversation.item.input_audio_transcription.completed') socket.close();
+      // A re-recording has already cleared the text: ignore the old one.
+      if (message.type !== 'conversation.item.input_audio_transcription.delta' || draft.liveRecorder !== recorder) return;
+      draft.liveText += message.delta;
+      problemesShowLive(draft);
+    };
+  });
 }
 
 async function problemesToggleRecording() {
   if (problemes.recorder) { problemesStopRecorder(); return; }
   const draft = problemes.draft;
+  // Created inside the tap: iPhone keeps it silent otherwise.
+  const audioContext = new AudioContext();
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (error) {
     console.error(error);
+    audioContext.close();
     problemes.error = 'Micro bloqué. Autorise le micro pour ce site.';
     renderProblemesSheet();
     return;
   }
-  if (draft !== problemes.draft || problemes.recorder) { stream.getTracks().forEach(track => track.stop()); return; }
+  if (draft !== problemes.draft || problemes.recorder) { audioContext.close(); stream.getTracks().forEach(track => track.stop()); return; }
   // mp4 first: plays on every phone; webm doesn't on older iPhones.
   const mimeType = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm'].find(type => MediaRecorder.isTypeSupported(type));
   const recorder = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 64000 });
@@ -454,7 +481,7 @@ async function problemesToggleRecording() {
   recorder.start();
   problemes.recorder = recorder;
   Object.assign(draft, { liveText: '', liveFailed: false, liveRecorder: recorder });
-  problemesStartLive(recorder, draft).catch(error => {
+  problemesStartLive(recorder, draft, audioContext).catch(error => {
     console.error(error);
     draft.liveFailed = true;
     problemesShowLive(draft);

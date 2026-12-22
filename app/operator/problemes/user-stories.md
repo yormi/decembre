@@ -30,7 +30,7 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Tap the map → pin; tap elsewhere → pin moves
 
-- One step at a time: voice note (no short limit; stops at 20 min), text shown live and kept visible → photo with a finger pointing at the problem → **Enregistrer**; both required
+- One step at a time: voice note (no short limit; stops at 20 min), text shown live from the first word and kept visible → photo with a finger pointing at the problem → **Enregistrer**; both required
 
 - Live text unavailable → recording goes on, « Le texte apparaîtra après l’enregistrement. »
 
