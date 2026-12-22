@@ -39,6 +39,8 @@
 #page-problemes-content .problemes-sheet .problemes-round svg { width: 28px; height: 28px; }
 #page-problemes-content .problemes-round.recording { background: var(--accent-tomato); }
 #page-problemes-content .problemes-timer { height: 20px; margin-top: 12px; text-align: center; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+#page-problemes-content .problemes-live { max-height: 132px; overflow-y: auto; margin: 0 0 14px; font-size: 15px; line-height: 1.45; }
+#page-problemes-content .problemes-live:empty { display: none; }
 #page-problemes-content .problemes-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
 #page-problemes-content .problemes-transcript { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-bottom: 12px; }
 #page-problemes-content .problemes-sheet audio { display: block; width: 100%; height: 40px; margin-top: 12px; }

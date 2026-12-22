@@ -1,5 +1,6 @@
-// Both backends expose: isSignedIn, signIn, list, create, describe, fix.
+// Both backends expose: isSignedIn, signIn, list, create, describe, liveKey, fix.
 // describe(id) transcribes the voice note and writes the title.
+// liveKey() → short-lived OpenAI key for on-screen transcription.
 // list() → open problems + those logged this week, media as playable URLs.
 
 const PROBLEMES_CONFIGURED = !!(PROBLEMES_SUPABASE_URL && PROBLEMES_SUPABASE_KEY);
@@ -53,6 +54,7 @@ async function createSupabaseBackend() {
       ]);
       unwrap(await client.from('problems').insert({ id, map, x, y, photo_path, voice_path }));
     },
+    liveKey: async () => unwrap(await client.functions.invoke('live-transcription')).key,
     describe: async id => { unwrap(await client.functions.invoke('describe-problem', { body: { id } })); },
     fix: async id => { unwrap(await client.rpc('fix_problem', { problem_id: id })); },
   };
@@ -77,6 +79,7 @@ function createDemoBackend() {
         photo: URL.createObjectURL(photo), voice: URL.createObjectURL(voice),
       });
     },
+    liveKey: async () => { throw new Error('demo'); },
     describe: async id => {
       await new Promise(resolve => setTimeout(resolve, 1500));
       Object.assign(rows.find(row => row.id === id), { title: 'Titre automatique (démo)', transcript: 'La transcription apparaîtra ici.' });

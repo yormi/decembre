@@ -18,7 +18,7 @@ Anyone on the team, from their phone.
 
 1. Choose the map: **Grange** or **Serre**.
 2. Tap the spot → a pin drops.
-3. Describe the problem out loud, 30 seconds maximum.
+3. Describe the problem out loud; the words appear on screen while talking.
 4. Take a photo with a finger pointing at the problem.
 5. Save → stamped with who and when.
 6. The app transcribes the voice note and writes a short title.
@@ -107,7 +107,7 @@ Illustrated top view, beds as plain pale strips, one color per crop (winter and 
 
 - One account per person, email + password, created by Guillaume; no self sign-up
 - Logs, photos and voice notes in Supabase, readable only when signed in
-- Voice notes sent to OpenAI for the transcript and title
+- Voice notes sent to OpenAI, live for the on-screen text, then in full for the saved transcript and title
 - Same accounts reusable by the procurement app
 
 

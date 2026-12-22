@@ -13,7 +13,8 @@ const problemesIcon = name =>
 const problemesEscape = text =>
   String(text).replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
 
-const PROBLEMES_VOICE_SECONDS = 30;
+// Longest note the transcription accepts is 25 minutes.
+const PROBLEMES_VOICE_SECONDS = 20 * 60;
 
 const problemes = {
   backend: null,
@@ -22,7 +23,7 @@ const problemes = {
   map: 'serre',
   zoom: 1,
   selectedId: null,
-  draft: null,        // { x, y, photo, voice, photoUrl, voiceUrl }
+  draft: null,        // { x, y, photo, voice, photoUrl, voiceUrl, liveText, liveFailed }
   recorder: null,
   describing: new Set(),
   describeTried: new Set(),
@@ -214,24 +215,32 @@ function problemesDraftSheet() {
   if (problemes.recorder || !voiceUrl) return problemesVoiceStep();
   if (!photoUrl) return `${problemesSheetHead('')}
     <div class="problemes-ask">Prends une photo avec un doigt qui pointe le problème</div>
+    ${problemesLiveText()}
     <button class="problemes-round" onclick="problemesPickPhoto()" aria-label="Prendre la photo">${problemesIcon('camera')}</button>
     ${problemesSheetError()}
     <button class="problemes-link" onclick="problemesToggleRecording()">Refaire la note vocale</button>`;
   const disabled = problemes.busy ? 'disabled' : '';
   return `${problemesSheetHead('')}
     <img class="problemes-photo" src="${photoUrl}" alt="Photo du problème">
+    ${problemesLiveText()}
     <audio controls src="${voiceUrl}"></audio>
     ${problemesSheetError()}
     <button class="problemes-primary" onclick="problemesSave()" ${disabled}>${problemes.busy ? 'Envoi…' : 'Enregistrer'}</button>
     <button class="problemes-link" onclick="problemesPickPhoto()" ${disabled}>Reprendre la photo</button>`;
 }
 
+function problemesLiveText() {
+  const { liveText, liveFailed } = problemes.draft;
+  return `<div class="problemes-live" id="problemes-live">${problemesEscape(liveText || (liveFailed ? 'Le texte apparaîtra après l’enregistrement.' : ''))}</div>`;
+}
+
 function problemesVoiceStep() {
   const recording = !!problemes.recorder;
   return `${problemesSheetHead('')}
-    <div class="problemes-ask">Décris le problème en 30 secondes</div>
+    <div class="problemes-ask">Décris le problème</div>
     <button class="problemes-round ${recording ? 'recording' : ''}" onclick="problemesToggleRecording()" aria-label="${recording ? 'Arrêter' : 'Enregistrer la note vocale'}">${problemesIcon(recording ? 'stop' : 'microphone')}</button>
-    <div class="problemes-timer" id="problemes-timer">${recording ? PROBLEMES_VOICE_SECONDS + ' s' : ''}</div>
+    <div class="problemes-timer" id="problemes-timer">${recording ? '0:00' : ''}</div>
+    ${recording ? problemesLiveText() : ''}
     ${problemesSheetError()}`;
 }
 
@@ -365,7 +374,57 @@ function problemesStopRecorder() {
   problemes.recorder = null;
   clearInterval(recorder.timer);
   recorder.stop();
+  recorder.stopLive?.();
   recorder.stream.getTracks().forEach(track => track.stop());
+}
+
+function problemesShowLive(draft) {
+  const element = document.getElementById('problemes-live');
+  if (!element || draft !== problemes.draft) return;
+  element.outerHTML = problemesLiveText();
+  const updated = document.getElementById('problemes-live');
+  updated.scrollTop = updated.scrollHeight;
+}
+
+// On-screen text only: the saved transcript is made from the full recording.
+async function problemesStartLive(recorder, draft) {
+  const key = await problemes.backend.liveKey();
+  if (recorder.state === 'inactive') return;
+  const connection = new RTCPeerConnection();
+  const track = recorder.stream.getAudioTracks()[0].clone();
+  const close = () => { track.stop(); connection.close(); };
+  const channel = connection.createDataChannel('oai-events');
+  // Last words still arrive after the stop: commit, then wait for them.
+  recorder.stopLive = () => {
+    if (channel.readyState !== 'open') { close(); return; }
+    track.enabled = false;
+    channel.send(JSON.stringify({ type: 'input_audio_buffer.commit' }));
+    setTimeout(close, 5000);
+  };
+  channel.onmessage = ({ data }) => {
+    const message = JSON.parse(data);
+    if (message.type === 'error') console.error(message.error);
+    if (message.type === 'conversation.item.input_audio_transcription.completed') close();
+    // A re-recording has already cleared the text: ignore the old one.
+    if (message.type !== 'conversation.item.input_audio_transcription.delta' || draft.liveRecorder !== recorder) return;
+    draft.liveText += message.delta;
+    problemesShowLive(draft);
+  };
+  try {
+    connection.addTrack(track);
+    await connection.setLocalDescription(await connection.createOffer());
+    const response = await fetch('https://api.openai.com/v1/realtime/calls', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/sdp' },
+      body: connection.localDescription.sdp,
+    });
+    if (!response.ok) throw new Error(`OpenAI ${response.status}: ${await response.text()}`);
+    const sdp = await response.text();
+    if (connection.signalingState !== 'closed') await connection.setRemoteDescription({ type: 'answer', sdp });
+  } catch (error) {
+    close();
+    throw error;
+  }
 }
 
 async function problemesToggleRecording() {
@@ -383,7 +442,7 @@ async function problemesToggleRecording() {
   if (draft !== problemes.draft || problemes.recorder) { stream.getTracks().forEach(track => track.stop()); return; }
   // mp4 first: plays on every phone; webm doesn't on older iPhones.
   const mimeType = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm'].find(type => MediaRecorder.isTypeSupported(type));
-  const recorder = new MediaRecorder(stream, { mimeType });
+  const recorder = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 64000 });
   const chunks = [];
   recorder.ondataavailable = event => chunks.push(event.data);
   recorder.onstop = () => {
@@ -394,13 +453,19 @@ async function problemesToggleRecording() {
   };
   recorder.start();
   problemes.recorder = recorder;
+  Object.assign(draft, { liveText: '', liveFailed: false, liveRecorder: recorder });
+  problemesStartLive(recorder, draft).catch(error => {
+    console.error(error);
+    draft.liveFailed = true;
+    problemesShowLive(draft);
+  });
   problemes.error = '';
   renderProblemesSheet();
   const startedAt = Date.now();
   recorder.timer = setInterval(() => {
     const seconds = Math.floor((Date.now() - startedAt) / 1000);
     const timer = document.getElementById('problemes-timer');
-    if (timer) timer.textContent = Math.max(0, PROBLEMES_VOICE_SECONDS - seconds) + ' s';
+    if (timer) timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     if (seconds >= PROBLEMES_VOICE_SECONDS) problemesStopRecorder();
   }, 250);
 }

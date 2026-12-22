@@ -3,3 +3,4 @@ package-lock.json
 dist/
 .claude/worktrees/
 elm-stuff/
+.secrets/
