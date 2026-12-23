@@ -1,45 +1,8 @@
-  <!-- Admin menu (URL hash #admin). Équipe opens the pages the team sees.
-       Admin-only modules are mounted after it (app/core/logic.js). -->
+  <!-- Menus. Buttons are added by app/core/logic.js from the registered pages. -->
+  <!-- Admin menu (URL hash #admin). Équipe opens the pages the team sees. -->
   <div class="admin-menu-bar">
-  <nav class="admin-menu" id="admin-menu" style="display:none;">
-    <button class="admin-menu-btn" data-page="fertigation" onclick="setPage('fertigation')" title="Équipe" aria-label="Équipe">👥<span>Équipe</span></button>
-    <button class="admin-menu-btn" data-page="week" onclick="setPage('week')" title="Semaine" aria-label="Semaine">📅<span>Semaine</span></button>
-    <button class="admin-menu-btn" data-page="diagnostic" onclick="setPage('diagnostic')" title="Diagnostic" aria-label="Diagnostic">🔍<span>Diagnostic</span></button>
-    <button class="admin-menu-btn" data-page="nutriment" onclick="setPage('nutriment')" title="Nutrition" aria-label="Nutrition">📊<span>Nutrition</span></button>
-    <button class="admin-menu-btn" data-page="croquis" onclick="setPage('croquis')" title="Croquis" aria-label="Croquis">📐<span>Croquis</span></button>
-  </nav>
+  <nav class="admin-menu" id="admin-menu" style="display:none;"></nav>
   </div>
-
-  <!-- Primary section nav. Irrigation is admin-only (revealed by applyAdminMode). -->
-  <div class="section-toggle" id="section-toggle">
-    <button class="section-btn active" id="section-nutriments" onclick="setSection('nutriments')">
-      🧪 Nutriments
-    </button>
-    <button class="section-btn" id="section-effeuillage" onclick="setSection('effeuillage')">
-      ✂️ Effeuillage
-    </button>
-    <button class="section-btn" id="section-laitue" onclick="setSection('laitue')">
-      🥬 Laitue
-    </button>
-    <button class="section-btn" id="section-irrigation" onclick="setSection('irrigation')" style="display:none;">
-      💧 Irrigation
-    </button>
-  </div>
-
-  <!-- Secondary nav (Nutriments section): pages by responsibility. Shown only
-       when the active section is Nutriments. -->
-  <div class="page-toggle" id="page-toggle">
-    <button class="page-btn active" id="page-fertigation" onclick="setPage('fertigation')">
-      🧪 Fertigation
-    </button>
-    <button class="page-btn" id="page-sol" onclick="setPage('sol')">
-      🌱 Fertilisation
-    </button>
-    <!-- Foliaire masqué du nav 2026-07-11 : les deux sprays (A oligos + B Ca)
-         sont retirés (pH sol 6,5, micros rendus au fertigation). Page conservée
-         et joignable par hash #foliar pour restauration event-driven ; retirer
-         le style display:none pour la ré-afficher. -->
-    <button class="page-btn" id="page-foliar" onclick="setPage('foliar')" style="display:none;">
-      🍃 Foliaire
-    </button>
-  </div>
+  <div class="section-toggle" id="section-toggle"></div>
+  <!-- Pages of the open group. -->
+  <div class="page-toggle" id="page-toggle"></div>

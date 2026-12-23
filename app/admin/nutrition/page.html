@@ -1,0 +1,39 @@
+  <!-- ═══════════════ NUTRIMENT PAGE (admin) ═══════════════ -->
+  <!-- Mass-balance bilan for tomato production: demand (driven by yield target)
+       vs. effective supply (fertigation + foliar + soil reserve, discounted for
+       coverage and pH lockout). Flags gaps and prioritizes corrections. -->
+  <div id="page-nutriment-content" style="display:none;">
+
+    <!-- Crop sub-toggle: Tomate (Elm island) / Tomates backup (legacy JS
+         stage-driven Bilan) / Salanova (continuous post-transplant model) /
+         Semis laitue. -->
+    <div class="crop-toggle">
+      <button class="crop-btn active-tomato" id="nutr-crop-tomato" onclick="setNutrCrop('tomato')">
+        <span class="crop-icon">🍅</span> Tomates
+      </button>
+      <button class="crop-btn" id="nutr-crop-tomato-backup" onclick="setNutrCrop('tomato.backup')">
+        <span class="crop-icon">🍅</span> Tomates (backup)
+      </button>
+      <button class="crop-btn" id="nutr-crop-lettuce" onclick="setNutrCrop('lettuce')">
+        <span class="crop-icon">🥬</span> Salanova
+      </button>
+      <button class="crop-btn" id="nutr-crop-nursery" onclick="setNutrCrop('nursery')">
+        <span class="crop-icon">🌱</span> Semis laitue
+      </button>
+    </div>
+
+    <!-- ═════════ TOMATO BILAN — ELM ISLAND ═════════ -->
+    <!-- @include app/admin/nutrition/bilan/tomato/page.html -->
+
+    <!-- ═════════ TOMATO BILAN (backup — legacy JS) ═════════ -->
+    <!-- @include app/admin/nutrition/bilan/tomato.backup/page.html -->
+
+    <!-- ═════════ SALANOVA POST-TRANSPLANT NUTRITION ═════════ -->
+    <!-- @include app/admin/nutrition/bilan/lettuce/page.html -->
+
+    <!-- ═════════ SEMIS LAITUE — NURSERY (32 × 2.5" pots) ═════════ -->
+    <!-- @include app/admin/nutrition/bilan/nursery/page.html -->
+
+    <!-- @include app/admin/nutrition/historique/page.html -->
+
+  </div>

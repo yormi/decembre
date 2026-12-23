@@ -156,28 +156,17 @@ check_in_function "setPage() appelle syncHash()"     "setPage"     'syncHash('
 check_in_function "setCrop() appelle syncHash()"     "setCrop"     'syncHash('
 check_in_function "setDiagCrop() appelle syncHash()" "setDiagCrop" 'syncHash('
 
-# Every <div id="page-XXX-content"> slug must be registered in the PAGES const,
+# Every <div id="page-XXX-content"> must have a registerModule({ page: 'XXX' }),
 # otherwise navigating to it from the URL silently falls back to the default page.
-content_slugs=$(grep -oE 'id="page-[a-z]+-content"' "$INDEX" \
-                | sed -E 's/id="page-(.*)-content"/\1/' \
-                | sort -u)
-pages_decl=$(grep -E 'const PAGES = ' "$INDEX" | head -1)
-
-if [ -z "$pages_decl" ]; then
-  fail "PAGES const trouvé dans $INDEX" "expected: const PAGES = [...]"
+missing=""
+for slug in $(grep -oE 'id="page-[a-z-]+-content"' "$INDEX" | sed -E 's/id="page-(.*)-content"/\1/' | sort -u); do
+  grep -qE "page: '$slug'" "$INDEX" || missing="$missing $slug"
+done
+if [ -z "$missing" ]; then
+  pass "Toutes les <div id='page-X-content'> sont enregistrées (registerModule)"
 else
-  missing=""
-  for slug in $content_slugs; do
-    if ! echo "$pages_decl" | grep -qE "'$slug'"; then
-      missing="$missing $slug"
-    fi
-  done
-  if [ -z "$missing" ]; then
-    pass "Toutes les <div id='page-X-content'> sont enregistrées dans PAGES"
-  else
-    fail "Toutes les <div id='page-X-content'> sont enregistrées dans PAGES" \
-         "manquantes:$missing"
-  fi
+  fail "Toutes les <div id='page-X-content'> sont enregistrées (registerModule)" \
+       "manquantes:$missing"
 fi
 
 # ui-language-algue-not-kelp (>Kelp), ui-language-plain-french (jargon scoped

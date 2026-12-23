@@ -5,7 +5,7 @@
 // yield-range/domain/{data,calc,model}.js (window.YieldRange); this file is the
 // render edge only (reads new Date at render, model functions stay pure).
 //
-// Page entry: buildLight (called from setPage('lumiere')).
+// Page entry: buildLight (called by the Laitue island's light card).
 
 const LIGHT_MONTH_NAMES_FR = ['janvier','février','mars','avril','mai','juin',
   'juillet','août','septembre','octobre','novembre','décembre'];

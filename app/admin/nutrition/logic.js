@@ -1,14 +1,9 @@
-// Operator chrome — Nutrition page integrator-level dispatch + listener wiring +
-// audit-trail snapshot helper + footer init.
-//
-// Crop-specific renderers live in nutrition/<crop>/app/logic.js; this file owns
-// only the cross-crop glue (nutrCrop state + setNutrCrop button handler +
-// buildNutriment dispatcher + DOM input listeners + the
-// captureCurrentSnapshot() console helper for /retire-recipe).
+// Nutrition page — picks the crop's Bilan, wires its inputs, and holds the
+// captureCurrentSnapshot() console helper for /retire-recipe.
 
 // Page-local crop state for the Nutrition page (independent of currentCrop —
 // like diagCrop on the Diagnostic page). Drives which sub-content (tomato vs
-// salanova) renders. Routed via CROP_PAGES['nutriment'].
+// salanova) renders.
 let nutrCrop = 'tomato';
 
 // Top-level Nutrition page dispatch. Picks the crop-specific page builder
@@ -85,8 +80,3 @@ if (surfBox) surfBox.addEventListener('change', buildNutriment);
 document.querySelectorAll('[data-nstage]').forEach(b => {
   b.addEventListener('click', () => setNutrStage(b.dataset.nstage));
 });
-
-// Footer: show last published update date from history.json. Guarded for
-// jsdom (no fetch in default config) — runtime browsers always have fetch,
-// jsdom throws ReferenceError mid-script without the guard and aborts
-// every downstream declaration (PAGES TDZ in operator/logic.js init block).

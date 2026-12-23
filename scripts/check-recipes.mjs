@@ -171,7 +171,7 @@ const exposeNames = [
   'PRODUCT_PCT', 'SIDEDRESS_AREA_PER_PLANCHE', 'SIDEDRESS_MINIMUM_EFFICIENCY',
   'SIDEDRESS_PRODUCTS',
   'TOMATO_NUMBER_BEDS', 'TOMATO_BED_AREA',
-  'PAGES', 'ADMIN_PAGES', 'CROP_PAGES',
+  'PAGES', 'ADMIN_PAGES',
   'effectiveEfficiency', 'predictedCE', 'predictedTankPh',
   'computeStageRecipe',
   'calculateNutritionDemand',

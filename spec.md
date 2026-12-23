@@ -48,9 +48,10 @@ Every navigable page and every subpage selector that changes what the user is
 looking at MUST be encoded in the URL hash so hot-reload and bookmarks land on
 the same view. Hash format is hierarchical: `#[admin/]page[/crop]`. Contract:
 
-1. Pages listed in the `PAGES` const in `index.html`; every
-   `<div id="page-XXX-content">` must have its slug in `PAGES`.
-2. Subpages (currently: crop) listed per page in `CROP_PAGES`.
+1. Every `<div id="page-XXX-content">` has a `registerModule({ page: 'XXX' })`
+   in its page's `module.js`.
+2. Subpages: shared crop via the module's `crops`; anything else via its
+   `readHash` / `hashSegments`.
 3. Setters that mutate routed state (`setPage`, `setCrop`, `setDiagCrop`,
    plus any future subpage setter) MUST call `syncHash()`.
 

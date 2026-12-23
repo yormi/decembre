@@ -100,6 +100,6 @@ Append one line at the top of the most-recent date section in `working files/cha
   - `nutrition/tomato/protocol/sidedress/stored.js`
   - `nutrition/tomato/protocol/foliar/stored.js`
 - `app/admin/nutrition/historique/history.js`: `RECIPE_HISTORY` array + entry-shape doc.
-- `app/index.html`: `window.STORED_RECIPE = { tomato: {} }` boot stub (channels assigned by the `stored.js` files above); `captureCurrentSnapshot()` browser helper still exists in `app/core/nutriment.js` but is NOT used by this skill.
+- `app/index.html`: `window.STORED_RECIPE = { tomato: {} }` boot stub (channels assigned by the `stored.js` files above); `captureCurrentSnapshot()` browser helper still exists in `app/admin/nutrition/logic.js` but is NOT used by this skill.
 - `working files/changelog.md`: append-only (separate from the audit trail).
 - CLAUDE.md: parallel-session staleness, organic-cert flagging.

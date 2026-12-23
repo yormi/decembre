@@ -99,3 +99,10 @@ function buildTensio() {
       `<div style="font-size:12px; color:#8a5a1e; background:var(--warning-bg); border:1.5px solid #f0c899; border-radius:var(--radius-sm); padding:10px 12px; line-height:1.4;"><strong>${strategyName}</strong>${explanation ? ' — ' + explanation : ''}</div>`;
   }
 }
+
+let currentVigor = 'low';
+function setVigor(v) {
+  currentVigor = v;
+  document.querySelectorAll('[data-vigor]').forEach(b => b.classList.toggle('active', b.dataset.vigor === v));
+  buildTensio();
+}
