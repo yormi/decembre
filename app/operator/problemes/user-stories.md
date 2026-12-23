@@ -6,6 +6,8 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 ## access
 
+- Tab in admin mode only
+
 - One account per person (email + password), created in Supabase; no self sign-up
 
 - `config.js` empty → tab hidden in production; on localhost, demo data in memory
@@ -30,7 +32,7 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Tap the map → pin; tap elsewhere → pin moves
 
-- One step at a time: voice note (no short limit; stops at 20 min), text shown live from the first word and kept visible → photo with a finger pointing at the problem → **Enregistrer**; both required
+- Voice note (required; stops at 20 min), its text shown live from the first word, largest thing on the sheet → optional photo with a finger pointing at the problem → **Enregistrer**
 
 - Live text unavailable → recording goes on, « Le texte apparaîtra après l’enregistrement. »
 
@@ -41,7 +43,7 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 ## follow up
 
-- Tap a pin or a list row → title, transcript, photo, voice note, who, when
+- Tap a pin or a list row → transcript largest, small title, photo if any, voice note as a small **Écouter**, who, when
 
 - **Réglé** → pin leaves the map; who and when stamped by the database
 

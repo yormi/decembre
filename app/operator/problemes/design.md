@@ -1,7 +1,7 @@
 # Problem log — design
 
 A farm-wide log of things to fix, pinned on a map of Ferme Décembre.
-Lives in the Décembre app, "Problèmes" tab. Screen behavior: `user-stories.md`.
+Lives in the Décembre app, "Problèmes" tab, admin mode only. Screen behavior: `user-stories.md`.
 
 
 ## Why it exists
@@ -19,7 +19,7 @@ Anyone on the team, from their phone.
 1. Choose the map: **Grange** or **Serre**.
 2. Tap the spot → a pin drops.
 3. Describe the problem out loud; the words appear on screen while talking.
-4. Take a photo with a finger pointing at the problem.
+4. Optional: add a photo with a finger pointing at the problem.
 5. Save → stamped with who and when.
 6. The app transcribes the voice note and writes a short title.
 
@@ -28,7 +28,7 @@ Nothing to type, no priority.
 
 ## Closing a problem
 
-- Tap the pin → see the title, transcript and photo, play the voice note
+- Tap the pin → read the transcript first; photo below, voice note as a small link
 - **Réglé** → the pin leaves the map; who and when are stamped
 - No photo, no note
 

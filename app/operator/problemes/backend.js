@@ -40,7 +40,7 @@ async function createSupabaseBackend() {
         .or(`fixed_at.is.null,logged_at.gte.${problemesWeekStart().toISOString()}`)
         .order('logged_at', { ascending: false }));
       const paths = rows.filter(row => !row.fixed_at)
-        .flatMap(row => [row.photo_path, row.voice_path]);
+        .flatMap(row => [row.photo_path, row.voice_path]).filter(Boolean);
       const signed = paths.length ? unwrap(await bucket.createSignedUrls(paths, 12 * 3600)) : [];
       const urls = Object.fromEntries(signed.map(entry => [entry.path, entry.signedUrl]));
       return rows.map(row => ({ ...row, photo: urls[row.photo_path], voice: urls[row.voice_path] }));
@@ -50,7 +50,7 @@ async function createSupabaseBackend() {
     create: async ({ map, x, y, photo, voice }) => {
       const id = crypto.randomUUID();
       const [photo_path, voice_path] = await Promise.all([
-        upload(`${id}/photo`, photo), upload(`${id}/voice`, voice),
+        photo ? upload(`${id}/photo`, photo) : null, upload(`${id}/voice`, voice),
       ]);
       unwrap(await client.from('problems').insert({ id, map, x, y, photo_path, voice_path }));
     },
@@ -76,7 +76,7 @@ function createDemoBackend() {
     create: async ({ map, x, y, photo, voice }) => {
       rows.unshift({
         id: crypto.randomUUID(), map, x, y, logged_by: 'exemple', logged_at: new Date().toISOString(),
-        photo: URL.createObjectURL(photo), voice: URL.createObjectURL(voice),
+        photo: photo && URL.createObjectURL(photo), voice: URL.createObjectURL(voice),
       });
     },
     liveKey: async () => { throw new Error('demo'); },

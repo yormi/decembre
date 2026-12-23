@@ -19,6 +19,7 @@
 #page-problemes-content .problemes-pin.selected .dot { fill: var(--text); }
 #page-problemes-content .problemes-pin.draft .dot { fill: var(--blue); }
 #page-problemes-content .problemes-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 4px; border: none; background: none; font: inherit; font-size: 13px; text-align: left; color: var(--text); cursor: pointer; }
+#page-problemes-content .problemes-row span { flex: 1; min-width: 0; }
 #page-problemes-content .problemes-row img { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm); flex: none; }
 #page-problemes-content .problemes-row b { font-weight: 600; }
 #page-problemes-content .problemes-row small { display: block; color: var(--text-muted); font-size: 12px; }
@@ -39,13 +40,14 @@
 #page-problemes-content .problemes-sheet .problemes-round svg { width: 28px; height: 28px; }
 #page-problemes-content .problemes-round.recording { background: var(--accent-tomato); }
 #page-problemes-content .problemes-timer { height: 20px; margin-top: 12px; text-align: center; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-#page-problemes-content .problemes-live { max-height: 132px; overflow-y: auto; margin: 0 0 14px; font-size: 15px; line-height: 1.45; }
-#page-problemes-content .problemes-live:empty { display: none; }
-#page-problemes-content .problemes-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-#page-problemes-content .problemes-transcript { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-bottom: 12px; }
-#page-problemes-content .problemes-sheet audio { display: block; width: 100%; height: 40px; margin-top: 12px; }
+#page-problemes-content .problemes-live { min-height: 87px; max-height: 26vh; overflow-y: auto; margin: 0 0 16px; font-size: 20px; line-height: 1.45; }
+#page-problemes-content .problemes-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+#page-problemes-content .problemes-transcript { font-size: 19px; line-height: 1.45; margin-bottom: 14px; }
+#page-problemes-content .problemes-voice { display: flex; gap: 20px; }
+#page-problemes-content .problemes-quiet { min-height: 44px; padding: 0; border: none; background: none; font: inherit; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+#page-problemes-content .problemes-add-photo { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 0; border: none; background: none; font: inherit; font-size: 14px; text-align: left; color: var(--text); cursor: pointer; }
+#page-problemes-content .problemes-add-photo small { display: block; font-size: 12px; color: var(--text-muted); }
 #page-problemes-content .problemes-photo { display: block; width: 100%; max-height: 38vh; object-fit: contain; border-radius: var(--radius-sm); background: var(--input-bg); }
 #page-problemes-content .problemes-primary { width: 100%; min-height: 46px; margin-top: 12px; border: none; border-radius: var(--radius); background: var(--accent-lettuce); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 #page-problemes-content .problemes-primary:disabled { background: var(--border); color: var(--text-muted); cursor: default; }
-#page-problemes-content .problemes-link { display: block; min-height: 44px; margin: 4px auto -8px; border: none; background: none; font: inherit; font-size: 13px; color: var(--text-muted); text-decoration: underline; cursor: pointer; }
 @media (max-width: 420px) { .section-toggle { gap: 6px; flex-wrap: wrap; } .section-btn { font-size: 13px; padding: 11px 4px; } }

@@ -6,7 +6,7 @@ create table public.problems (
   map text not null check (map in ('grange', 'serre')),
   x real not null,
   y real not null,
-  photo_path text not null,
+  photo_path text,
   voice_path text not null,
   -- Filled by the describe-problem function.
   title text,

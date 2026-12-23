@@ -219,7 +219,7 @@ function setSection(section) {
 // irrigation is admin-gated: its toggle button lives in the operational
 // page-toggle bar but only shows in admin mode (applyAdminMode hides it
 // otherwise; setPage/redirect guards below block non-admin access).
-const ADMIN_PAGES = ['irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
+const ADMIN_PAGES = ['problemes', 'irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
 // Pages whose crop is part of the URL. foliar omitted (only tomato is valid;
 // the page auto-redirects lettuce/nursery to tomato). Crop comes from
 // `currentCrop`, except diagnostic which has its own page-local crop state
@@ -318,8 +318,9 @@ function applyAdminMode() {
   document.getElementById('page-historique-nutriments').style.display = admin ? 'inline-block' : 'none';
   const croquisNavBtn = document.getElementById('page-croquis');
   if (croquisNavBtn) croquisNavBtn.style.display = admin ? 'inline-block' : 'none';
-  // Irrigation is a primary section tab but admin-only.
+  // Irrigation and Problèmes are primary section tabs but admin-only.
   document.getElementById('section-irrigation').style.display = admin ? '' : 'none';
+  document.getElementById('section-problemes').style.display = admin && PROBLEMES_AVAILABLE ? '' : 'none';
   // Nursery admin block (rendement + type de plateau) is admin-only.
   const nurseryAdminBlock = document.getElementById('nursery-admin-block');
   if (nurseryAdminBlock) nurseryAdminBlock.style.display = admin ? '' : 'none';
@@ -396,7 +397,6 @@ window.addEventListener('hashchange', () => {
   const [problemesMap, problemeId] = initialize.problemesView;
   if (PROBLEMES_MAPS[problemesMap]) problemes.map = problemesMap;
   problemes.selectedId = problemeId || null;
-  document.getElementById('section-problemes').style.display = PROBLEMES_AVAILABLE ? '' : 'none';
   if (initialize.crop) {
     if (initialize.page === 'diagnostic') diagCrop = initialize.crop;
     else if (initialize.page === 'nutriment') nutrCrop = initialize.crop;

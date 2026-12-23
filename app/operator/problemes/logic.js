@@ -86,7 +86,7 @@ function renderProblemesBody() {
   }
   if (!problemes.rows) {
     body.innerHTML = problemes.error
-      ? `<div class="problemes-error">${problemes.error}</div><button class="problemes-link" onclick="buildProblemes()">Réessayer</button>`
+      ? `<div class="problemes-error">${problemes.error}</div><button class="problemes-quiet" onclick="buildProblemes()">Réessayer</button>`
       : '<div class="problemes-message">Chargement…</div>';
     return;
   }
@@ -178,7 +178,7 @@ function problemesWhen(row) {
 
 function problemesRow(row) {
   return `<button class="problemes-row" data-id="${problemesEscape(row.id)}" onclick="setProblemesView(problemes.map, this.dataset.id)">
-    <img src="${problemesEscape(row.photo)}" alt="" loading="lazy"><span><b>${problemesTitle(row)}</b><small>${problemesWho(row)} · ${problemesWhen(row)}</small></span></button>`;
+    <span><b>${problemesTitle(row)}</b><small>${problemesWho(row)} · ${problemesWhen(row)}</small></span>${row.photo ? `<img src="${problemesEscape(row.photo)}" alt="" loading="lazy">` : ''}</button>`;
 }
 
 function renderProblemesSheet() {
@@ -209,24 +209,30 @@ const problemesSheetHead = content =>
 const problemesSheetError = () =>
   problemes.error ? `<div class="problemes-error" role="alert">${problemes.error}</div>` : '';
 
-// One step at a time: voice note → photo → save.
+// Voice note first, then its text with an optional photo.
 function problemesDraftSheet() {
   const { photoUrl, voiceUrl } = problemes.draft;
   if (problemes.recorder || !voiceUrl) return problemesVoiceStep();
-  if (!photoUrl) return `${problemesSheetHead('')}
-    <div class="problemes-ask">Prends une photo avec un doigt qui pointe le problème</div>
-    ${problemesLiveText()}
-    <button class="problemes-round" onclick="problemesPickPhoto()" aria-label="Prendre la photo">${problemesIcon('camera')}</button>
-    ${problemesSheetError()}
-    <button class="problemes-link" onclick="problemesToggleRecording()">Refaire la note vocale</button>`;
   const disabled = problemes.busy ? 'disabled' : '';
   return `${problemesSheetHead('')}
-    <img class="problemes-photo" src="${photoUrl}" alt="Photo du problème">
     ${problemesLiveText()}
-    <audio controls src="${voiceUrl}"></audio>
+    <div class="problemes-voice">${problemesPlayer(voiceUrl)}<button class="problemes-quiet" onclick="problemesToggleRecording()" ${disabled}>Refaire</button></div>
+    ${photoUrl ? `<img class="problemes-photo" src="${photoUrl}" alt="Photo du problème">` : ''}
+    <button class="problemes-add-photo" onclick="problemesPickPhoto()" ${disabled}>${problemesIcon('camera')}<span>${photoUrl ? 'Reprendre la photo' : 'Ajouter une photo<small>Un doigt qui pointe le problème</small>'}</span></button>
     ${problemesSheetError()}
-    <button class="problemes-primary" onclick="problemesSave()" ${disabled}>${problemes.busy ? 'Envoi…' : 'Enregistrer'}</button>
-    <button class="problemes-link" onclick="problemesPickPhoto()" ${disabled}>Reprendre la photo</button>`;
+    <button class="problemes-primary" onclick="problemesSave()" ${disabled}>${problemes.busy ? 'Envoi…' : 'Enregistrer'}</button>`;
+}
+
+function problemesPlayer(url) {
+  return `<button class="problemes-quiet" onclick="problemesPlay(this)">Écouter</button><audio src="${problemesEscape(url)}" preload="none"></audio>`;
+}
+
+function problemesPlay(button) {
+  const audio = button.nextElementSibling;
+  audio.onplay = () => { button.textContent = 'Pause'; };
+  audio.onpause = () => { button.textContent = 'Écouter'; };
+  if (audio.paused) audio.play().catch(console.error);
+  else audio.pause();
 }
 
 function problemesLiveText() {
@@ -237,10 +243,9 @@ function problemesLiveText() {
 function problemesVoiceStep() {
   const recording = !!problemes.recorder;
   return `${problemesSheetHead('')}
-    <div class="problemes-ask">Décris le problème</div>
+    ${recording ? problemesLiveText() : '<div class="problemes-ask">Décris le problème</div>'}
     <button class="problemes-round ${recording ? 'recording' : ''}" onclick="problemesToggleRecording()" aria-label="${recording ? 'Arrêter' : 'Enregistrer la note vocale'}">${problemesIcon(recording ? 'stop' : 'microphone')}</button>
     <div class="problemes-timer" id="problemes-timer">${recording ? '0:00' : ''}</div>
-    ${recording ? problemesLiveText() : ''}
     ${problemesSheetError()}`;
 }
 
@@ -254,7 +259,7 @@ function problemesDetailSheet(row) {
     <div class="problemes-title">${problemesTitle(row)}</div>
     ${row.transcript ? `<p class="problemes-transcript">${problemesEscape(row.transcript)}</p>` : ''}
     ${row.photo ? `<img class="problemes-photo" src="${problemesEscape(row.photo)}" alt="Photo du problème">` : ''}
-    ${row.voice ? `<audio controls src="${problemesEscape(row.voice)}"></audio>` : ''}
+    ${row.voice ? `<div class="problemes-voice">${problemesPlayer(row.voice)}</div>` : ''}
     ${problemesSheetError()}
     <button class="problemes-primary" onclick="problemesFix()" ${problemes.busy ? 'disabled' : ''}>${problemes.busy ? 'Envoi…' : 'Réglé'}</button>`;
 }
