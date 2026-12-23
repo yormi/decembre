@@ -195,7 +195,7 @@ function renderProblemesMap() {
   const selected = selectedProbleme();
   const rows = openProblemes().filter(row => row.map === problemes.map);
   column.innerHTML = `
-    <div id="problemes-view" class="problemes-view" data-map="${problemes.map}" style="--zoom:${problemes.zoom}">${problemesMapSvg(selected?.fixed_at ? [...rows, selected] : rows)}</div>
+    <div id="problemes-view" class="problemes-view ${problemes.view === 'signaler' ? 'adding' : ''}" data-map="${problemes.map}" style="--zoom:${problemes.zoom}">${problemesMapSvg(selected?.fixed_at ? [...rows, selected] : rows)}</div>
     <div class="problemes-maps">${Object.entries(PROBLEMES_MAPS).map(([key, { label }]) =>
       `<button class="${key === problemes.map ? 'active' : ''}" onclick="setProblemesView('', '${key}')">${label}</button>`).join('')}</div>
     <div class="problemes-zoom">
@@ -240,8 +240,8 @@ function problemesMapSvg(rows, closeUp) {
   }
   const atPoint = (x, y, className, attributes, content) =>
     `<g transform="translate(${x} ${y})" class="${className}" ${attributes}><g class="problemes-steady">${content}</g></g>`;
-  const label = ({ x, y, text, anchor = 'middle', zoomed }) => atPoint(x, y, zoomed ? 'zoomed-label' : '', '',
-    `<text font-size="12" text-anchor="${anchor}">${text}</text>`);
+  const label = ({ x, y, text, anchor = 'middle', size = 12, zoomed }) => atPoint(x, y, zoomed ? 'zoomed-label' : '', '',
+    `<text font-size="${size}" text-anchor="${anchor}">${text}</text>`);
   const pin = (x, y, className, attributes) => atPoint(x, y, `problemes-pin ${className}`, attributes,
     '<circle r="22" fill="transparent"/><circle class="dot" r="9" stroke-width="3"/>');
   const pinClass = ({ id }) => id === problemes.selectedId ? 'selected' : id === problemes.landedId ? 'landed' : '';
@@ -328,7 +328,7 @@ function problemesPlay(button) {
 
 function problemesLiveText() {
   const { liveText, liveFailed } = problemes.draft;
-  return `<div class="problemes-live" id="problemes-live">${problemesEscape(liveText || (liveFailed ? 'Le texte apparaîtra après l’enregistrement.' : ''))}</div>`;
+  return `<div class="problemes-live ${liveText ? '' : 'waiting'}" id="problemes-live">${problemesEscape(liveText || (liveFailed ? 'Le texte apparaîtra après l’enregistrement.' : ''))}</div>`;
 }
 
 function problemesTitle(row) {
@@ -607,7 +607,7 @@ async function problemesToggleRecording() {
   }, 250);
 }
 
-// Runs a write, then refreshes. On failure the sheet stays open with its content.
+// Runs a write, then refreshes. On failure the panel stays as is, with its content.
 async function problemesSubmit(write, done) {
   problemes.busy = true;
   problemes.error = '';

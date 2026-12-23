@@ -77,9 +77,9 @@ const PROBLEMES_MAPS = {
     labels: [
       { x: 14.5, y: 9, text: 'Pépinière' },
       { x: 5.6, y: 5.4, text: 'Chauffage', anchor: 'start', zoomed: true },
-      { x: 4.4, y: 23.4, text: 'Greffe' },
-      { x: 13.5, y: 23.4, text: 'Ch. froide' },
-      { x: 24.2, y: 23.4, text: 'Germin.' },
+      { x: 4.4, y: 23.4, text: 'Greffe', size: 8.5 },
+      { x: 13.5, y: 23.4, text: 'Ch. froide', size: 8.5 },
+      { x: 24.2, y: 23.4, text: 'Germin.', size: 8.5 },
     ],
   },
 

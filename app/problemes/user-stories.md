@@ -17,11 +17,13 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - **Signaler**: add a problem; prompt « Touche l’endroit du problème » + map, no list
 
-- **À régler (n)**: review for the weekly slot; open problems of both maps, grouped by map; row = title, place, date, photo
+- **À régler (n)**: review for the weekly slot; open problems of both maps, grouped by map; row = photo (or a close-up of the spot), title, place, date
 
-- Phone: À régler is a list, no map; the sheet shows a close-up of the spot
+- Takes the whole window: admin menu on top, no header or footer
 
-- Computer (≥ 900 px): words left, map right, sheet = right-hand panel
+- Phone: one thing at a time → map, recording, note, list or problem fills the screen; an open problem without its map shows a close-up of the spot
+
+- Computer (≥ 900 px): panel left, map right, never resized
 
 
 ## maps
@@ -30,7 +32,7 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Barn drawn east up, so the rooms stay readable at phone width
 
-- Edge to edge on a phone; fits the window height on a computer
+- Whole map fits its area; **Grange / Serre** switch under it
 
 - Pinch, or + / − with a mouse → zoom up to 5×, drag → move; labels and pins keep their size
 
@@ -41,13 +43,13 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 ## log
 
-- Tap the map → pin; tap elsewhere → pin moves; already logged problems shown faint, not tappable
+- Tap the map → pin, its place named under the map; tap elsewhere → pin moves; **Décrire le problème** → recording starts at once; already logged problems shown faint, not tappable
 
 - ✕, or leaving with a voice note → « Note effacée · Annuler » for 7 s
 
 - Saved → pin drops in, « Bien vu ! n signalés cette semaine »
 
-- Voice note (required; stops at 20 min), its text shown live from the first word, largest thing on the sheet → optional photo with a finger pointing at the problem → **Enregistrer**
+- Voice note (required; stops at 20 min), its text shown live from the first word, largest thing on a dark screen → optional photo with a finger pointing at the problem → **Enregistrer**
 
 - Live text unavailable → recording goes on, « Le texte apparaîtra après l’enregistrement. »
 
@@ -60,11 +62,11 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Tap a pin (computer) or a list row → place and date, title largest, main points (one repeating the title is skipped), photo if any, small **Écouter**, **Transcription complète** folded (shown in full when there are no points)
 
-- Check on a list row, or **Marquer réglé** in the sheet → problem leaves the list; « Réglé · Annuler » for 7 s; time stamped by the database
+- Check on a list row, or **Marquer réglé** on the open problem → problem leaves the list; « Réglé · Annuler » for 7 s; time stamped by the database
 
 - **Réglés (n)** under the list → solved problems of both maps, newest first; **Rouvrir** puts one back
 
-- Counts: open problems on the tab · logged since Monday above the list
+- Counts: open problems on the tab · logged since Monday under the list
 
 
 ## Out of scope

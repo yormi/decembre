@@ -22,7 +22,7 @@
 /* Map */
 #page-problemes-content #problemes-map { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #dbe6cd; }
 #page-problemes-content #problemes-map:empty { display: none; }
-#page-problemes-content .problemes-view { position: absolute; inset: 0; overflow: auto; touch-action: pan-x pan-y; scrollbar-width: none; }
+#page-problemes-content .problemes-view { position: absolute; inset: 0 0 calc(76px + env(safe-area-inset-bottom)); overflow: auto; touch-action: pan-x pan-y; scrollbar-width: none; }
 #page-problemes-content .problemes-view::-webkit-scrollbar { display: none; }
 #page-problemes-content .problemes-view svg { display: block; width: calc(100% * var(--zoom)); height: calc(100% * var(--zoom)); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 #page-problemes-content .problemes-steady { transform: scale(calc(var(--feet) / var(--zoom))); }
@@ -34,9 +34,9 @@
 #page-problemes-content .problemes-pin.selected .dot { fill: var(--text); r: 12px; }
 #page-problemes-content .problemes-pin.draft .dot { fill: var(--blue); r: 12px; }
 #page-problemes-content .problemes-pin.landed .dot { animation: problemes-land 500ms ease-out; }
-#page-problemes-content [data-stage="place"] .problemes-view svg, #page-problemes-content [data-stage="placed"] .problemes-view svg { cursor: crosshair; }
-#page-problemes-content [data-stage="place"] .problemes-pin, #page-problemes-content [data-stage="placed"] .problemes-pin { pointer-events: none; }
-#page-problemes-content [data-stage="place"] .problemes-pin:not(.landed) .dot, #page-problemes-content [data-stage="placed"] .problemes-pin:not(.draft) .dot { opacity: 0.4; }
+#page-problemes-content .adding svg { cursor: crosshair; }
+#page-problemes-content .adding .problemes-pin { pointer-events: none; }
+#page-problemes-content .adding .problemes-pin:not(.landed, .draft) .dot { opacity: 0.4; }
 #page-problemes-content .problemes-maps { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; padding: 4px; border-radius: 26px; background: var(--card); box-shadow: 0 2px 12px rgba(40,50,30,0.18); }
 #page-problemes-content .problemes-maps button { min-width: 88px; min-height: 44px; border: none; border-radius: 22px; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
 #page-problemes-content .problemes-maps button.active { background: var(--text); color: #fff; }
@@ -56,7 +56,7 @@
 #page-problemes-content [data-stage="recording"] .problemes-head { align-self: stretch; color: #b9c7bc; }
 #page-problemes-content .problemes-live { font-size: 22px; line-height: 1.4; margin-bottom: 8px; }
 #page-problemes-content [data-stage="recording"] .problemes-live { flex: 1 1 0; min-height: 120px; align-self: stretch; overflow-y: auto; font-size: 28px; line-height: 1.3; }
-#page-problemes-content .problemes-live .problemes-waiting { color: #9fb0a3; }
+#page-problemes-content .problemes-live.waiting { font-size: 17px !important; opacity: 0.6; }
 #page-problemes-content .problemes-timer { margin: 24px 0 16px; font-size: 17px; color: #b9c7bc; font-variant-numeric: tabular-nums; }
 #page-problemes-content .problemes-stop { flex: none; width: 88px; height: 88px; padding: 28px; border: none; border-radius: 50%; background: #d8432f; color: #fff; cursor: pointer; animation: problemes-pulse 2s infinite; }
 #page-problemes-content .problemes-stop svg { fill: currentColor; }
@@ -98,7 +98,7 @@
   #page-problemes-content #problemes-tabs { margin: 0 24px; }
   #page-problemes-content #problemes-map { grid-area: 1 / 2 / 3 / 3; border-radius: 24px 0 0 0; }
   #page-problemes-content [data-stage] #problemes-panel { order: 0; grid-area: 2 / 1 / 3 / 2; min-height: 0; overflow-y: auto; padding: 32px 24px 24px; }
-  #page-problemes-content [data-stage="recording"] #problemes-panel, #page-problemes-content [data-stage="compose"] #problemes-panel, #page-problemes-content [data-stage="detail"] #problemes-panel { grid-row: 1; padding-bottom: 0; }
+  #page-problemes-content [data-stage="recording"] #problemes-panel, #page-problemes-content [data-stage="compose"] #problemes-panel, #page-problemes-content [data-stage="detail"] #problemes-panel { grid-row: 1 / 3; padding-bottom: 0; }
   #page-problemes-content [data-stage="recording"] #problemes-panel { padding-bottom: 40px; border-radius: 0 24px 0 0; }
   #page-problemes-content .problemes-toast { left: calc(440px + (100% - 440px) / 2); }
 }
