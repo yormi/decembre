@@ -1,4 +1,4 @@
-// Builds the Slack payload for the #review (notify-review.yml, on PR ready)
+// Builds the Slack payload for the #review (notify-review.yml, on deploy for review)
 // and #recherche-et-developpement (notify-team.yml, on merge) auto-posts.
 //
 // Format is owned here, in one tested place — NOT inline in the workflow YAML.
