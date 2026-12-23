@@ -18,7 +18,6 @@ const PROBLEMES_VOICE_SECONDS = 20 * 60;
 
 const problemes = {
   backend: null,
-  signedIn: false,
   rows: null,
   map: 'serre',
   zoom: 1,
@@ -53,8 +52,7 @@ async function buildProblemes() {
     if (!problemes.backend) {
       problemes.backend = PROBLEMES_CONFIGURED ? await createSupabaseBackend() : createDemoBackend();
     }
-    problemes.signedIn = await problemes.backend.isSignedIn();
-    if (problemes.signedIn) problemes.rows = await problemes.backend.list();
+    problemes.rows = await problemes.backend.list();
     problemes.error = '';
   } catch (error) {
     console.error(error);
@@ -74,16 +72,6 @@ const selectedProbleme = () => openProblemes().find(row => row.id === problemes.
 
 function renderProblemesBody() {
   const body = document.getElementById('problemes-body');
-  if (problemes.backend && !problemes.signedIn && !problemes.error) {
-    if (!body.querySelector('form')) body.innerHTML = `
-      <form class="problemes-login" onsubmit="problemesSignIn(event)">
-        <input name="email" type="email" autocomplete="username" placeholder="Courriel" aria-label="Courriel" required>
-        <input name="password" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe" required>
-        <button class="problemes-primary">Se connecter</button>
-        <div class="problemes-error" role="alert"></div>
-      </form>`;
-    return;
-  }
   if (!problemes.rows) {
     body.innerHTML = problemes.error
       ? `<div class="problemes-error">${problemes.error}</div><button class="problemes-quiet" onclick="buildProblemes()">Réessayer</button>`
@@ -169,16 +157,13 @@ function problemesWirePinch(view) {
   }, { passive: false });
 }
 
-function problemesWho(row) {
-  return `<span class="problemes-person">${problemesEscape(row.logged_by)}</span>`;
-}
 function problemesWhen(row) {
   return new Date(row.logged_at).toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
 function problemesRow(row) {
   return `<button class="problemes-row" data-id="${problemesEscape(row.id)}" onclick="setProblemesView(problemes.map, this.dataset.id)">
-    <span><b>${problemesTitle(row)}</b><small>${problemesWho(row)} · ${problemesWhen(row)}</small></span>${row.photo ? `<img src="${problemesEscape(row.photo)}" alt="" loading="lazy">` : ''}</button>`;
+    <span><b>${problemesTitle(row)}</b><small>${problemesWhen(row)}</small></span>${row.photo ? `<img src="${problemesEscape(row.photo)}" alt="" loading="lazy">` : ''}</button>`;
 }
 
 function renderProblemesSheet() {
@@ -255,7 +240,7 @@ function problemesTitle(row) {
 }
 
 function problemesDetailSheet(row) {
-  return `${problemesSheetHead(`${problemesWho(row)} · ${problemesWhen(row)}`)}
+  return `${problemesSheetHead(problemesWhen(row))}
     <div class="problemes-title">${problemesTitle(row)}</div>
     ${row.transcript ? `<p class="problemes-transcript">${problemesEscape(row.transcript)}</p>` : ''}
     ${row.photo ? `<img class="problemes-photo" src="${problemesEscape(row.photo)}" alt="Photo du problème">` : ''}
@@ -281,23 +266,6 @@ async function problemesDescribePending() {
     problemes.describing.delete(id);
     renderProblemesBody();
   }));
-}
-
-async function problemesSignIn(event) {
-  event.preventDefault();
-  const form = event.target;
-  const button = form.querySelector('button');
-  const message = form.querySelector('.problemes-error');
-  button.disabled = true;
-  message.textContent = '';
-  try {
-    await problemes.backend.signIn(form.email.value.trim(), form.password.value);
-    await buildProblemes();
-  } catch (error) {
-    console.error(error);
-    message.textContent = 'Connexion refusée. Vérifie le courriel et le mot de passe.';
-    button.disabled = false;
-  }
 }
 
 function problemesMapTapped(event) {

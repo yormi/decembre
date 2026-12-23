@@ -1,4 +1,4 @@
-// Both backends expose: isSignedIn, signIn, list, create, describe, liveKey, fix.
+// Both backends expose: list, create, describe, liveKey, fix.
 // describe(id) transcribes the voice note and writes the title.
 // liveKey() → short-lived OpenAI key for on-screen transcription.
 // list() → open problems + those logged this week, media as playable URLs.
@@ -25,7 +25,7 @@ async function createSupabaseBackend() {
   if (!window.supabase) {
     await problemesLoadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
   }
-  const client = window.supabase.createClient(PROBLEMES_SUPABASE_URL, PROBLEMES_SUPABASE_KEY);
+  const client = window.supabase.createClient(PROBLEMES_SUPABASE_URL, PROBLEMES_SUPABASE_KEY, { auth: { persistSession: false } });
   const bucket = client.storage.from('problems');
   const unwrap = ({ data, error }) => { if (error) throw error; return data; };
   const upload = async (path, blob) => {
@@ -33,10 +33,8 @@ async function createSupabaseBackend() {
     return path;
   };
   return {
-    isSignedIn: async () => !!unwrap(await client.auth.getSession()).session,
-    signIn: async (email, password) => unwrap(await client.auth.signInWithPassword({ email, password })),
     list: async () => {
-      const rows = unwrap(await client.from('problems').select('*')
+      const rows = unwrap(await client.from('problems').select('id, map, x, y, photo_path, voice_path, title, transcript, logged_at, fixed_at')
         .or(`fixed_at.is.null,logged_at.gte.${problemesWeekStart().toISOString()}`)
         .order('logged_at', { ascending: false }));
       const paths = rows.filter(row => !row.fixed_at)
@@ -65,17 +63,15 @@ function createDemoBackend() {
   const hoursAgo = hours => new Date(Date.now() - hours * 3600e3).toISOString();
   const photo = 'apple-touch-icon.png';
   const rows = [
-    { id: 'demo-1', map: 'serre', x: 30, y: 52, photo, title: 'Raccord qui fuit', transcript: "Exemple : le raccord au bout de la planche fuit un peu quand l'irrigation part.", logged_by: 'exemple', logged_at: hoursAgo(3) },
-    { id: 'demo-2', map: 'serre', x: 82, y: 104, photo, title: 'Attache de plant cassée', transcript: 'Exemple : une attache a lâché, le plant penche dans l’allée.', logged_by: 'exemple', logged_at: hoursAgo(200) },
-    { id: 'demo-3', map: 'grange', x: 14, y: 8, photo, title: 'Porte qui colle', transcript: 'Exemple : la porte colle, il faut pousser fort pour ouvrir.', logged_by: 'exemple', logged_at: hoursAgo(50) },
+    { id: 'demo-1', map: 'serre', x: 30, y: 52, photo, title: 'Raccord qui fuit', transcript: "Exemple : le raccord au bout de la planche fuit un peu quand l'irrigation part.", logged_at: hoursAgo(3) },
+    { id: 'demo-2', map: 'serre', x: 82, y: 104, photo, title: 'Attache de plant cassée', transcript: 'Exemple : une attache a lâché, le plant penche dans l’allée.', logged_at: hoursAgo(200) },
+    { id: 'demo-3', map: 'grange', x: 14, y: 8, photo, title: 'Porte qui colle', transcript: 'Exemple : la porte colle, il faut pousser fort pour ouvrir.', logged_at: hoursAgo(50) },
   ];
   return {
-    isSignedIn: async () => true,
-    signIn: async () => {},
     list: async () => rows.map(row => ({ ...row })),
     create: async ({ map, x, y, photo, voice }) => {
       rows.unshift({
-        id: crypto.randomUUID(), map, x, y, logged_by: 'exemple', logged_at: new Date().toISOString(),
+        id: crypto.randomUUID(), map, x, y, logged_at: new Date().toISOString(),
         photo: photo && URL.createObjectURL(photo), voice: URL.createObjectURL(voice),
       });
     },

@@ -22,16 +22,12 @@ Deno.serve(async request => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   try {
     const { id } = await request.json();
-    const url = Deno.env.get('SUPABASE_URL')!;
-    // Read as the caller: row security rejects anyone who isn't signed in.
-    const caller = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: request.headers.get('Authorization') ?? '' } },
-    });
-    const { data: problem } = await caller.from('problems').select('voice_path, title').eq('id', id).maybeSingle();
+    const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const { data: problem } = await admin.from('problems').select('voice_path, title').eq('id', id).maybeSingle();
     if (!problem) return reply(404, { error: 'not found' });
     if (problem.title) return reply(200, {});
 
-    const { data: voice, error: downloadError } = await caller.storage.from('problems').download(problem.voice_path);
+    const { data: voice, error: downloadError } = await admin.storage.from('problems').download(problem.voice_path);
     if (downloadError) throw downloadError;
     const form = new FormData();
     form.append('file', voice, voice.type.includes('webm') ? 'voice.webm' : 'voice.mp4');
@@ -47,7 +43,6 @@ Deno.serve(async request => {
     }));
     const title = completion.choices[0].message.content.trim();
 
-    const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const { error } = await admin.from('problems').update({ title, transcript }).eq('id', id);
     if (error) throw error;
     return reply(200, {});

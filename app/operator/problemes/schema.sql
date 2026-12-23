@@ -1,5 +1,5 @@
--- Run once in Supabase → SQL Editor.
--- Also: Authentication → Sign In / Providers → turn off "Allow new users to sign up".
+-- Run once in Supabase → SQL Editor. No login: anyone with the public key can
+-- read, add and close problems. Nobody can delete or overwrite.
 
 create table public.problems (
   id uuid primary key,
@@ -11,7 +11,8 @@ create table public.problems (
   -- Filled by the describe-problem function.
   title text,
   transcript text,
-  logged_by text not null default split_part(auth.jwt() ->> 'email', '@', 1),
+  -- logged_by, fixed_by: unused and unreadable until people are identified.
+  logged_by text,
   logged_at timestamptz not null default now(),
   fixed_by text,
   fixed_at timestamptz
@@ -19,24 +20,23 @@ create table public.problems (
 
 alter table public.problems enable row level security;
 revoke all on public.problems from anon, authenticated;
--- Column grant: who and when can't be sent by the client.
-grant select on public.problems to authenticated;
-grant insert (id, map, x, y, photo_path, voice_path) on public.problems to authenticated;
-create policy "team reads" on public.problems for select to authenticated using (true);
-create policy "team logs" on public.problems for insert to authenticated with check (true);
+-- Column grant: when and title can't be sent by the client.
+grant select (id, map, x, y, photo_path, voice_path, title, transcript, logged_at, fixed_at) on public.problems to anon;
+grant insert (id, map, x, y, photo_path, voice_path) on public.problems to anon;
+create policy "anyone reads" on public.problems for select to anon using (true);
+create policy "anyone logs" on public.problems for insert to anon with check (true);
 
 create function public.fix_problem(problem_id uuid)
 returns void language sql security definer set search_path = '' as $$
   update public.problems
-  set fixed_at = now(),
-      fixed_by = split_part(auth.jwt() ->> 'email', '@', 1)
+  set fixed_at = now()
   where id = problem_id and fixed_at is null;
 $$;
-revoke all on function public.fix_problem from public, anon;
-grant execute on function public.fix_problem to authenticated;
+revoke all on function public.fix_problem from public, authenticated;
+grant execute on function public.fix_problem to anon;
 
 insert into storage.buckets (id, name, public) values ('problems', 'problems', false);
-create policy "team reads problem media" on storage.objects
-  for select to authenticated using (bucket_id = 'problems');
-create policy "team adds problem media" on storage.objects
-  for insert to authenticated with check (bucket_id = 'problems');
+create policy "anyone reads problem media" on storage.objects
+  for select to anon using (bucket_id = 'problems');
+create policy "anyone adds problem media" on storage.objects
+  for insert to anon with check (bucket_id = 'problems');

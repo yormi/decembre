@@ -8,7 +8,7 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Tab in admin mode only
 
-- One account per person (email + password), created in Supabase; no self sign-up
+- No login
 
 - `config.js` empty → tab hidden in production; on localhost, demo data in memory
 
@@ -38,14 +38,14 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - After saving: voice note transcribed, title written from it (`describe-problem.ts`); a failure is retried at the next visit
 
-- Who and when stamped by the database
+- Time stamped by the database
 
 
 ## follow up
 
-- Tap a pin or a list row → transcript largest, small title, photo if any, voice note as a small **Écouter**, who, when
+- Tap a pin or a list row → transcript largest, small title, photo if any, voice note as a small **Écouter**, date
 
-- **Réglé** → pin leaves the map; who and when stamped by the database
+- **Réglé** → pin leaves the map; time stamped by the database
 
 - Counts: open problems on both maps · logged since Monday
 

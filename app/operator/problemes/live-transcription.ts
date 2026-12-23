@@ -1,6 +1,5 @@
 // Supabase Edge Function `live-transcription`: short-lived OpenAI key, so the
 // phone can stream the microphone straight to OpenAI. Secret: OPENAI_API_KEY.
-import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -12,11 +11,6 @@ const reply = (status: number, body: unknown) =>
 Deno.serve(async request => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   try {
-    const token = (request.headers.get('Authorization') ?? '').replace('Bearer ', '');
-    const client = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!);
-    const { data: { user } } = await client.auth.getUser(token);
-    if (!user) return reply(401, { error: 'sign in' });
-
     const response = await fetch('https://api.openai.com/v1/realtime/client_secrets', {
       method: 'POST',
       headers: { Authorization: `Bearer ${Deno.env.get('OPENAI_API_KEY')}`, 'Content-Type': 'application/json' },

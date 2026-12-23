@@ -20,7 +20,7 @@ Anyone on the team, from their phone.
 2. Tap the spot → a pin drops.
 3. Describe the problem out loud; the words appear on screen while talking.
 4. Optional: add a photo with a finger pointing at the problem.
-5. Save → stamped with who and when.
+5. Save → stamped with the time.
 6. The app transcribes the voice note and writes a short title.
 
 Nothing to type, no priority.
@@ -29,7 +29,7 @@ Nothing to type, no priority.
 ## Closing a problem
 
 - Tap the pin → read the transcript first; photo below, voice note as a small link
-- **Réglé** → the pin leaves the map; who and when are stamped
+- **Réglé** → the pin leaves the map; the time is stamped
 - No photo, no note
 
 
@@ -105,10 +105,10 @@ Illustrated top view, beds as plain pale strips, one color per crop (winter and 
 
 ## Access and data
 
-- One account per person, email + password, created by Guillaume; no self sign-up
-- Logs, photos and voice notes in Supabase, readable only when signed in
+- No login, chosen for least friction: anyone who finds the public address can read, add and close problems
+- Tab shown in admin mode only (hides it, doesn't lock it)
+- Logs, photos and voice notes in Supabase; no one can delete or overwrite from the app
 - Voice notes sent to OpenAI, live for the on-screen text, then in full for the saved transcript and title
-- Same accounts reusable by the procurement app
 
 
 ## Decisions
@@ -127,6 +127,7 @@ Illustrated top view, beds as plain pale strips, one color per crop (winter and 
 
 ## Later
 
+- First name on each problem
 - Notification to the finder: "the leak you flagged is fixed"
 - Repair history per spot (closed problems are kept, not shown)
 - Average days to fix

@@ -23,11 +23,8 @@
 #page-problemes-content .problemes-row img { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm); flex: none; }
 #page-problemes-content .problemes-row b { font-weight: 600; }
 #page-problemes-content .problemes-row small { display: block; color: var(--text-muted); font-size: 12px; }
-#page-problemes-content .problemes-person { text-transform: capitalize; }
 #page-problemes-content .problemes-message { font-size: 13px; color: var(--text-muted); padding: 16px 4px; }
 #page-problemes-content .problemes-error { font-size: 13px; color: var(--accent-tomato); margin-top: 10px; }
-#page-problemes-content .problemes-login { display: grid; gap: 12px; padding: 24px 4px; }
-#page-problemes-content .problemes-login input { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; font-size: 16px; background: var(--card); }
 #page-problemes-content .problemes-sheet { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; max-width: 480px; max-height: 70vh; overflow-y: auto; margin: 0 auto; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,0.16); animation: problemes-rise 250ms ease-out; }
 #page-problemes-content .problemes-sheet[hidden] { display: none; }
 @keyframes problemes-rise { from { transform: translateY(100%); } }
