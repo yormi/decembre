@@ -3,9 +3,8 @@
 // Owns the per-stage step list rendered on `#page-fertigation-content`. Reads
 // the locked STORED_RECIPE.tomato.fertigation for tomato (PA Taillon barrel
 // values per stage) and LETTUCE (separate constant) for lettuce. Multipliers
-// (`getMultK`, `getMultMg`) and shared helpers (`getSolarRad`, `getTotalArea`,
-// currentCrop, currentStage) stay in app/index.html — they cross page
-// boundaries.
+// (`getMultK`, `getMultMg`), shared helpers (`getSolarRad`, `getTotalArea`) and
+// currentCrop live in app/core/ — they cross page boundaries.
 //
 // Functions: getStockVol(), getNutrients(), buildSteps().
 
@@ -148,7 +147,7 @@ function renderStepsList(steps) {
 
 // Admin-only nursery tray-type picker (#nursery-admin-block). Flips the active
 // button styling and drives the per-tray water volume in the recipe card below
-// (NURSERY_TRAY_TYPES in recalc.js): selecting a container recomputes water +
+// (NURSERY_TRAY_TYPES below): selecting a container recomputes water +
 // product amounts. The yield input is the plug target the container is sized
 // for; it drives the Bilan demand, not the bucket concentration.
 function setNurseryAdminTray(trayId) {
@@ -161,4 +160,58 @@ function setNurseryAdminTray(trayId) {
   });
   window.__nurseryTrayId = trayId;
   if (typeof recalcNursery === 'function') recalcNursery();
+}
+
+let currentStage = 'T1';
+
+function autoStage() {
+  if (currentCrop !== 'tomato') return;
+  const week = getWeekNumber();
+  currentStage = getStageFromWeek(week);
+  document.querySelectorAll('[data-stage]').forEach(b => b.classList.toggle('active', b.dataset.stage === currentStage));
+  document.getElementById('stage-auto-label').innerHTML =
+    `Semaine <strong style="color:var(--text);">${week}</strong> → stade <strong style="color:var(--text);">${currentStage}</strong> (automatique)`;
+}
+
+// Nursery (semis laitue) — per-tray watering recipe.
+// 2026-08-25 rebalance: exact-solved N/P, K/Ca/Mg mined salts, MicroStock
+// bottle; 5 buckets/week at 2 L/tray RETAINED volume (operator observed
+// 120 mL/pot drips to the floor). Doses read from the model
+// `window.FertigationNursery.NURSERY_RECIPE_DEFAULT` (g/L; for liquids mL/L ≈
+// g/L) × water litres — no hardcoded recipe numbers, so this operator card and
+// the model can't drift apart. Per-tray water litres come from the admin
+// tray-type picker (NURSERY_TRAY_TYPES); the 32-pot default reads the model's
+// trayVolumeL. Bucket CE ~0.84 mS/cm, tank pH ~6.2.
+// Derivation: nutrition/lettuce/domain/nursery/fertigation/. Weekly clean-water
+// flush to runoff replaces the per-feed leach: protocol/salt-flush/seedlings.md.
+
+// Per-tray water litres by container. The 32-pot-2.5in default resolves to the
+// model's NURSERY_FERTIGATION_DEFAULTS.trayVolumeL (null sentinel) so the live
+// default can't drift from the model. Other rows are explicit (50-cell retired,
+// 3"-pot cert 2 estimate).
+const NURSERY_TRAY_TYPES = {
+  '50-cell':      { trayVolumeL: 1.25 },   // retired 50-cell (historical, 25 mL/cell)
+  '18-pot-3in':   { trayVolumeL: 2.70 },   // ~150 mL/pot × 18; cert 2 estimate
+  '32-pot-2.5in': { trayVolumeL: null  },  // null → model default (retained ~62 mL/pot × 32 = 2 L)
+};
+
+function recalcNursery() {
+  const element = document.getElementById('tray-count');
+  if (!element) return;
+  const trays = parseInt(element.value) || 1;
+  const modelVol = (window.FertigationNursery && window.FertigationNursery.NURSERY_FERTIGATION_DEFAULTS
+    && window.FertigationNursery.NURSERY_FERTIGATION_DEFAULTS.trayVolumeL) || 2;
+  const trayType = NURSERY_TRAY_TYPES[window.__nurseryTrayId || '32-pot-2.5in'] || {};
+  const trayVolumeL = (trayType.trayVolumeL != null) ? trayType.trayVolumeL : modelVol;
+  const water = trays * trayVolumeL;                               // L (per-tray volume × trays)
+  const sig2 = (v) => Number(v.toPrecision(2));                     // 2 significant figures
+  const recipe = (window.FertigationNursery && window.FertigationNursery.NURSERY_RECIPE_DEFAULT) || {};
+  document.getElementById('out-water').textContent  = sig2(water);
+  document.getElementById('out-ocean').textContent  = sig2(water * (recipe.Ocean_15_1_1 || 0));  // g
+  document.getElementById('out-fish').textContent   = sig2(water * (recipe.AcadiePoisson || 0)); // mL
+  document.getElementById('out-ksulfate').textContent = sig2(water * (recipe.KSulfate || 0));    // g
+  document.getElementById('out-gypsum').textContent  = sig2(water * (recipe.Gypsum   || 0));     // g
+  document.getElementById('out-mgsulfate').textContent = sig2(water * (recipe.MgSulfate || 0));  // g
+  document.getElementById('out-fe').textContent     = sig2(water * (recipe.IronSulfate  || 0));  // g
+  document.getElementById('out-microstock').textContent = sig2(water * (recipe.MicroStock || 0)); // mL
 }

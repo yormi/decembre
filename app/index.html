@@ -19,8 +19,10 @@
 <!-- @include app/operator/nutrition/sol/tomato/page.css -->
 <!-- @include app/operator/nutrition/fertigation/page.css -->
 <!-- @include app/admin/week/page.css -->
+<!-- @include app/problemes/page.css -->
 <!-- @include app/admin/diagnostic/page.css -->
 <!-- @include app/admin/rendement/page.css -->
+<!-- @include app/admin/croquis/page.css -->
 </style>
 </head>
 <body>
@@ -38,118 +40,21 @@
        CEC: 28-33 meq/100g (high due to compost organic matter)
   -->
 
-  <!-- @include app/admin/week/page.html -->
-
-  <!-- ═══════════════ IRRIGATION PAGE ═══════════════ -->
-  <div id="page-irrigation-content" style="display:none;">
-
-    <!-- Crop sub-toggle: Tomates / Laitue / Semis laitue -->
-    <div class="crop-toggle">
-      <button class="crop-btn active-tomato" id="irr-crop-tomato" onclick="setCrop('tomato')">
-        <span class="crop-icon">🍅</span> Tomates
-      </button>
-      <button class="crop-btn" id="irr-crop-lettuce" onclick="setCrop('lettuce')">
-        <span class="crop-icon">🥬</span> Laitue
-      </button>
-      <button class="crop-btn" id="irr-crop-nursery" onclick="setCrop('nursery')">
-        <span class="crop-icon">🌱</span> Semis laitue
-      </button>
-    </div>
-
-    <!-- Field-crop irrigation content (tomato + lettuce) -->
-    <!-- @include app/admin/irrigation/tomato/page.html -->
-
-    <!-- Semis laitue irrigation content -->
-    <!-- @include app/admin/irrigation/lettuce/page.html -->
-  </div><!-- end page-irrigation-content -->
-
-  <!-- ═══════════════ SOL PAGE (team-facing) ═══════════════ -->
-  <!-- Soil-feeding operations: soufre (pH program) + side-dressing schedule.
-       Tomato side-dress + lettuce feather-meal at planting. Static reference page —
-       no calculations, no inputs. The team consults this for what to apply
-       this week and on what schedule.
-       Plan A+ rationale (granular only — drench removed 2026-05-02):
-       biofilm risk in fertigation lines means we don't put liquid organic N
-       through the Dosatron. Granular side-dress (Actisol + farine de plumes)
-       carries the soil N program. Drench may come back later — see git
-       history for the previous card markup. See working files/feeding-
-       framework.md for the full strategic context. -->
-  <div id="page-sol-content" style="display:none;">
-
-    <!-- Crop sub-toggle: Tomates / Laitue. Nursery has no sol page (seedling
-         watering, not field amendments); setPage redirects nursery to tomato. -->
-    <div class="crop-toggle">
-      <button class="crop-btn active-tomato" id="sol-crop-tomato" onclick="setCrop('tomato')">
-        <span class="crop-icon">🍅</span> Tomates
-      </button>
-      <button class="crop-btn" id="sol-crop-lettuce" onclick="setCrop('lettuce')">
-        <span class="crop-icon">🥬</span> Laitue
-      </button>
-    </div>
-
-    <!-- @include app/operator/nutrition/sol/tomato/page.html -->
-
-    <!-- @include app/operator/nutrition/sol/lettuce/page.html -->
-
-  </div><!-- end page-sol-content -->
-
+  <!-- Page markup. One line per page; wiring is in "Pages" at the end of the script. -->
   <!-- @include app/operator/nutrition/fertigation/page.html -->
-
+  <!-- @include app/operator/nutrition/sol/page.html -->
   <!-- @include app/operator/nutrition/foliar/tomato/page.html -->
-
   <!-- @include app/operator/effeuillage/lettuce/page.html -->
-
-  <!-- @include app/admin/diagnostic/page.html -->
-
-  <!-- @include app/admin/diagnostic/practice-page.html -->
-
-  <!-- ═══════════════ NUTRIMENT PAGE (admin) ═══════════════ -->
-  <!-- Mass-balance bilan for tomato production: demand (driven by yield target)
-       vs. effective supply (fertigation + foliar + soil reserve, discounted for
-       coverage and pH lockout). Flags gaps and prioritizes corrections. -->
-  <div id="page-nutriment-content" style="display:none;">
-
-    <!-- Crop sub-toggle: Tomate (Elm island) / Tomates backup (legacy JS
-         stage-driven Bilan) / Salanova (continuous post-transplant model) /
-         Semis laitue. -->
-    <div class="crop-toggle">
-      <button class="crop-btn active-tomato" id="nutr-crop-tomato" onclick="setNutrCrop('tomato')">
-        <span class="crop-icon">🍅</span> Tomates
-      </button>
-      <button class="crop-btn" id="nutr-crop-tomato-backup" onclick="setNutrCrop('tomato.backup')">
-        <span class="crop-icon">🍅</span> Tomates (backup)
-      </button>
-      <button class="crop-btn" id="nutr-crop-lettuce" onclick="setNutrCrop('lettuce')">
-        <span class="crop-icon">🥬</span> Salanova
-      </button>
-      <button class="crop-btn" id="nutr-crop-nursery" onclick="setNutrCrop('nursery')">
-        <span class="crop-icon">🌱</span> Semis laitue
-      </button>
-    </div>
-
-    <!-- ═════════ TOMATO BILAN — ELM ISLAND ═════════ -->
-    <!-- @include app/admin/nutrition/bilan/tomato/page.html -->
-
-    <!-- ═════════ TOMATO BILAN (backup — legacy JS) ═════════ -->
-    <!-- @include app/admin/nutrition/bilan/tomato.backup/page.html -->
-
-    <!-- ═════════ SALANOVA POST-TRANSPLANT NUTRITION ═════════ -->
-    <!-- @include app/admin/nutrition/bilan/lettuce/page.html -->
-
-    <!-- ═════════ SEMIS LAITUE — NURSERY (32 × 2.5" pots) ═════════ -->
-    <!-- @include app/admin/nutrition/bilan/nursery/page.html -->
-
-  </div>
-
-  <!-- @include app/admin/nutrition/historique/page.html -->
-
-  <!-- ═══════════════ RENDEMENT SEMIS PAGE (admin) ═══════════════ -->
-  <!-- Time-to-canopy-cap predictor for Salanova nursery. Defined in
-       app/admin/rendement/page.html; wired via setPage('rendement') →
-       buildYieldRange() in app/admin/rendement/logic.js. -->
-  <!-- @include app/admin/rendement/page.html -->
-
   <!-- @include app/operator/lettuce/page.html -->
+  <!-- @include app/admin/irrigation/page.html -->
+  <!-- @include app/admin/week/page.html -->
+  <!-- @include app/admin/diagnostic/page.html -->
+  <!-- @include app/admin/diagnostic/practice-page.html -->
+  <!-- @include app/admin/nutrition/page.html -->
+  <!-- @include app/admin/croquis/page.html -->
+
+  <!-- Pages whose module supplies its own `html`. -->
+  <div id="module-pages"></div>
 
   <div class="footer">
     <a href="historique.html" style="color:inherit;text-decoration:underline;">Historique</a>
@@ -172,26 +77,8 @@
 // below; classic-script function hoisting + textual ordering preserves the
 // pre-carve runtime behavior.
 //
-// Order is dependency-driven:
-//   1. State bindings (currentCrop / area constants / LETTUCE recipe)
-//   2. Independent libs (sun, spec-strings already in scope from preceding
-//      <script>, week/logic.js)
-//   3. Page-recalc helpers (recalc, getSolarRad, autoStage, recalcNursery)
-//   4. Per-page operator renderers (irrigation, fertigation, foliar)
-//   5. Diagnostic logic
-//   6. Model layer — plant-needs, PRODUCT_PCT, STORED_RECIPE, FP_RECIPE_T5,
-//      RECIPE_INPUTS, ACCEPTED_DEFICITS / EXCESSES, fertigation-recipe (calc
-//      mutates FP_RECIPE_T5 at boot), sidedress-recipe, foliar-strategy,
-//      nursery + compost + soil-contribution subprojects, soil integrator
-//   7. Chemistry library (PRODUCT / PH_RESPONSE / Ksp / predicted-CE)
-//      + tomato CHANNEL_ROLE
-//   8. Plant-needs calc/model + yield-range
-//   9. Bilan supply orchestrator + Block 7 drift renderer
-//   10. UI helpers (pourquoi modal, format, render-gap-grid)
-//   11. Per-crop nutriment builders (tomato → lettuce → yield-range → nursery)
-//   12. Cross-crop nutriment dispatcher + listener wiring + footer init
-//   13. Operator chrome (routing, hash, init) — MUST be last, reads every
-//       setter/handler defined above
+// Order is dependency-driven: shared state → shared libs → model layer
+// (nutrition/, yield-range/) → UI helpers → pages → router (last).
 
 // ── 1. State (TDZ-mandatory FIRST) ────────────────────────────────────────
 <!-- @include app/core/state.js -->
@@ -199,51 +86,14 @@
 // ── 2. Independent libs ───────────────────────────────────────────────────
 // Sun-time helpers (getSunTimes / addHours / getCurrentTimeString / SUN_TABLE)
 // live in app/lib/sun.js — Quebec City mid-month sunrise/sunset table + interp +
-// formatting. Consumers: buildTensio below, app/admin/week/logic.js,
-// nutrition/tomato/foliar-strategy/app/logic.js.
+// formatting. Consumers: irrigation, week and foliar pages.
 <!-- @include app/lib/sun.js -->
 
-<!-- @include app/admin/week/logic.js -->
 
-// ── 3. Page-recalc helpers + per-crop accessors ───────────────────────────
+// ── 3. Solar, week and area helpers ───────────────────────────
 <!-- @include app/core/recalc.js -->
 
-// ── 4. Per-page operator renderers ────────────────────────────────────────
-// Tensiometer config + buildTensio renderer live in
-// nutrition/tomato/app/irrigation/logic.js — DOM targets (#tensio-params /
-// #tensio-success / #vigor-note) are declared in the tomato irrigation
-// page partial. Reads `currentCrop` / `currentVigor` plus
-// app/lib/sun.js helpers (getSunTimes / addHours / getCurrentTimeString).
-<!-- @include app/admin/irrigation/tomato/logic.js -->
-
-// Fertigation page renderer (getStockVol, getNutrients, buildSteps) lives in
-// the fertigation-recipe subproject. Reads STORED_RECIPE.tomato.fertigation
-// + shared helpers (getSolarRad, getTotalArea, getMult*, currentCrop,
-// currentStage, LETTUCE).
-<!-- @include app/operator/nutrition/fertigation/logic.js -->
-
-// Foliar page renderer (buildFoliar, toggleMissedWindow) lives in
-// nutrition/tomato/foliar-strategy/app/logic.js. Recipe data lives in
-// STORED_RECIPE.tomato.foliaire (window-global, defined in that subproject's
-// stored.js). Single weekly spray since 2026-05-06.
-<!-- @include app/operator/nutrition/foliar/tomato/logic.js -->
-
-// Effeuillage — dynamic "feuilles à hauteur des épaules" call (setLeafReach).
-<!-- @include app/operator/effeuillage/lettuce/logic.js -->
-
-// Racines (AMF) week-card renderer (buildAmf) — renders into the Fertilisation
-// (sol) page's #amf-week-card during a drench-pass week. Protocol data + pure schedule
-// expander live in nutrition/tomato/protocol/amf/data.js (AMF_DRENCH,
-// computeAmfPasses); both included before this so buildAmf can read them.
-<!-- @include nutrition/tomato/protocol/amf/data.js -->
-<!-- @include app/operator/nutrition/sol/tomato/amf.js -->
-
-// ── 5. Diagnostic page logic ──────────────────────────────────────────────
-<!-- @include app/admin/diagnostic/logic.js -->
-<!-- @include app/admin/diagnostic/practice-data.js -->
-<!-- @include app/admin/diagnostic/practice-logic.js -->
-
-// ── 6. Model layer (data / calc / model partials) ─────────────────────────
+// ── 4. Model layer (data / calc / model partials) ─────────────────────────
 //
 // SINGLE-SOURCE-OF-TRUTH RULE (bilan-reads-source-of-truth-recipes): Bilan supply numbers MUST be read
 // from the same constants that drive the team-facing pages.
@@ -552,9 +402,7 @@ const ACCEPTED_EXCESSES = [
 <!-- @include nutrition/tomato/domain/foliar/model/contribution.js -->
 <!-- @include nutrition/tomato/protocol/foliar/steps.js -->
 
-<!-- @include app/admin/nutrition/historique/history.js -->
-
-// ── 7. Chemistry library + tomato channel-role ───────────────────────────
+// ── 5. Chemistry library + tomato channel-role ───────────────────────────
 // Pulled up from nutrition/tomato/app/lib/recipe-math.js 2026-05-23 (Phase 2):
 //   products.js        — PRODUCT catalog (pure data).
 //   ph-response.js     — PH_RESPONSE curves + foliarPhResponse + effectiveEfficiency.
@@ -570,7 +418,7 @@ const ACCEPTED_EXCESSES = [
 <!-- @include nutrition/chemistry/model/predicted.js -->
 <!-- @include nutrition/tomato/domain/channel-role.js -->
 
-// ── 8. Plant-needs calc/model + yield-range ───────────────────────────────
+// ── 6. Plant-needs calc/model + yield-range ───────────────────────────────
 <!-- @include nutrition/tomato/domain/plant-needs/demand.js -->
 
 // ─── Yield Range (Salanova nursery time-to-canopy-cap model) ────────────────
@@ -578,21 +426,7 @@ const ACCEPTED_EXCESSES = [
 <!-- @include yield-range/domain/calc.js -->
 <!-- @include yield-range/domain/model.js -->
 
-// ── 9. Bilan supply orchestrator + Block 7 drift renderer ─────────────────
-// nutrStage + nutrRecipeMode page-local state + LUXURY_FACTOR demand cap +
-// calculateNutritionSupply (FP gap chain, channel-by-channel ledger) +
-// statusFor. Consumes the pure per-channel contribution functions loaded
-// in section 7 (computeFertigationContribution, computeSidedressContribution,
-// computeFoliarContribution, deriveFoliarRecipeFromGap). Consumers:
-// app/admin/nutrition/bilan/tomato.backup/logic.js → buildNutrimentTomato.
-<!-- @include app/admin/nutrition/bilan/tomato.backup/contribution-orchestrator.js -->
-
-// renderPhase1Comparison — stored-vs-FP drift table renderer for the Bilan's
-// Block 7 admin panel. Reads nutrStage + STORED_RECIPE + FP_RECIPE_T5 +
-// computeStageRecipe. Consumer: app/admin/nutrition/bilan/tomato.backup/logic.js.
-<!-- @include app/operator/nutrition/fertigation/drift.js -->
-
-// ── 10. UI helpers (modal, format, gap-grid) ──────────────────────────────
+// ── 7. UI helpers (modal, format, gap-grid) ──────────────────────────────
 // "Pourquoi cette dose" modal + expander + cell/cap modal helpers live in
 // nutrition/lib/pourquoi.js. Shared by the Bilan tables across crops + the
 // soil-contribution render + inline onclick attributes in partial pages.
@@ -608,30 +442,25 @@ const ACCEPTED_EXCESSES = [
 // tomato + lettuce + nursery + soil-contribution.
 <!-- @include nutrition/lib/render-gap-grid.js -->
 
-// ── 11. Per-crop nutriment builders ───────────────────────────────────────
-<!-- @include app/admin/nutrition/bilan/tomato.backup/logic.js -->
+// ── Pages ─────────────────────────────────────────────────────────────────
+// Each module.js brings its page's scripts and registers it (contract:
+// app/core/modules.js). Line order = button order in the menus; the first page
+// is the one that opens by default.
+<!-- @include app/core/modules.js -->
+<!-- @include app/operator/nutrition/fertigation/module.js -->
+<!-- @include app/operator/nutrition/sol/module.js -->
+<!-- @include app/operator/nutrition/foliar/tomato/module.js -->
+<!-- @include app/operator/effeuillage/lettuce/module.js -->
+<!-- @include app/operator/lettuce/module.js -->
+<!-- @include app/admin/irrigation/module.js -->
+<!-- @include app/problemes/module.js -->
+<!-- @include app/admin/week/module.js -->
+<!-- @include app/admin/diagnostic/module.js -->
+<!-- @include app/admin/nutrition/module.js -->
+<!-- @include app/admin/croquis/module.js -->
 
-<!-- @include app/admin/nutrition/bilan/lettuce/logic.js -->
-
-<!-- @include app/admin/rendement/logic.js -->
-// Supplemental-LED-hours table. No page of its own: buildLight() renders
-// into the slot the Laitue routine's light card draws.
-<!-- @include app/operator/lumiere/lettuce/logic.js -->
-
-<!-- @include app/admin/nutrition/bilan/nursery/logic.js -->
-
-<!-- @include app/admin/nutrition/historique/logic.js -->
-
-// ── 12. Cross-crop dispatcher + listener wiring + footer + snapshot helper ─
-// nutrCrop state + buildNutriment dispatcher + setNutrCrop handler +
-// captureCurrentSnapshot (browser-console helper for /retire-recipe) +
-// listener wiring on Bilan inputs + footer history.json fetch.
-<!-- @include app/core/nutriment.js -->
-
-// ── 13. Operator chrome — top-nav routing, page-toggle, hash sync, admin, init ─
-// MUST be last. Reads every setter/handler defined above (setNutrCrop,
-// setNutrRecipeMode, setDiagCrop, buildNutriment, buildWeek, buildFoliar,
-// buildHistoriqueNutriments, buildYieldRange, renderDiag, etc.).
+// ── Router ────────────────────────────────────────────────────────────────
+// MUST be last: mounts the registered pages and opens the one in the URL.
 <!-- @include app/core/logic.js -->
 </script>
 

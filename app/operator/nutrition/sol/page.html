@@ -1,0 +1,29 @@
+  <!-- ═══════════════ SOL PAGE (team-facing) ═══════════════ -->
+  <!-- Soil-feeding operations: soufre (pH program) + side-dressing schedule.
+       Tomato side-dress + lettuce feather-meal at planting. Static reference page —
+       no calculations, no inputs. The team consults this for what to apply
+       this week and on what schedule.
+       Plan A+ rationale (granular only — drench removed 2026-05-02):
+       biofilm risk in fertigation lines means we don't put liquid organic N
+       through the Dosatron. Granular side-dress (Actisol + farine de plumes)
+       carries the soil N program. Drench may come back later — see git
+       history for the previous card markup. See working files/feeding-
+       framework.md for the full strategic context. -->
+  <div id="page-sol-content" style="display:none;">
+
+    <!-- Crop sub-toggle: Tomates / Laitue. Nursery has no sol page (seedling
+         watering, not field amendments); the module lists tomato + lettuce only. -->
+    <div class="crop-toggle">
+      <button class="crop-btn active-tomato" id="sol-crop-tomato" onclick="setCrop('tomato')">
+        <span class="crop-icon">🍅</span> Tomates
+      </button>
+      <button class="crop-btn" id="sol-crop-lettuce" onclick="setCrop('lettuce')">
+        <span class="crop-icon">🥬</span> Laitue
+      </button>
+    </div>
+
+    <!-- @include app/operator/nutrition/sol/tomato/page.html -->
+
+    <!-- @include app/operator/nutrition/sol/lettuce/page.html -->
+
+  </div><!-- end page-sol-content -->

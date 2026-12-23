@@ -40,7 +40,7 @@
 
 // nutrStage / nutrRecipeMode — page-local state for the Nutrition page (Bilan).
 // `setNutrStage` and `setNutrRecipeMode` (in app/admin/nutrition/bilan/tomato.backup/logic.js)
-// mutate them; the hash router in app/core/logic.js restores them on load.
+// mutate them; app/admin/nutrition/module.js restores them from the URL.
 let nutrStage = 'T5';
 
 // Page-local recipe-source state for Nutrition Block 1-5. 'stored' = read the

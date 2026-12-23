@@ -1,0 +1,22 @@
+  <!-- ═══════════════ IRRIGATION PAGE ═══════════════ -->
+  <div id="page-irrigation-content" style="display:none;">
+
+    <!-- Crop sub-toggle: Tomates / Laitue / Semis laitue -->
+    <div class="crop-toggle">
+      <button class="crop-btn active-tomato" id="irr-crop-tomato" onclick="setCrop('tomato')">
+        <span class="crop-icon">🍅</span> Tomates
+      </button>
+      <button class="crop-btn" id="irr-crop-lettuce" onclick="setCrop('lettuce')">
+        <span class="crop-icon">🥬</span> Laitue
+      </button>
+      <button class="crop-btn" id="irr-crop-nursery" onclick="setCrop('nursery')">
+        <span class="crop-icon">🌱</span> Semis laitue
+      </button>
+    </div>
+
+    <!-- Field-crop irrigation content (tomato + lettuce) -->
+    <!-- @include app/admin/irrigation/tomato/page.html -->
+
+    <!-- Semis laitue irrigation content -->
+    <!-- @include app/admin/irrigation/lettuce/page.html -->
+  </div><!-- end page-irrigation-content -->

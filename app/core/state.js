@@ -72,6 +72,4 @@ const LETTUCE_SOL_RECIPE = {
 };
 
 let currentCrop = 'tomato';
-let currentStage = 'T1';
-let currentPage = 'fertigation';
-let currentVigor = 'low';
+let currentPage = null;
