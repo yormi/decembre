@@ -143,7 +143,7 @@ function setPage(page) {
   }
   // Croquis (sketch + Rendement cards side by side) needs more than the 480 px
   // phone column the rest of the app uses.
-  document.querySelector('.container').classList.toggle('container-wide', page === 'croquis');
+  document.querySelector('.container').classList.toggle('container-wide', page === 'croquis' || !!currentModule()?.wide);
   // Team nav bars show on team pages only; page-toggle only inside Nutriments.
   const isToolPage = !isTeamPage(page);
   const menuPage = page === 'diagnostic-practice' ? 'diagnostic' : isToolPage ? page : DEFAULT_PAGE;

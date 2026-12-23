@@ -11,6 +11,7 @@ create table public.problems (
   -- Filled by the describe-problem function.
   title text,
   transcript text,
+  summary text[],
   -- logged_by, fixed_by: unused and unreadable until people are identified.
   logged_by text,
   logged_at timestamptz not null default now(),
@@ -21,7 +22,7 @@ create table public.problems (
 alter table public.problems enable row level security;
 revoke all on public.problems from anon, authenticated;
 -- Column grant: when and title can't be sent by the client.
-grant select (id, map, x, y, photo_path, voice_path, title, transcript, logged_at, fixed_at) on public.problems to anon;
+grant select (id, map, x, y, photo_path, voice_path, title, transcript, summary, logged_at, fixed_at) on public.problems to anon;
 grant insert (id, map, x, y, photo_path, voice_path) on public.problems to anon;
 create policy "anyone reads" on public.problems for select to anon using (true);
 create policy "anyone logs" on public.problems for insert to anon with check (true);

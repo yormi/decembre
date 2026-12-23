@@ -1,5 +1,5 @@
 // Both backends expose: list, create, describe, liveKey, fix, reopen.
-// describe(id) transcribes the voice note and writes the title.
+// describe(id) transcribes the voice note and writes title and summary.
 // liveKey() → short-lived OpenAI key for on-screen transcription.
 // list() → every problem, fixed ones included, media as playable URLs.
 
@@ -34,7 +34,7 @@ async function createSupabaseBackend() {
   };
   return {
     list: async () => {
-      const rows = unwrap(await client.from('problems').select('id, map, x, y, photo_path, voice_path, title, transcript, logged_at, fixed_at')
+      const rows = unwrap(await client.from('problems').select('id, map, x, y, photo_path, voice_path, title, transcript, summary, logged_at, fixed_at')
         .order('logged_at', { ascending: false }));
       const paths = rows.flatMap(row => [row.photo_path, row.voice_path]).filter(Boolean);
       const signed = paths.length ? unwrap(await bucket.createSignedUrls(paths, 12 * 3600)) : [];
@@ -62,9 +62,9 @@ function createDemoBackend() {
   const hoursAgo = hours => new Date(Date.now() - hours * 3600e3).toISOString();
   const photo = 'apple-touch-icon.png';
   const rows = [
-    { id: 'demo-1', map: 'serre', x: 30, y: 52, photo, title: 'Raccord qui fuit', transcript: "Exemple : le raccord au bout de la planche fuit un peu quand l'irrigation part.", logged_at: hoursAgo(3) },
-    { id: 'demo-2', map: 'serre', x: 82, y: 104, photo, title: 'Attache de plant cassée', transcript: 'Exemple : une attache a lâché, le plant penche dans l’allée.', logged_at: hoursAgo(200) },
-    { id: 'demo-3', map: 'grange', x: 14, y: 8, photo, title: 'Porte qui colle', transcript: 'Exemple : la porte colle, il faut pousser fort pour ouvrir.', logged_at: hoursAgo(50) },
+    { id: 'demo-1', map: 'serre', x: 30, y: 52, photo, title: 'Raccord qui fuit', summary: ['Raccord fuit un peu', 'Au bout de la planche', "Quand l'irrigation part"], transcript: "Exemple : le raccord au bout de la planche fuit un peu quand l'irrigation part.", logged_at: hoursAgo(3) },
+    { id: 'demo-2', map: 'serre', x: 82, y: 104, photo, title: 'Attache de plant cassée', summary: ['Attache lâchée', 'Plant penche dans l’allée'], transcript: 'Exemple : une attache a lâché, le plant penche dans l’allée.', logged_at: hoursAgo(200) },
+    { id: 'demo-3', map: 'grange', x: 14, y: 8, photo, title: 'Porte qui colle', summary: ['Porte colle', 'Il faut pousser fort pour ouvrir'], transcript: 'Exemple : la porte colle, il faut pousser fort pour ouvrir.', logged_at: hoursAgo(50) },
   ];
   return {
     list: async () => rows.map(row => ({ ...row })),
@@ -77,7 +77,7 @@ function createDemoBackend() {
     liveKey: async () => { throw new Error('demo'); },
     describe: async id => {
       await new Promise(resolve => setTimeout(resolve, 1500));
-      Object.assign(rows.find(row => row.id === id), { title: 'Titre automatique (démo)', transcript: 'La transcription apparaîtra ici.' });
+      Object.assign(rows.find(row => row.id === id), { title: 'Titre automatique (démo)', summary: ['Les points importants apparaîtront ici'], transcript: 'La transcription apparaîtra ici.' });
     },
     fix: async id => { rows.find(row => row.id === id).fixed_at = new Date().toISOString(); },
     reopen: async id => { rows.find(row => row.id === id).fixed_at = null; },

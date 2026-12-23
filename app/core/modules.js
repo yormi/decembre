@@ -4,6 +4,7 @@
 //   icon, name     nav button
 //   html           page markup
 //   adminOnly      true → admin menu; false → team section nav
+//   wide           full window width instead of the phone column
 //   build()        called each time the page opens
 //   readHash(segments), hashSegments()   the module's own part of the URL
 const APP_MODULES = [];

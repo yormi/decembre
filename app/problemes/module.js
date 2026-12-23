@@ -10,10 +10,12 @@ if (PROBLEMES_AVAILABLE) registerModule({
   icon: '📍',
   name: 'Problèmes',
   adminOnly: true,
+  wide: true,
   html: `<div id="problemes-body"></div>
     <div id="problemes-sheet" class="problemes-sheet" hidden></div>
+    <div id="problemes-toast" class="problemes-toast" role="status" hidden></div>
     <input type="file" id="problemes-photo-input" accept="image/*" capture="environment" hidden onchange="problemesPhotoPicked(this)">`,
   build: buildProblemes,
-  readHash: ([map, id]) => setProblemesView(map, id),
+  readHash: segments => setProblemesView(...segments),
   hashSegments: problemesHashSegments,
 });

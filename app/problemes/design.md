@@ -16,20 +16,20 @@ Lives in the Décembre app, "Problèmes" tab, admin mode only. Screen behavior: 
 
 Anyone on the team, from their phone.
 
-1. Choose the map: **Grange** or **Serre**.
+1. **Signaler** → choose the map: **Grange** or **Serre**.
 2. Tap the spot → a pin drops.
 3. Describe the problem out loud; the words appear on screen while talking.
 4. Optional: add a photo with a finger pointing at the problem.
 5. Save → stamped with the time.
-6. The app transcribes the voice note and writes a short title.
+6. The app transcribes the voice note, then writes a short title and up to 5 main points.
 
 Nothing to type, no priority.
 
 
 ## Closing a problem
 
-- Tap the pin → read the transcript first; photo below, voice note as a small link
-- **Marquer réglé** (or the check in the list) → the pin leaves the map; the time is stamped
+- **À régler** → open a problem → title, then main points; photo below, voice note as a small link, full transcript folded
+- **Marquer réglé** (or the check in the list) → the problem leaves the list; the time is stamped; « Annuler » for a few seconds
 - No photo, no note
 - Solved problems stay in a folded **Réglés** list and can be reopened
 
@@ -109,7 +109,7 @@ Illustrated top view, beds as plain pale strips, one color per crop (winter and 
 - No login, chosen for least friction: anyone who finds the public address can read, add and close problems
 - Tab shown in admin mode only (hides it, doesn't lock it)
 - Logs, photos and voice notes in Supabase; no one can delete or overwrite from the app
-- Voice notes sent to OpenAI, live for the on-screen text, then in full for the saved transcript and title
+- Voice notes sent to OpenAI, live for the on-screen text, then in full for the saved transcript, title and main points
 
 
 ## Decisions
@@ -120,7 +120,7 @@ Illustrated top view, beds as plain pale strips, one color per crop (winter and 
 | Aging | Dropped |
 | Bar of 10 points, green / yellow / red | Dropped with priority; open problems are counted |
 | Alerts to the team | Dropped; urgent problems are never logged |
-| Typed title and description | Voice note; transcript and title are automatic |
+| Typed title and description | Voice note; transcript, title and main points are automatic |
 | Arrows and circles drawn on photos | A finger pointing in the photo |
 | One farm map | Two maps: barn and greenhouse |
 | Photo and note when closing | Dropped; just marked fixed |

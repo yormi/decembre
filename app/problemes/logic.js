@@ -20,6 +20,7 @@ const PROBLEMES_VOICE_SECONDS = 20 * 60;
 const problemes = {
   backend: null,
   rows: null,
+  view: 'signaler',
   map: 'serre',
   zoom: 1,
   selectedId: null,
@@ -28,22 +29,36 @@ const problemes = {
   describing: new Set(),
   describeTried: new Set(),
   showFixed: false,
+  toast: null,        // { undo, expire, timer }
+  landedId: null,     // pin just saved, drops in
   busy: false,
   error: '',
 };
 
+const PROBLEMES_VIEWS = { signaler: 'Signaler', 'a-regler': 'À régler' };
+
+// Computer layout: list and map side by side, sheet as a right-hand panel.
+const problemesIsWide = () => window.innerWidth >= 900;
+let problemesWasWide = problemesIsWide();
+window.addEventListener('resize', () => {
+  if (problemesIsWide() === problemesWasWide) return;
+  problemesWasWide = problemesIsWide();
+  renderProblemesBody();
+  if (!problemes.draft) renderProblemesSheet();
+});
+
 function problemesHashSegments() {
-  return [problemes.map, problemes.selectedId].filter(Boolean);
+  return [problemes.view, problemes.map, problemes.selectedId].filter(Boolean);
 }
 
-function setProblemesView(map, selectedId) {
+function setProblemesView(view, map, selectedId) {
+  if (!PROBLEMES_VIEWS[view]) view = problemes.view;
   if (!PROBLEMES_MAPS[map]) map = problemes.map;
-  if (map === problemes.map && (selectedId || null) === problemes.selectedId) return;
+  selectedId = view === 'a-regler' && selectedId || null;
+  if (problemes.busy || (view === problemes.view && map === problemes.map && selectedId === problemes.selectedId)) return;
   problemesDiscardDraft();
   if (map !== problemes.map) problemes.zoom = 1;
-  problemes.map = map;
-  problemes.selectedId = selectedId || null;
-  problemes.error = '';
+  Object.assign(problemes, { view, map, selectedId, error: '' });
   renderProblemes();
   syncHash();
 }
@@ -74,63 +89,99 @@ const selectedProbleme = () => (problemes.rows || []).find(row => row.id === pro
 
 function renderProblemesBody() {
   const body = document.getElementById('problemes-body');
-  if (!problemes.rows) {
-    body.innerHTML = problemes.error
-      ? `<div class="problemes-error">${problemes.error}</div><button class="problemes-quiet" onclick="buildProblemes()">Réessayer</button>`
-      : '<div class="problemes-message">Chargement…</div>';
-    return;
-  }
-  const open = openProblemes();
-  const loggedThisWeek = problemes.rows.filter(row => new Date(row.logged_at) >= problemesWeekStart()).length;
-  const ratio = (PROBLEMES_MAPS[problemes.map].height / PROBLEMES_MAPS[problemes.map].width + 0.1) / 1.1;
+  const adding = problemes.view === 'signaler';
   const previousView = document.getElementById('problemes-view');
   const scroll = previousView && previousView.dataset.map === problemes.map ? [previousView.scrollLeft, previousView.scrollTop] : [0, 0];
-  const onMap = open.filter(row => row.map === problemes.map);
-  const fixed = problemes.rows.filter(row => row.fixed_at && row.map === problemes.map)
-    .sort((first, second) => second.fixed_at.localeCompare(first.fixed_at));
-  const selected = selectedProbleme();
+  const count = openProblemes().length;
   body.innerHTML = `
-    <div class="crop-toggle">${Object.entries(PROBLEMES_MAPS).map(([key, map]) =>
-      `<button class="crop-btn ${key === problemes.map ? 'active' : ''}" onclick="setProblemesView('${key}')">${map.label}</button>`).join('')}
-    </div>
-    <div class="problemes-counts"><span><b>${open.length}</b>à régler</span><span><b>${loggedThisWeek}</b>signalés cette semaine</span>
-      <div class="problemes-zoom">
-        <button onclick="problemesSetZoom(problemes.zoom * 1.6)" aria-label="Agrandir">${problemesIcon('plus')}</button>
-        <button onclick="problemesSetZoom(problemes.zoom / 1.6)" aria-label="Réduire">${problemesIcon('minus')}</button>
+    <div class="problemes-main">
+      <div class="problemes-tabs">${Object.entries(PROBLEMES_VIEWS).map(([view, label]) =>
+        `<button class="${view === problemes.view ? 'active' : ''}" onclick="setProblemesView('${view}')">${label}${view === 'a-regler' && count ? `<small>${count}</small>` : ''}</button>`).join('')}
       </div>
+      ${problemesBodyError()}
+      ${adding ? '<p class="problemes-prompt">Touche l’endroit du problème</p>' : problemesReview()}
     </div>
-    <div class="problemes-stage" style="--ratio:${ratio}">
-      <div id="problemes-view" class="problemes-view" data-map="${problemes.map}" style="--zoom:${problemes.zoom}">${problemesMapSvg(selected?.fixed_at ? [...onMap, selected] : onMap)}</div>
-    </div>
-    <div class="problemes-list">${onMap.map(problemesRow).join('')}</div>
-    ${fixed.length ? `<button class="problemes-quiet problemes-fixed-toggle" onclick="problemesToggleFixed()" aria-expanded="${problemes.showFixed}">${problemes.showFixed ? 'Masquer les réglés' : `Réglés (${fixed.length})`}</button>` : ''}
-    ${problemes.showFixed ? `<div class="problemes-list problemes-fixed">${fixed.map(problemesRow).join('')}</div>` : ''}
-    ${problemes.error && !problemes.draft && !selected ? `<div class="problemes-error" role="alert">${problemes.error}</div>` : ''}`;
+    ${adding || problemesIsWide() ? problemesMapColumn() : ''}`;
   const view = document.getElementById('problemes-view');
+  if (!view) return;
   view.style.setProperty('--steady', Math.min(1, 400 / view.clientWidth));
   view.classList.toggle('zoomed', problemes.zoom > 1.5);
   [view.scrollLeft, view.scrollTop] = scroll;
   problemesWirePinch(view);
 }
 
+function problemesBodyError() {
+  if (!problemes.error || problemes.draft || selectedProbleme()) return '';
+  return `<div class="problemes-error" role="alert">${problemes.error}</div>
+    ${problemes.rows ? '' : '<button class="problemes-quiet" onclick="buildProblemes()">Réessayer</button>'}`;
+}
+
+const problemesLoggedThisWeek = () =>
+  problemes.rows.filter(row => new Date(row.logged_at) >= problemesWeekStart()).length;
+const problemesSignales = count => `${count} signalé${count > 1 ? 's' : ''} cette semaine`;
+
+// Everything to fix on both maps, by place.
+function problemesReview() {
+  if (!problemes.rows) return problemes.error ? '' : '<p class="problemes-note">Chargement…</p>';
+  const open = openProblemes();
+  const fixed = problemes.rows.filter(row => row.fixed_at)
+    .sort((first, second) => second.fixed_at.localeCompare(first.fixed_at));
+  const groups = Object.entries(PROBLEMES_MAPS).map(([key, map]) => {
+    const rows = open.filter(row => row.map === key);
+    return rows.length ? `<section class="problemes-group"><h2>${map.label}</h2>${rows.map(problemesRow).join('')}</section>` : '';
+  }).join('');
+  return `<p class="problemes-note">${problemesSignales(problemesLoggedThisWeek())}</p>
+    ${groups || '<p class="problemes-prompt">Rien à régler</p>'}
+    ${fixed.length ? `<button class="problemes-quiet" onclick="problemesToggleFixed()" aria-expanded="${problemes.showFixed}">${problemes.showFixed ? 'Masquer les réglés' : `Réglés (${fixed.length})`}</button>` : ''}
+    ${problemes.showFixed ? `<div class="problemes-fixed">${fixed.map(problemesRow).join('')}</div>` : ''}`;
+}
+
+function problemesMapColumn() {
+  const map = PROBLEMES_MAPS[problemes.map];
+  const ratio = (map.height / map.width + 0.1) / 1.1;
+  const selected = selectedProbleme();
+  const rows = openProblemes().filter(row => row.map === problemes.map);
+  return `<div class="problemes-map-column">
+    <div class="problemes-maps">${Object.entries(PROBLEMES_MAPS).map(([key, { label }]) =>
+      `<button class="${key === problemes.map ? 'active' : ''}" onclick="setProblemesView('', '${key}')">${label}</button>`).join('')}
+    </div>
+    <div class="problemes-stage ${problemes.view === 'signaler' ? 'adding' : ''}" style="--ratio:${ratio}">
+      <div id="problemes-view" class="problemes-view" data-map="${problemes.map}" style="--zoom:${problemes.zoom}">${problemesMapSvg(selected?.fixed_at ? [...rows, selected] : rows)}</div>
+      <div class="problemes-zoom">
+        <button onclick="problemesSetZoom(problemes.zoom * 1.6)" aria-label="Agrandir">${problemesIcon('plus')}</button>
+        <button onclick="problemesSetZoom(problemes.zoom / 1.6)" aria-label="Réduire">${problemesIcon('minus')}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 const PROBLEMES_MAX_ZOOM = 5;
 
 // Text and pins keep their screen size while the drawing zooms (--zoom).
-function problemesMapSvg(rows) {
-  const map = PROBLEMES_MAPS[problemes.map];
+// `around` = one problem: a still close-up of its spot.
+function problemesMapSvg(rows, around) {
+  const map = PROBLEMES_MAPS[around ? around.map : problemes.map];
   const margin = map.width * 0.05;
-  const unit = (map.width + 2 * margin) / 100;
+  const box = { x: -margin, y: -margin, width: map.width + 2 * margin, height: map.height + 2 * margin };
+  if (around) {
+    const width = Math.min(60, box.width);
+    const height = width * 0.45;
+    const within = (centre, size, start, length) => Math.min(Math.max(centre - size / 2, start), start + length - size);
+    Object.assign(box, { x: within(Number(around.x), width, box.x, box.width), y: within(Number(around.y), height, box.y, box.height), width, height });
+  }
+  const unit = box.width / 100;
   const atPoint = (x, y, className, attributes, content) =>
     `<g transform="translate(${x} ${y})" class="${className}" ${attributes}><g class="problemes-steady">${content}</g></g>`;
   const label = ({ x, y, text, anchor = 'middle', zoomed }) => atPoint(x, y, zoomed ? 'zoomed-label' : '', '',
-    `<text font-size="${2.7 * unit}" text-anchor="${anchor}">${text}</text>`);
+    `<text font-size="${2.9 * unit}" text-anchor="${anchor}">${text}</text>`);
   const pin = (x, y, className, attributes) => atPoint(x, y, `problemes-pin ${className}`, attributes,
-    `<circle r="${5 * unit}" fill="transparent"/><circle class="dot" r="${1.3 * unit}" stroke-width="${0.35 * unit}"/>`);
-  return `<svg class="problemes-map" viewBox="${-margin} ${-margin} ${map.width + 2 * margin} ${map.height + 2 * margin}" role="img" aria-label="Carte : ${map.label}" onclick="problemesMapTapped(event)">
+    `<circle r="${5 * unit}" fill="transparent"/><circle class="dot" r="${1.9 * unit}" stroke-width="${0.5 * unit}"/>`);
+  const pinClass = ({ id }) => id === problemes.selectedId ? 'selected' : id === problemes.landedId ? 'landed' : '';
+  return `<svg class="problemes-map" viewBox="${box.x} ${box.y} ${box.width} ${box.height}" role="img" aria-label="Carte : ${map.label}" ${around ? '' : 'onclick="problemesMapTapped(event)"'}>
     <defs>${PROBLEMES_PATTERNS}</defs>
-    ${map.drawing}${map.labels.map(label).join('')}
-    ${rows.map(row => pin(Number(row.x), Number(row.y), row.id === problemes.selectedId ? 'selected' : '', `data-id="${problemesEscape(row.id)}"`)).join('')}
-    ${problemes.draft ? pin(problemes.draft.x, problemes.draft.y, 'draft', 'pointer-events="none"') : ''}</svg>`;
+    <g class="problemes-drawing">${map.drawing}</g>${map.labels.map(label).join('')}
+    ${rows.map(row => pin(Number(row.x), Number(row.y), pinClass(row), `data-id="${problemesEscape(row.id)}"`)).join('')}
+    ${problemes.draft && !around ? pin(problemes.draft.x, problemes.draft.y, 'draft', 'pointer-events="none"') : ''}</svg>`;
 }
 
 // Zooms around a screen point (default: centre of the map view).
@@ -169,12 +220,18 @@ function problemesDate(timestamp) {
   return new Date(timestamp).toLocaleDateString('fr-CA', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
+function problemesPlace(row, withMap) {
+  const map = PROBLEMES_MAPS[row.map];
+  return [withMap && map.label, map.place(Number(row.x), Number(row.y))].filter(Boolean).join(', ');
+}
+
 function problemesRow(row) {
   const id = problemesEscape(row.id);
-  const when = row.fixed_at ? `Réglé ${problemesDate(row.fixed_at)}` : problemesDate(row.logged_at);
-  return `<div class="problemes-row">
-    <button class="problemes-open" data-id="${id}" onclick="setProblemesView(problemes.map, this.dataset.id)">
-      <span><b>${problemesTitle(row)}</b><small>${when}</small></span>${row.photo ? `<img src="${problemesEscape(row.photo)}" alt="" loading="lazy">` : ''}</button>
+  const when = row.fixed_at ? `réglé ${problemesDate(row.fixed_at)}` : problemesDate(row.logged_at);
+  const place = problemesPlace(row, !!row.fixed_at);
+  return `<div class="problemes-row ${row.id === problemes.selectedId ? 'selected' : ''}">
+    <button class="problemes-open" data-id="${id}" onclick="setProblemesView('', '${row.map}', this.dataset.id)">
+      <span><b>${problemesTitle(row)}</b><small>${[place, when].filter(Boolean).join(' · ')}</small></span>${row.photo ? `<img src="${problemesEscape(row.photo)}" alt="" loading="lazy">` : ''}</button>
     ${row.fixed_at
       ? `<button class="problemes-quiet" data-id="${id}" onclick="problemesReopen(this.dataset.id)">Rouvrir</button>`
       : `<button class="problemes-check" data-id="${id}" onclick="problemesFix(this.dataset.id)" aria-label="Marquer réglé">${problemesIcon('check')}</button>`}</div>`;
@@ -192,7 +249,8 @@ function renderProblemesSheet() {
   sheet.innerHTML = problemes.draft ? problemesDraftSheet() : selected ? problemesDetailSheet(selected) : '';
   sheet.hidden = !visible;
   const body = document.getElementById('problemes-body');
-  body.style.paddingBottom = visible ? sheet.offsetHeight + 'px' : '';
+  body.classList.toggle('with-panel', visible);
+  body.style.paddingBottom = visible && !problemesIsWide() ? sheet.offsetHeight + 'px' : '';
   const pin = visible && body.querySelector('.problemes-pin.draft, .problemes-pin.selected');
   if (!pin) return;
   const view = document.getElementById('problemes-view');
@@ -202,6 +260,7 @@ function renderProblemesSheet() {
     view.scrollLeft += before.left - viewBox.left - viewBox.width / 2;
     view.scrollTop += before.top - viewBox.top - viewBox.height / 2;
   }
+  if (problemesIsWide()) return;
   const box = pin.getBoundingClientRect();
   const hiddenBy = box.bottom + 16 - (window.innerHeight - sheet.offsetHeight);
   if (hiddenBy > 0) window.scrollBy({ top: hiddenBy, behavior: 'smooth' });
@@ -258,20 +317,31 @@ function problemesTitle(row) {
   return problemes.describing.has(row.id) ? 'Transcription…' : 'Note vocale';
 }
 
-function problemesDetailSheet(row) {
-  return `${problemesSheetHead(problemesDate(row.logged_at) + (row.fixed_at ? ` · réglé ${problemesDate(row.fixed_at)}` : ''))}
-    <div class="problemes-title">${problemesTitle(row)}</div>
-    ${row.transcript ? `<p class="problemes-transcript">${problemesEscape(row.transcript)}</p>` : ''}
-    ${row.photo ? `<img class="problemes-photo" src="${problemesEscape(row.photo)}" alt="Photo du problème">` : ''}
-    ${row.voice ? `<div class="problemes-voice">${problemesPlayer(row.voice)}</div>` : ''}
-    ${problemesSheetError()}
-    <button class="problemes-primary" data-id="${problemesEscape(row.id)}" onclick="${row.fixed_at ? 'problemesReopen' : 'problemesFix'}(this.dataset.id)" ${problemes.busy ? 'disabled' : ''}>${problemes.busy ? 'Envoi…' : row.fixed_at ? 'Rouvrir' : 'Marquer réglé'}</button>`;
+// Points first, the full transcript folded under them. Without points, the
+// transcript takes their place. A point repeating the title is skipped.
+function problemesSummary({ title, summary, transcript }) {
+  if (!summary?.length) return transcript ? `<p class="problemes-transcript">${problemesEscape(transcript)}</p>` : '';
+  const points = summary.filter(point => point.toLowerCase() !== title?.toLowerCase());
+  return `<ul class="problemes-summary">${points.map(point => `<li>${problemesEscape(point)}</li>`).join('')}</ul>`;
 }
 
-// Titles every problem still without one; also catches up after a failure, once
+function problemesDetailSheet(row) {
+  return `${problemesSheetHead(`${problemesPlace(row, true)} · ${problemesDate(row.logged_at)}`)}
+    <div class="problemes-title">${problemesTitle(row)}</div>
+    ${problemesSummary(row)}
+    ${row.photo ? `<img class="problemes-photo" src="${problemesEscape(row.photo)}" alt="Photo du problème">` : ''}
+    ${problemesIsWide() ? '' : `<div class="problemes-close-up zoomed">${problemesMapSvg([row], row)}</div>`}
+    ${row.voice ? `<div class="problemes-voice">${problemesPlayer(row.voice)}</div>` : ''}
+    ${row.summary?.length ? `<details class="problemes-full"><summary>Transcription complète</summary>${problemesEscape(row.transcript)}</details>` : ''}
+    <div class="problemes-sheet-foot">${problemesSheetError()}
+      <button class="problemes-primary" data-id="${problemesEscape(row.id)}" onclick="${row.fixed_at ? 'problemesReopen' : 'problemesFix'}(this.dataset.id)" ${problemes.busy ? 'disabled' : ''}>${problemes.busy ? 'Envoi…' : row.fixed_at ? 'Rouvrir' : 'Marquer réglé'}</button>
+    </div>`;
+}
+
+// Summarizes every problem still without a summary; also catches up after a failure, once
 // per visit. Redraws only the page body, so an open sheet isn't interrupted.
 async function problemesDescribePending() {
-  const pending = openProblemes().filter(row => !row.title && !problemes.describeTried.has(row.id));
+  const pending = openProblemes().filter(row => !row.summary && !problemes.describeTried.has(row.id));
   await Promise.all(pending.map(async ({ id }) => {
     problemes.describeTried.add(id);
     problemes.describing.add(id);
@@ -289,8 +359,10 @@ async function problemesDescribePending() {
 
 function problemesMapTapped(event) {
   if (problemes.busy) return;
-  const pin = event.target.closest('.problemes-pin');
-  if (pin && !problemes.draft) { setProblemesView(problemes.map, pin.dataset.id); return; }
+  if (problemes.view === 'a-regler') {
+    setProblemesView('', '', event.target.closest('.problemes-pin')?.dataset.id);
+    return;
+  }
   const svg = event.currentTarget;
   const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
   const position = { x: Math.round(point.x * 10) / 10, y: Math.round(point.y * 10) / 10 };
@@ -300,7 +372,6 @@ function problemesMapTapped(event) {
     // Only the pin moves: redrawing the sheet would reset a running recording's timer.
     Object.assign(problemes.draft, position);
     renderProblemesBody();
-    document.getElementById('problemes-body').style.paddingBottom = document.getElementById('problemes-sheet').offsetHeight + 'px';
   } else {
     problemes.draft = position;
     renderProblemes();
@@ -308,13 +379,46 @@ function problemesMapTapped(event) {
   syncHash();
 }
 
+const problemesFreeDraft = draft =>
+  [draft.photoUrl, draft.voiceUrl].filter(Boolean).forEach(url => URL.revokeObjectURL(url));
+
+// A draft holding a voice note can be brought back from the toast.
 function problemesDiscardDraft() {
-  if (problemes.recorder) {
-    problemes.recorder.onstop = null;
-    problemesStopRecorder();
-  }
-  if (problemes.draft) [problemes.draft.photoUrl, problemes.draft.voiceUrl].filter(Boolean).forEach(url => URL.revokeObjectURL(url));
+  const { draft, map } = problemes;
+  if (!draft) return;
+  const recorded = !!(problemes.recorder || draft.voice);
+  if (problemes.recorder) problemesStopRecorder();
   problemes.draft = null;
+  if (!recorded) return;
+  problemesToast('Note effacée', {
+    undo: () => {
+      if (problemes.map !== map) problemes.zoom = 1;
+      Object.assign(problemes, { view: 'signaler', map, draft, selectedId: null, error: '' });
+      renderProblemes();
+      syncHash();
+    },
+    expire: () => problemesFreeDraft(draft),
+  });
+}
+
+function problemesToast(text, { undo, expire } = {}) {
+  problemesDismissToast();
+  problemes.toast = { undo, expire, timer: setTimeout(problemesDismissToast, 7000) };
+  const toast = document.getElementById('problemes-toast');
+  toast.innerHTML = `<span>${text}</span>${undo ? '<button onclick="problemesUndo()">Annuler</button>' : ''}`;
+  toast.hidden = false;
+}
+
+function problemesHideToast() {
+  const { toast } = problemes;
+  clearTimeout(toast?.timer);
+  problemes.toast = null;
+  document.getElementById('problemes-toast').hidden = true;
+  return toast;
+}
+function problemesDismissToast() { problemesHideToast()?.expire?.(); }
+function problemesUndo() {
+  if (!problemes.busy) problemesHideToast()?.undo();
 }
 
 function problemesCloseSheet() {
@@ -468,8 +572,9 @@ async function problemesToggleRecording() {
     if (draft.voiceUrl) URL.revokeObjectURL(draft.voiceUrl);
     draft.voice = new Blob(chunks, { type: recorder.mimeType.split(';')[0] });
     draft.voiceUrl = URL.createObjectURL(draft.voice);
-    renderProblemesSheet();
+    if (draft === problemes.draft) renderProblemesSheet();
   };
+  problemesDismissToast();
   recorder.start();
   problemes.recorder = recorder;
   Object.assign(draft, { liveText: '', liveFailed: false, liveRecorder: recorder });
@@ -490,7 +595,7 @@ async function problemesToggleRecording() {
 }
 
 // Runs a write, then refreshes. On failure the sheet stays open with its content.
-async function problemesSubmit(write) {
+async function problemesSubmit(write, done) {
   problemes.busy = true;
   problemes.error = '';
   renderProblemesSheet();
@@ -504,18 +609,29 @@ async function problemesSubmit(write) {
     return;
   }
   problemes.busy = false;
-  problemesCloseSheet();
+  if (problemes.draft) problemesFreeDraft(problemes.draft);
+  Object.assign(problemes, { draft: null, selectedId: null });
+  renderProblemes();
+  syncHash();
   await buildProblemes();
+  done?.();
 }
 
 function problemesSave() {
   const { x, y, photo, voice } = problemes.draft;
   const map = problemes.map;
-  return problemesSubmit(() => problemes.backend.create({ map, x, y, photo, voice }));
+  const known = new Set((problemes.rows || []).map(row => row.id));
+  return problemesSubmit(() => problemes.backend.create({ map, x, y, photo, voice }), () => {
+    problemes.landedId = problemes.rows?.find(row => !known.has(row.id))?.id;
+    renderProblemesBody();
+    setTimeout(() => { problemes.landedId = null; }, 1000);
+    problemesToast(problemes.error || !problemes.rows ? 'Bien vu !' : `Bien vu ! ${problemesSignales(problemesLoggedThisWeek())}`);
+  });
 }
 
 function problemesFix(id) {
-  if (!problemes.busy) return problemesSubmit(() => problemes.backend.fix(id));
+  if (problemes.busy) return;
+  return problemesSubmit(() => problemes.backend.fix(id), () => problemesToast('Réglé', { undo: () => problemesReopen(id) }));
 }
 
 function problemesReopen(id) {

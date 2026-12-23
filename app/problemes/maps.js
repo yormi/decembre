@@ -1,5 +1,6 @@
 // Map drawings. All units are feet; pins share the same frame.
 // `zoomed` labels show only once the map is enlarged.
+// `place(x, y)` names the spot, '' where nothing is named.
 
 // Fills shared by both maps.
 const PROBLEMES_PATTERNS = `
@@ -51,6 +52,11 @@ const PROBLEMES_MAPS = {
     label: 'Grange',
     width: 48,
     height: 118,
+    place: (x, y) => {
+      if (y < 17 && x < 28) return 'pépinière';
+      if (y < 17 || y > 29.8 || x > 29.1) return '';
+      return x < 7.75 ? 'greffe' : x < 19.25 ? 'chambre froide' : 'germination';
+    },
     drawing: `
       <path d="M.8 18H32V48H49V119H.8Z" fill="#000" opacity=".16"/>
       <path d="M0 17H31V47H48V118H0Z" fill="url(#pm-planks)"/>
@@ -84,6 +90,7 @@ const PROBLEMES_MAPS = {
     label: 'Serre',
     width: 108,
     height: 120,
+    place: (x, y) => `baie ${Math.min(4, Math.max(1, Math.floor(y / 30) + 1))}`,
     drawing: `
       <rect x="1" y="1.4" width="108" height="120" rx="1" fill="#000" opacity=".12"/>
       <rect width="108" height="120" rx="1" fill="#fbf8f3"/>
