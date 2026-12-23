@@ -1,7 +1,7 @@
-// Both backends expose: list, create, describe, liveKey, fix.
+// Both backends expose: list, create, describe, liveKey, fix, reopen.
 // describe(id) transcribes the voice note and writes the title.
 // liveKey() → short-lived OpenAI key for on-screen transcription.
-// list() → open problems + those logged this week, media as playable URLs.
+// list() → every problem, fixed ones included, media as playable URLs.
 
 const PROBLEMES_CONFIGURED = !!(PROBLEMES_SUPABASE_URL && PROBLEMES_SUPABASE_KEY);
 const PROBLEMES_AVAILABLE = PROBLEMES_CONFIGURED || location.hostname === 'localhost';
@@ -35,10 +35,8 @@ async function createSupabaseBackend() {
   return {
     list: async () => {
       const rows = unwrap(await client.from('problems').select('id, map, x, y, photo_path, voice_path, title, transcript, logged_at, fixed_at')
-        .or(`fixed_at.is.null,logged_at.gte.${problemesWeekStart().toISOString()}`)
         .order('logged_at', { ascending: false }));
-      const paths = rows.filter(row => !row.fixed_at)
-        .flatMap(row => [row.photo_path, row.voice_path]).filter(Boolean);
+      const paths = rows.flatMap(row => [row.photo_path, row.voice_path]).filter(Boolean);
       const signed = paths.length ? unwrap(await bucket.createSignedUrls(paths, 12 * 3600)) : [];
       const urls = Object.fromEntries(signed.map(entry => [entry.path, entry.signedUrl]));
       return rows.map(row => ({ ...row, photo: urls[row.photo_path], voice: urls[row.voice_path] }));
@@ -55,6 +53,7 @@ async function createSupabaseBackend() {
     liveKey: async () => unwrap(await client.functions.invoke('live-transcription')).key,
     describe: async id => { unwrap(await client.functions.invoke('describe-problem', { body: { id } })); },
     fix: async id => { unwrap(await client.rpc('fix_problem', { problem_id: id })); },
+    reopen: async id => { unwrap(await client.rpc('reopen_problem', { problem_id: id })); },
   };
 }
 
@@ -81,5 +80,6 @@ function createDemoBackend() {
       Object.assign(rows.find(row => row.id === id), { title: 'Titre automatique (démo)', transcript: 'La transcription apparaîtra ici.' });
     },
     fix: async id => { rows.find(row => row.id === id).fixed_at = new Date().toISOString(); },
+    reopen: async id => { rows.find(row => row.id === id).fixed_at = null; },
   };
 }

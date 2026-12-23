@@ -129,7 +129,6 @@ function setPage(page) {
   document.getElementById('section-nutriments').className = section === 'nutriments' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-effeuillage').className = section === 'effeuillage' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-laitue').className = section === 'laitue' ? 'section-btn active' : 'section-btn';
-  document.getElementById('section-problemes').className = section === 'problemes' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-irrigation').className = section === 'irrigation' ? 'section-btn active' : 'section-btn';
   document.getElementById('page-fertigation').className = page === 'fertigation' ? 'page-btn active' : 'page-btn';
   document.getElementById('page-sol').className = page === 'sol' ? 'page-btn active' : 'page-btn';
@@ -146,7 +145,10 @@ function setPage(page) {
   document.getElementById('page-historique-nutriments-content').style.display = page === 'historique-nutriments' ? 'block' : 'none';
   document.getElementById('page-croquis-content').style.display = page === 'croquis' ? 'block' : 'none';
   document.getElementById('page-laitue-content').style.display = page === 'laitue' ? 'block' : 'none';
-  document.getElementById('page-problemes-content').style.display = page === 'problemes' ? 'block' : 'none';
+  for (const module of APP_MODULES) {
+    document.getElementById(`section-${module.page}`).classList.toggle('active', page === module.page);
+    document.getElementById(`page-${module.page}-content`).style.display = page === module.page ? 'block' : 'none';
+  }
   // Highlight the active admin tool button
   const nutrBtn = document.getElementById('page-nutriment');
   nutrBtn.style.color = page === 'nutriment' ? 'var(--text)' : 'var(--text-muted)';
@@ -171,7 +173,7 @@ function setPage(page) {
   document.getElementById('page-toggle').style.display = (isToolPage || section !== 'nutriments') ? 'none' : 'flex';
   if (page === 'foliar') buildFoliar();
   if (page === 'week') buildWeek();
-  if (page === 'problemes') buildProblemes();
+  currentModule()?.build();
   if (page === 'nutriment') buildNutriment();
   if (page === 'historique-nutriments') buildHistoriqueNutriments();
   if (page === 'croquis') { buildCroquis(); buildYieldRange(); }
@@ -193,7 +195,7 @@ function setPage(page) {
 // Default page (fertigation) + default crop (tomato) collapse to `/` (no hash).
 // Why: lets hot-reload / bookmarks land on the same page+crop, and keeps
 // `admin` orthogonal to navigation rather than buried in a comma list.
-const PAGES = ['fertigation','sol','foliar','effeuillage','laitue','problemes','irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
+const PAGES = ['fertigation','sol','foliar','effeuillage','laitue','irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
 const DEFAULT_PAGE = 'fertigation';
 const DEFAULT_CROP = 'tomato';
 // Primary nav sections. Each operational page belongs to exactly one section;
@@ -205,10 +207,9 @@ const SECTIONS = {
   nutriments:  ['fertigation','sol','foliar'],
   effeuillage: ['effeuillage'],
   laitue:      ['laitue'],
-  problemes:   ['problemes'],
   irrigation:  ['irrigation'],
 };
-const SECTION_DEFAULT_PAGE = { nutriments: 'fertigation', effeuillage: 'effeuillage', laitue: 'laitue', problemes: 'problemes', irrigation: 'irrigation' };
+const SECTION_DEFAULT_PAGE = { nutriments: 'fertigation', effeuillage: 'effeuillage', laitue: 'laitue', irrigation: 'irrigation' };
 function sectionOf(page) {
   for (const s in SECTIONS) if (SECTIONS[s].includes(page)) return s;
   return 'nutriments';
@@ -219,7 +220,18 @@ function setSection(section) {
 // irrigation is admin-gated: its toggle button lives in the operational
 // page-toggle bar but only shows in admin mode (applyAdminMode hides it
 // otherwise; setPage/redirect guards below block non-admin access).
-const ADMIN_PAGES = ['problemes', 'irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
+const ADMIN_PAGES = ['irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
+for (const { page, button, html, adminOnly } of APP_MODULES) {
+  PAGES.push(page);
+  SECTIONS[page] = [page];
+  SECTION_DEFAULT_PAGE[page] = page;
+  if (adminOnly) ADMIN_PAGES.push(page);
+  document.getElementById('section-irrigation').insertAdjacentHTML('beforebegin',
+    `<button class="section-btn" id="section-${page}" onclick="setSection('${page}')">${button}</button>`);
+  document.getElementById('module-pages').insertAdjacentHTML('beforeend',
+    `<div id="page-${page}-content" style="display:none;">${html}</div>`);
+}
+const currentModule = () => APP_MODULES.find(module => module.page === currentPage);
 // Pages whose crop is part of the URL. foliar omitted (only tomato is valid;
 // the page auto-redirects lettuce/nursery to tomato). Crop comes from
 // `currentCrop`, except diagnostic which has its own page-local crop state
@@ -254,7 +266,7 @@ function parseHash() {
   // Day segment — only on the laitue routine page. The Elm island reads it at
   // init (flags) and writes it back through setLaitueDay.
   const day = (page === 'laitue' && LAITUE_DAYS.includes(rest[1])) ? rest[1] : null;
-  return { admin, page, crop, recipe, day, problemesView: page === 'problemes' ? rest.slice(1, 3) : [] };
+  return { admin, page, crop, recipe, day, moduleSegments: rest.slice(1) };
 }
 const LAITUE_DAYS = ['lundi', 'mercredi', 'vendredi'];
 // Day currently shown on the laitue routine page; null = let the page pick
@@ -296,7 +308,7 @@ function syncHash() {
   }
   // Laitue day rides the second slot (the page has no crop/recipe segment).
   if (currentPage === 'laitue' && laitueDay) segs.push(laitueDay);
-  if (currentPage === 'problemes') segs.push(...problemesHashSegments());
+  if (currentModule()) segs.push(...currentModule().hashSegments());
   const newHash = segs.length ? '#' + segs.join('/') : '';
   // replaceState (vs assigning location.hash) avoids firing hashchange,
   // which would re-enter setPage in a loop.
@@ -318,9 +330,11 @@ function applyAdminMode() {
   document.getElementById('page-historique-nutriments').style.display = admin ? 'inline-block' : 'none';
   const croquisNavBtn = document.getElementById('page-croquis');
   if (croquisNavBtn) croquisNavBtn.style.display = admin ? 'inline-block' : 'none';
-  // Irrigation and Problèmes are primary section tabs but admin-only.
+  // Irrigation is a primary section tab but admin-only.
   document.getElementById('section-irrigation').style.display = admin ? '' : 'none';
-  document.getElementById('section-problemes').style.display = admin && PROBLEMES_AVAILABLE ? '' : 'none';
+  for (const { page, adminOnly } of APP_MODULES) {
+    document.getElementById(`section-${page}`).style.display = admin || !adminOnly ? '' : 'none';
+  }
   // Nursery admin block (rendement + type de plateau) is admin-only.
   const nurseryAdminBlock = document.getElementById('nursery-admin-block');
   if (nurseryAdminBlock) nurseryAdminBlock.style.display = admin ? '' : 'none';
@@ -363,17 +377,17 @@ function toggleAdmin() {
   }
   // Laitue day rides the second slot (the page has no crop/recipe segment).
   if (currentPage === 'laitue' && laitueDay) segs.push(laitueDay);
-  if (currentPage === 'problemes') segs.push(...problemesHashSegments());
+  if (currentModule()) segs.push(...currentModule().hashSegments());
   const newHash = segs.length ? '#' + segs.join('/') : '';
   history.replaceState(null, '', location.pathname + location.search + newHash);
   applyAdminMode();
 }
 window.addEventListener('hashchange', () => {
   applyAdminMode();
-  const { page, crop, recipe, problemesView } = parseHash();
+  const { page, crop, recipe, moduleSegments } = parseHash();
   const allowed = !ADMIN_PAGES.includes(page) || isAdmin();
-  if (page === 'problemes') setProblemesView(...problemesView);
   if (allowed && page !== currentPage) setPage(page);
+  if (allowed) currentModule()?.readHash(moduleSegments);
   if (crop) {
     if (page === 'diagnostic' && crop !== diagCrop) setDiagCrop(crop);
     else if (page === 'nutriment' && crop !== nutrCrop) setNutrCrop(crop);
@@ -394,9 +408,7 @@ window.addEventListener('hashchange', () => {
   // Keep the laitue day segment the Elm island read at init, so the first
   // syncHash doesn't strip it back out of the URL.
   laitueDay = initialize.day;
-  const [problemesMap, problemeId] = initialize.problemesView;
-  if (PROBLEMES_MAPS[problemesMap]) problemes.map = problemesMap;
-  problemes.selectedId = problemeId || null;
+  currentModule()?.readHash(initialize.moduleSegments);
   if (initialize.crop) {
     if (initialize.page === 'diagnostic') diagCrop = initialize.crop;
     else if (initialize.page === 'nutriment') nutrCrop = initialize.crop;

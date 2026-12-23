@@ -1,6 +1,6 @@
-# Problèmes — operator page
+# Problèmes — admin page
 
-Farm-wide log of things to fix, pinned on a map. Route `#problemes/<carte>[/<id>]`.
+Farm-wide log of things to fix, pinned on a map. Route `#admin/problemes/<carte>[/<id>]`.
 French UI. Urgent problems are fixed on the spot, never logged here.
 
 
@@ -45,7 +45,9 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 - Tap a pin or a list row → transcript largest, small title, photo if any, voice note as a small **Écouter**, date
 
-- **Réglé** → pin leaves the map; time stamped by the database
+- Check on a list row, or **Marquer réglé** in the sheet → pin leaves the map; time stamped by the database
+
+- **Réglés (n)** under the list → solved problems of this map, newest first; **Rouvrir** puts one back
 
 - Counts: open problems on both maps · logged since Monday
 

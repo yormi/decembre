@@ -19,7 +19,7 @@
 <!-- @include app/operator/nutrition/sol/tomato/page.css -->
 <!-- @include app/operator/nutrition/fertigation/page.css -->
 <!-- @include app/admin/week/page.css -->
-<!-- @include app/operator/problemes/page.css -->
+<!-- @include app/problemes/page.css -->
 <!-- @include app/admin/diagnostic/page.css -->
 <!-- @include app/admin/rendement/page.css -->
 <!-- @include app/admin/croquis/page.css -->
@@ -149,7 +149,8 @@
 
   <!-- @include app/operator/lettuce/page.html -->
 
-  <!-- @include app/operator/problemes/page.html -->
+  <!-- Pages mounted by app/core/modules.js. -->
+  <div id="module-pages"></div>
 
   <div class="footer">
     <a href="historique.html" style="color:inherit;text-decoration:underline;">Historique</a>
@@ -618,10 +619,8 @@ const ACCEPTED_EXCESSES = [
 // Supplemental-LED-hours table. No page of its own: buildLight() renders
 // into the slot the Laitue routine's light card draws.
 <!-- @include app/operator/lumiere/lettuce/logic.js -->
-<!-- @include app/operator/problemes/config.js -->
-<!-- @include app/operator/problemes/maps.js -->
-<!-- @include app/operator/problemes/backend.js -->
-<!-- @include app/operator/problemes/logic.js -->
+<!-- @include app/core/modules.js -->
+<!-- @include app/problemes/module.js -->
 
 <!-- @include app/admin/nutrition/bilan/nursery/logic.js -->
 

@@ -35,6 +35,13 @@ $$;
 revoke all on function public.fix_problem from public, authenticated;
 grant execute on function public.fix_problem to anon;
 
+create function public.reopen_problem(problem_id uuid)
+returns void language sql security definer set search_path = '' as $$
+  update public.problems set fixed_at = null where id = problem_id;
+$$;
+revoke all on function public.reopen_problem from public, authenticated;
+grant execute on function public.reopen_problem to anon;
+
 insert into storage.buckets (id, name, public) values ('problems', 'problems', false);
 create policy "anyone reads problem media" on storage.objects
   for select to anon using (bucket_id = 'problems');

@@ -29,8 +29,9 @@ Nothing to type, no priority.
 ## Closing a problem
 
 - Tap the pin → read the transcript first; photo below, voice note as a small link
-- **Réglé** → the pin leaves the map; the time is stamped
+- **Marquer réglé** (or the check in the list) → the pin leaves the map; the time is stamped
 - No photo, no note
+- Solved problems stay in a folded **Réglés** list and can be reopened
 
 
 ## Weekly rhythm
