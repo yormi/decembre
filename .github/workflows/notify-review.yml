@@ -1,8 +1,12 @@
 name: Notifier Catherine pour révision
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Numéro du PR à réviser
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -10,9 +14,6 @@ permissions:
 
 jobs:
   notify:
-    # Skip while PR is draft — Guillaume controls timing by flipping
-    # draft → ready (which fires `ready_for_review` and pings Catherine).
-    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +21,7 @@ jobs:
       - name: Construire l'URL de l'aperçu Netlify
         id: preview
         run: |
-          echo "url=https://deploy-preview-${{ github.event.pull_request.number }}--decembre-staging.netlify.app" >> "$GITHUB_OUTPUT"
+          echo "url=https://deploy-preview-${{ inputs.pr }}--decembre-staging.netlify.app" >> "$GITHUB_OUTPUT"
 
       - name: Attendre que l'aperçu Netlify soit prêt
         env:
@@ -36,12 +37,14 @@ jobs:
 
       - name: Construire et envoyer le message à #review
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr }}
           URL: ${{ steps.preview.outputs.url }}
           CHANNEL: review
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_REVIEW }}
         run: |
           set -euo pipefail
+          export PR_BODY="$(gh pr view "$PR_NUMBER" --json body --jq .body)"
           # Format lives in scripts/build-review-message.mjs (tested).
           node scripts/build-review-message.mjs > payload.json
           WEBHOOK=$(printf '%s' "$SLACK_WEBHOOK" | tr -d '\r\n[:space:]')
