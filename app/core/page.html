@@ -1,28 +1,12 @@
-  <!-- Top-level tool buttons (subtle text-only style).
-       All buttons here are admin-only (URL hash #admin) since 2026-05-28.
-       The ℹ icon is the back-nav primitive: click to return to the operational
-       pages (Fertigation / Sol / Foliaire) from any admin/tool view.
-       Irrigation is admin-only and sits in the same toggle bar. -->
-  <div style="text-align:center; margin-bottom:12px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-    <button id="page-info" onclick="setPage('fertigation')" title="Retour aux pages d'opération" style="display:none; background:none; border:none; padding:6px 10px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; color:var(--text-muted); transition:color 0.2s;">
-      ℹ
-    </button>
-    <button id="page-week" onclick="setPage('week')" style="display:none; background:none; border:none; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; color:var(--text-muted); transition:color 0.2s;">
-      📅 Semaine
-    </button>
-    <button id="page-diagnostic" onclick="setPage('diagnostic')" style="display:none; background:none; border:none; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; color:var(--text-muted); transition:color 0.2s;">
-      🔍 Diagnostic
-    </button>
-    <button id="page-nutriment" onclick="setPage('nutriment')" style="display:none; background:none; border:none; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; color:var(--text-muted); transition:color 0.2s;">
-      📊 Nutrition
-    </button>
-    <button id="page-historique-nutriments" onclick="setPage('historique-nutriments')" style="display:none; background:none; border:none; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; color:var(--text-muted); transition:color 0.2s;">
-      📜 Historique nutriments
-    </button>
-    <button id="page-croquis" onclick="setPage('croquis')" style="display:none; background:none; border:none; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; color:var(--text-muted); transition:color 0.2s;">
-      📐 Croquis pépinière
-    </button>
-  </div>
+  <!-- Admin menu (URL hash #admin). Équipe opens the pages the team sees.
+       Admin-only modules are mounted after it (app/core/logic.js). -->
+  <nav class="admin-menu" id="admin-menu" style="display:none;">
+    <button class="admin-menu-btn" data-page="fertigation" onclick="setPage('fertigation')" title="Équipe" aria-label="Équipe">👥<span>Équipe</span></button>
+    <button class="admin-menu-btn" data-page="week" onclick="setPage('week')" title="Semaine" aria-label="Semaine">📅<span>Semaine</span></button>
+    <button class="admin-menu-btn" data-page="diagnostic" onclick="setPage('diagnostic')" title="Diagnostic" aria-label="Diagnostic">🔍<span>Diagnostic</span></button>
+    <button class="admin-menu-btn" data-page="nutriment" onclick="setPage('nutriment')" title="Nutrition" aria-label="Nutrition">📊<span>Nutrition</span></button>
+    <button class="admin-menu-btn" data-page="croquis" onclick="setPage('croquis')" title="Croquis pépinière" aria-label="Croquis pépinière">📐<span>Croquis pépinière</span></button>
+  </nav>
 
   <!-- Primary section nav. Irrigation is admin-only (revealed by applyAdminMode). -->
   <div class="section-toggle" id="section-toggle">

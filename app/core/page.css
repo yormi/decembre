@@ -7,6 +7,12 @@
   .crop-btn.active { background: var(--text); color: white; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
   .crop-icon { font-size: 16px; }
 
+  /* Admin menu: active = icon + name, others icon only. */
+  .admin-menu { display: flex; gap: 4px; margin-bottom: 16px; }
+  .admin-menu-btn { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: none; border-radius: 8px; background: none; font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--text); cursor: pointer; transition: background 0.2s; }
+  .admin-menu-btn:hover, .admin-menu-btn.active { background: var(--input-bg); }
+  .admin-menu-btn:not(.active) span { display: none; }
+
   /* Primary section nav (Nutriments | Effeuillage | Irrigation) — prominent,
      dark-filled active to sit visually above the secondary page toggle. */
   .section-toggle { display: flex; gap: 8px; margin-bottom: 10px; }

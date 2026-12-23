@@ -5,11 +5,11 @@ description: Use BEFORE editing any live STORED recipe channel — `STORED_RECIP
 
 # Retire a recipe
 
-Every edit to a STORED recipe channel (`STORED_RECIPE.tomato.{fertigation, sidedress, foliaire}`, `STORED_RECIPE.nursery.fertigation`, `STORED_RECIPE.lettuce.fertigation`) must capture the OLD state into `RECIPE_HISTORY` before the live constant is edited. Rendered by the Historique des nutriments admin page (`#admin/historique-nutriments`).
+Every edit to a STORED recipe channel (`STORED_RECIPE.tomato.{fertigation, sidedress, foliaire}`, `STORED_RECIPE.nursery.fertigation`, `STORED_RECIPE.lettuce.fertigation`) must capture the OLD state into `RECIPE_HISTORY` before the live constant is edited. Rendered by the history card on the admin Nutrition page (`#admin/nutriment`).
 
 ## Success
 - Prior channel state in `RECIPE_HISTORY` before live constant changes.
-- `#admin/historique-nutriments` shows old + new.
+- `#admin/nutriment` history card shows old + new.
 - `npm run check` passes.
 
 **Where the data lives (source of truth = the `.js` source files, NOT the running app):**

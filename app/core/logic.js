@@ -118,13 +118,6 @@ function setPage(page) {
   if (page === 'laitue' && currentCrop !== 'lettuce') {
     setCrop('lettuce');
   }
-  // Subtle text-only Semaine + Diagnostic buttons: darken color when active
-  const weekBtn = document.getElementById('page-week');
-  weekBtn.style.color = page === 'week' ? 'var(--text)' : 'var(--text-muted)';
-  weekBtn.style.fontWeight = page === 'week' ? '600' : '500';
-  const diagBtn = document.getElementById('page-diagnostic');
-  diagBtn.style.color = page === 'diagnostic' ? 'var(--text)' : 'var(--text-muted)';
-  diagBtn.style.fontWeight = page === 'diagnostic' ? '600' : '500';
   const section = sectionOf(page);
   document.getElementById('section-nutriments').className = section === 'nutriments' ? 'section-btn active' : 'section-btn';
   document.getElementById('section-effeuillage').className = section === 'effeuillage' ? 'section-btn active' : 'section-btn';
@@ -142,40 +135,27 @@ function setPage(page) {
   document.getElementById('page-diagnostic-content').style.display = page === 'diagnostic' ? 'block' : 'none';
   document.getElementById('page-diagnostic-practice-content').style.display = page === 'diagnostic-practice' ? 'block' : 'none';
   document.getElementById('page-nutriment-content').style.display = page === 'nutriment' ? 'block' : 'none';
-  document.getElementById('page-historique-nutriments-content').style.display = page === 'historique-nutriments' ? 'block' : 'none';
   document.getElementById('page-croquis-content').style.display = page === 'croquis' ? 'block' : 'none';
   document.getElementById('page-laitue-content').style.display = page === 'laitue' ? 'block' : 'none';
   for (const module of APP_MODULES) {
-    document.getElementById(`section-${module.page}`).classList.toggle('active', page === module.page);
+    document.getElementById(`section-${module.page}`)?.classList.toggle('active', page === module.page);
     document.getElementById(`page-${module.page}-content`).style.display = page === module.page ? 'block' : 'none';
   }
-  // Highlight the active admin tool button
-  const nutrBtn = document.getElementById('page-nutriment');
-  nutrBtn.style.color = page === 'nutriment' ? 'var(--text)' : 'var(--text-muted)';
-  nutrBtn.style.fontWeight = page === 'nutriment' ? '600' : '500';
-  const histBtn = document.getElementById('page-historique-nutriments');
-  histBtn.style.color = page === 'historique-nutriments' ? 'var(--text)' : 'var(--text-muted)';
-  histBtn.style.fontWeight = page === 'historique-nutriments' ? '600' : '500';
-  const croquisBtn = document.getElementById('page-croquis');
-  if (croquisBtn) {
-    croquisBtn.style.color = page === 'croquis' ? 'var(--text)' : 'var(--text-muted)';
-    croquisBtn.style.fontWeight = page === 'croquis' ? '600' : '500';
-  }
-  // Hide both nav bars on tool/admin pages. The ℹ icon (admin-only, top-left of
-  // the header) is the back-nav primitive that returns to the operational pages
-  // from any admin/tool view. The secondary page-toggle additionally only shows
-  // inside the Nutriments section (Effeuillage / Irrigation are single-page).
   // Croquis (sketch + Rendement cards side by side) needs more than the 480 px
   // phone column the rest of the app uses.
   document.querySelector('.container').classList.toggle('container-wide', page === 'croquis');
-  const isToolPage = (page === 'week' || page === 'diagnostic' || page === 'diagnostic-practice' || page === 'nutriment' || page === 'historique-nutriments' || page === 'croquis');
+  // Team nav bars show on team pages only; page-toggle only inside Nutriments.
+  const isToolPage = !isTeamPage(page);
+  const menuPage = page === 'diagnostic-practice' ? 'diagnostic' : isToolPage ? page : DEFAULT_PAGE;
+  for (const button of document.querySelectorAll('.admin-menu-btn')) {
+    button.classList.toggle('active', button.dataset.page === menuPage);
+  }
   document.getElementById('section-toggle').style.display = isToolPage ? 'none' : 'flex';
   document.getElementById('page-toggle').style.display = (isToolPage || section !== 'nutriments') ? 'none' : 'flex';
   if (page === 'foliar') buildFoliar();
   if (page === 'week') buildWeek();
   currentModule()?.build();
-  if (page === 'nutriment') buildNutriment();
-  if (page === 'historique-nutriments') buildHistoriqueNutriments();
+  if (page === 'nutriment') { buildNutriment(); buildHistoriqueNutriments(); }
   if (page === 'croquis') { buildCroquis(); buildYieldRange(); }
   if (page === 'diagnostic-practice') buildDiagnosticPractice();
   if (page === 'diagnostic') {
@@ -195,7 +175,7 @@ function setPage(page) {
 // Default page (fertigation) + default crop (tomato) collapse to `/` (no hash).
 // Why: lets hot-reload / bookmarks land on the same page+crop, and keeps
 // `admin` orthogonal to navigation rather than buried in a comma list.
-const PAGES = ['fertigation','sol','foliar','effeuillage','laitue','irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
+const PAGES = ['fertigation','sol','foliar','effeuillage','laitue','irrigation','week','diagnostic','diagnostic-practice','nutriment','croquis'];
 const DEFAULT_PAGE = 'fertigation';
 const DEFAULT_CROP = 'tomato';
 // Primary nav sections. Each operational page belongs to exactly one section;
@@ -214,20 +194,26 @@ function sectionOf(page) {
   for (const s in SECTIONS) if (SECTIONS[s].includes(page)) return s;
   return 'nutriments';
 }
+const isTeamPage = page => Object.values(SECTIONS).flat().includes(page);
 function setSection(section) {
   setPage(SECTION_DEFAULT_PAGE[section] || DEFAULT_PAGE);
 }
 // irrigation is admin-gated: its toggle button lives in the operational
 // page-toggle bar but only shows in admin mode (applyAdminMode hides it
 // otherwise; setPage/redirect guards below block non-admin access).
-const ADMIN_PAGES = ['irrigation','week','diagnostic','diagnostic-practice','nutriment','historique-nutriments','croquis'];
-for (const { page, button, html, adminOnly } of APP_MODULES) {
+const ADMIN_PAGES = ['irrigation','week','diagnostic','diagnostic-practice','nutriment','croquis'];
+for (const { page, icon, name, html, adminOnly } of APP_MODULES) {
   PAGES.push(page);
-  SECTIONS[page] = [page];
-  SECTION_DEFAULT_PAGE[page] = page;
-  if (adminOnly) ADMIN_PAGES.push(page);
-  document.getElementById('section-irrigation').insertAdjacentHTML('beforebegin',
-    `<button class="section-btn" id="section-${page}" onclick="setSection('${page}')">${button}</button>`);
+  if (adminOnly) {
+    ADMIN_PAGES.push(page);
+    document.querySelector('.admin-menu-btn[data-page="fertigation"]').insertAdjacentHTML('afterend',
+      `<button class="admin-menu-btn" data-page="${page}" onclick="setPage('${page}')" title="${name}" aria-label="${name}">${icon}<span>${name}</span></button>`);
+  } else {
+    SECTIONS[page] = [page];
+    SECTION_DEFAULT_PAGE[page] = page;
+    document.getElementById('section-irrigation').insertAdjacentHTML('beforebegin',
+      `<button class="section-btn" id="section-${page}" onclick="setSection('${page}')">${icon} ${name}</button>`);
+  }
   document.getElementById('module-pages').insertAdjacentHTML('beforeend',
     `<div id="page-${page}-content" style="display:none;">${html}</div>`);
 }
@@ -323,18 +309,9 @@ function syncHash() {
 function isAdmin() { return parseHash().admin; }
 function applyAdminMode() {
   const admin = isAdmin();
-  document.getElementById('page-info').style.display = admin ? 'inline-block' : 'none';
-  document.getElementById('page-week').style.display = admin ? 'inline-block' : 'none';
-  document.getElementById('page-diagnostic').style.display = admin ? 'inline-block' : 'none';
-  document.getElementById('page-nutriment').style.display = admin ? 'inline-block' : 'none';
-  document.getElementById('page-historique-nutriments').style.display = admin ? 'inline-block' : 'none';
-  const croquisNavBtn = document.getElementById('page-croquis');
-  if (croquisNavBtn) croquisNavBtn.style.display = admin ? 'inline-block' : 'none';
+  document.getElementById('admin-menu').style.display = admin ? '' : 'none';
   // Irrigation is a primary section tab but admin-only.
   document.getElementById('section-irrigation').style.display = admin ? '' : 'none';
-  for (const { page, adminOnly } of APP_MODULES) {
-    document.getElementById(`section-${page}`).style.display = admin || !adminOnly ? '' : 'none';
-  }
   // Nursery admin block (rendement + type de plateau) is admin-only.
   const nurseryAdminBlock = document.getElementById('nursery-admin-block');
   if (nurseryAdminBlock) nurseryAdminBlock.style.display = admin ? '' : 'none';

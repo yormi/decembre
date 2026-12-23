@@ -6,11 +6,11 @@ French UI. Urgent problems are fixed on the spot, never logged here.
 
 ## access
 
-- Tab in admin mode only
+- Admin menu entry, admin mode only
 
 - No login
 
-- `config.js` empty → tab hidden in production; on localhost, demo data in memory
+- `config.js` empty → entry hidden in production; on localhost, demo data in memory
 
 
 ## maps

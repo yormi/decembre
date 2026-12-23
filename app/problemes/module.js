@@ -7,7 +7,8 @@
 
 if (PROBLEMES_AVAILABLE) registerModule({
   page: 'problemes',
-  button: '📍 Problèmes',
+  icon: '📍',
+  name: 'Problèmes',
   adminOnly: true,
   html: `<div id="problemes-body"></div>
     <div id="problemes-sheet" class="problemes-sheet" hidden></div>

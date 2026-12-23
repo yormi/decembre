@@ -45,7 +45,7 @@
 // only the retired recipe was captured at the time. The page renders these
 // with a "Snapshot partiel" label. Do not backfill — those moments have passed.
 //
-// This feeds the Historique des nutriments admin page (page slug 'historique-nutriments').
+// This feeds the history card at the bottom of the admin Nutrition page (page slug 'nutriment').
 // It also serves as the team-visible audit trail for organic certification.
 const RECIPE_HISTORY = [
   {
